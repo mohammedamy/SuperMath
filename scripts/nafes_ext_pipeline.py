@@ -1,8 +1,24 @@
 """Shared lesson-bank linking and official mock compilation helpers for Nafes Science & English."""
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+S_INLINE_MATH_RE = re.compile(r"(?<!\\)\$(?!\$)([^$\n]+?)(?<!\\)\$(?!\$)")
+
+
+def _normalize_inline_math(node, key: str = ""):
+    """Convert single $...$ TeX inline delimiters to MathJax \\(...\\) outside SVG diagrams."""
+    if key == "diagram" or (isinstance(node, str) and "<svg" in node):
+        return node
+    if isinstance(node, str):
+        return S_INLINE_MATH_RE.sub(r"\\(\1\\)", node)
+    if isinstance(node, list):
+        return [_normalize_inline_math(v, key) for v in node]
+    if isinstance(node, dict):
+        return {k: _normalize_inline_math(v, k) for k, v in node.items()}
+    return node
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
@@ -55,6 +71,9 @@ def attach_bank_ids_and_validate_lessons(
         les["bank_example_ids"] = bank_ex_ids
         les["drill_ids"] = drill_ids
 
+        les["en"] = _normalize_inline_math(les["en"])
+        les["ar"] = _normalize_inline_math(les["ar"])
+
         # Structural validation mirroring test-runtime.cjs
         for lang in ("en", "ar"):
             blk = les[lang]
@@ -74,6 +93,8 @@ def attach_bank_ids_and_validate_lessons(
                 if isinstance(x, str):
                     assert "**" not in x, f"Raw ** in {les['id']}"
                     assert "\\\\(" not in x, f"Double-escaped \\\\( in {les['id']}"
+                    if "<svg" not in x:
+                        assert "$" not in x, f"Unconverted $ math delimiter in {les['id']}: {x[:80]}"
                 elif isinstance(x, list):
                     for item in x:
                         _chk(item)

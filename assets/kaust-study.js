@@ -439,7 +439,7 @@
 
     const quickNavBar = forPrint
       ? ''
-      : `<div class="eg-quick-nav no-print flex items-center gap-1.5 mb-3 overflow-x-auto pb-1">
+      : `<div class="eg-quick-nav eg-reader-jump no-print flex items-center gap-1.5 mb-3 overflow-x-auto pb-1">
           <span class="text-xs font-semibold opacity-70 me-1 shrink-0">${L('أقسام الدرس:', 'Jump to:')}</span>
           <button type="button" onclick="scrollKaustSection('eg-sec-goals')" class="eg-btn eg-btn-sm shrink-0">${L('الأهداف', 'Goals')} (${(d.goals || []).length})</button>
           <button type="button" onclick="scrollKaustSection('eg-sec-concepts')" class="eg-btn eg-btn-sm shrink-0">${L('الشرح والمفاهيم', 'Concepts')} (${(d.concepts || []).length})</button>
@@ -1120,13 +1120,13 @@
 
       inner = `
         <div class="eg-toolbar eg-reader-toolbar no-print">
-          <button type="button" onclick="closeKaustLesson()" class="eg-btn">${isAr() ? '→' : '←'} ${L('كل الدروس', 'All Lessons')}</button>
-          <button type="button" onclick="practiceKaustLesson('${les.id}')" class="eg-btn eg-btn-go">${L('بنك الدرس', 'Practice')} (${qCount(les)})</button>
-          <button type="button" onclick="toggleKaustSelfTest()" class="eg-btn${selfTestMode ? ' eg-tab-on' : ''}">
+          <button type="button" onclick="closeKaustLesson()" class="eg-btn eg-reader-back">${isAr() ? '→' : '←'} ${L('كل الدروس', 'All Lessons')}</button>
+          <button type="button" onclick="practiceKaustLesson('${les.id}')" class="eg-btn eg-btn-go eg-reader-practice">${L('بنك الدرس', 'Practice')} (${qCount(les)})</button>
+          <button type="button" onclick="toggleKaustSelfTest()" class="eg-btn eg-reader-sol${selfTestMode ? ' eg-tab-on' : ''}">
             ${selfTestMode ? L('اختبر نفسك: مفعّل', 'Self-Test: ON') : L('الحلول معروضة', 'Solutions Shown')}
           </button>
-          <button type="button" onclick="printKaustLesson('${les.id}')" class="eg-btn eg-btn-main">${L('طباعة الدرس A4', 'Print Lesson A4')}</button>
-          <button type="button" onclick="printKaustLessonDrills('${les.id}')" class="eg-btn">${L('ورقة التدريبات A4', 'Drills Sheet A4')}</button>
+          <button type="button" onclick="printKaustLesson('${les.id}')" class="eg-btn eg-btn-main eg-reader-print-l">${L('طباعة الدرس A4', 'Print Lesson A4')}</button>
+          <button type="button" onclick="printKaustLessonDrills('${les.id}')" class="eg-btn eg-reader-print-d">${L('ورقة التدريبات A4', 'Drills Sheet A4')}</button>
         </div>
         <div class="eg-reader">${lessonBodyHtml(les, false)}</div>
         <div class="eg-nav-footer no-print">
@@ -1192,14 +1192,7 @@
       ${inner}
     </div>`;
 
-    if (root.querySelectorAll) {
-      root.querySelectorAll('.eg-comp-btn-on, .eg-tab-on').forEach((btn) => {
-        const p = btn.parentElement;
-        if (p && p.scrollWidth > p.clientWidth) {
-          p.scrollLeft = Math.max(0, btn.offsetLeft - (p.clientWidth - btn.offsetWidth) / 2);
-        }
-      });
-    }
+    window.smCenterStripItem?.(root, '.eg-comp-btn-on, .eg-tab-on');
 
     if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
       MathJax.typesetPromise([root]).catch(() => {});
@@ -1216,7 +1209,7 @@
       sec.className = 'no-print-section';
       practice.parentNode.insertBefore(sec, practice);
     }
-    const vq = '?v=' + (window.SM_ASSET_VER || '20261114-nafes-se');
+    const vq = '?v=' + (window.SM_ASSET_VER || '20261115-mob');
     const [kRes, nRes, gRes, fRes, fsRes, feRes, oRes] = await Promise.allSettled([
       fetch('data/kaust_lessons.json' + vq),
       fetch('data/nsmo_lessons.json' + vq),

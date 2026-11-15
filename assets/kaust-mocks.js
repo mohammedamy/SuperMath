@@ -1102,6 +1102,25 @@
     const bounded = Math.max(0, Math.min(session.questions.length - 1, qIdx));
     session.currentIdx = bounded;
     render();
+    if (
+      session.viewMode === 'single' &&
+      typeof window !== 'undefined' &&
+      window.innerWidth < 768 &&
+      typeof window.requestAnimationFrame === 'function' &&
+      typeof document.querySelector === 'function'
+    ) {
+      window.requestAnimationFrame(() => {
+        const topBar = document.querySelector('.eg-mock-topbar');
+        const qArea = topBar ? topBar.nextElementSibling : null;
+        if (qArea && typeof topBar.getBoundingClientRect === 'function' && typeof qArea.getBoundingClientRect === 'function') {
+          const topBarRect = topBar.getBoundingClientRect();
+          const areaRect = qArea.getBoundingClientRect();
+          if (areaRect.top < topBarRect.bottom) {
+            window.scrollBy?.({ top: areaRect.top - topBarRect.bottom - 8, behavior: 'smooth' });
+          }
+        }
+      });
+    }
   };
 
   window.setKaustMockViewMode = function (mode) {
@@ -1561,20 +1580,22 @@
 
     return `
       <div class="eg-mock-topbar no-print">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="eg-mock-title-group flex flex-wrap items-center gap-2">
           <button type="button" onclick="exitKaustMock(false)" class="eg-btn eg-btn-sm">${isAr() ? '→' : '←'} ${L('قائمة الاختبارات', 'Exit')}</button>
-          <span class="font-bold text-sm">${pText.title}</span>
+          <span class="eg-mock-paper-name font-bold text-sm">${pText.title}</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="eg-mock-stats-group flex flex-wrap items-center gap-2">
           <div class="eg-clock-box">
             <span id="kmc-mock-clock" dir="ltr" class="eg-clock${clockWarn}${clockCrit}">${formatClock(session.remainingSec)}</span>
             <button type="button" onclick="toggleKaustMockPause()" class="eg-btn eg-btn-sm" title="${L('إيقاف مؤقت / استئناف', 'Pause / Resume')}">${session.paused ? L('استئناف', 'Resume') : L('إيقاف', 'Pause')}</button>
           </div>
-          <span class="eg-lc-pill">${L('المجاب:', 'Answered:')} ${answeredCount}/${total} · ${L('متروك:', 'Blank:')} ${blankCount}${flagCount ? ` · ${L('معلّم:', 'Flagged:')} ${flagCount}` : ''}</span>
-          <button type="button" onclick="setKaustMockViewMode('${session.viewMode === 'single' ? 'all' : 'single'}')" class="eg-btn eg-btn-sm">
-            ${session.viewMode === 'single' ? L('عرض الورقة كاملة', 'Full Paper View') : L('سؤال بسؤال', 'Single Question')}
-          </button>
-          <button type="button" onclick="requestSubmitKaustMock()" class="eg-btn eg-btn-go">${L('تسليم وتصحيح الاختبار', 'Submit & Grade')}</button>
+          <span class="eg-lc-pill eg-mock-subtext">${L('المجاب:', 'Answered:')} ${answeredCount}/${total} · ${L('متروك:', 'Blank:')} ${blankCount}${flagCount ? ` · ${L('معلّم:', 'Flagged:')} ${flagCount}` : ''}</span>
+          <div class="eg-mock-actions-wrap flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setKaustMockViewMode('${session.viewMode === 'single' ? 'all' : 'single'}')" class="eg-btn eg-btn-sm">
+              ${session.viewMode === 'single' ? L('عرض الورقة كاملة', 'Full Paper View') : L('سؤال بسؤال', 'Single Question')}
+            </button>
+            <button type="button" onclick="requestSubmitKaustMock()" class="eg-btn eg-btn-go">${L('تسليم وتصحيح الاختبار', 'Submit & Grade')}</button>
+          </div>
         </div>
       </div>
       ${confirmBanner}
@@ -1926,14 +1947,7 @@
       ${inner}
     </div>`;
 
-    if (root.querySelectorAll) {
-      root.querySelectorAll('.eg-comp-btn-on, .eg-tab-on, .eg-pal-cur').forEach((btn) => {
-        const p = btn.parentElement;
-        if (p && p.scrollWidth > p.clientWidth) {
-          p.scrollLeft = Math.max(0, btn.offsetLeft - (p.clientWidth - btn.offsetWidth) / 2);
-        }
-      });
-    }
+    window.smCenterStripItem?.(root, '.eg-comp-btn-on, .eg-tab-on, .eg-pal-cur');
 
     if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
       MathJax.typesetPromise([root]).catch(() => {});
@@ -1952,7 +1966,7 @@
       practice.parentNode.insertBefore(sec, practice);
     }
 
-    const vq = '?v=' + (window.SM_ASSET_VER || '20261114-nafes-se');
+    const vq = '?v=' + (window.SM_ASSET_VER || '20261115-mob');
     const [kRes, nRes, gRes, fRes, fsRes, feRes, oRes] = await Promise.allSettled([
       fetch('data/kaust_mocks.json' + vq),
       fetch('data/nsmo_mocks.json' + vq),
