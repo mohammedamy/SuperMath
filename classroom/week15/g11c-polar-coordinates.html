@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus — Lesson 7-1 Polar Coordinates</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #ffffff; --ink: #1e293b; --muted: #64748b;
+    --primary: #6d28d9; --primary-soft: #ede9fe; --teal: #0f766e; --teal-soft: #ccfbf1; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #4c1d95, #6d28d9); color: #fff; padding: 28px 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  h1 { margin: 6px 0 4px; font-size: 28px; }
+  .sub { opacity: 0.92; font-size: 15px; margin: 0; }
+  main { padding: 24px 0 56px; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top: 0; font-size: 20px; border-bottom: 2px solid var(--primary-soft); padding-bottom: 8px; }
+  h3 { color: var(--primary); font-size: 16px; margin: 16px 0 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; text-align: center; margin: 12px 0; overflow-x: auto; }
+  .callout { background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .callout.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+  .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+  .panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 14px; }
+  label.slider-lbl { display: block; font-weight: 600; margin-top: 10px; }
+  input[type=range] { width: 100%; }
+  button { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; margin: 4px 4px 4px 0; }
+  button.secondary { background: #e2e8f0; color: #0f172a; }
+  button.active { background: #0f766e; color: #fff; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .kv:last-child { border-bottom: none; }
+  .cyu-q { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .cyu-opt { display: block; margin: 6px 0; cursor: pointer; }
+  .feedback { margin-top: 8px; font-weight: 600; font-size: 14px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">Class: G11C — Precalculus</span>
+      <span class="badge">Week 15: Dec 13–17, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSG-SRT.C.8</span>
+      <span class="badge">Posted: Sun, Dec 13, 2026</span>
+      <span class="badge">Deadline: Sun, Dec 20, 2026 (7 days)</span>
+    </div>
+    <h1>Lesson 7-1: Polar Coordinates</h1>
+    <p class="sub">Textbook Reference: <em>Precalculus: High School Edition</em> (Julie Miller &amp; Donna Gerken), pp. 744–758</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Learning Objectives</h2>
+    <ul>
+      <li>Plot points <math><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>)</mo></math> in a polar coordinate system (including negative <math><mi>r</mi></math> and negative <math><mi>θ</mi></math>) and find multiple polar representations.</li>
+      <li>Convert ordered pairs between polar coordinates <math><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>)</mo></math> and rectangular coordinates <math><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math>.</li>
+      <li>Convert equations between polar form and rectangular form and identify the resulting curves.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. Polar Coordinate System &amp; Multiple Representations</h2>
+    <div class="callout">
+      A polar coordinate system has a fixed <strong>pole</strong> <math><mi>O</mi></math> and a ray called the <strong>polar axis</strong>. Every point is written <math><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>)</mo></math>:
+      <ul>
+        <li>If <math><mi>r</mi><mo>&gt;</mo><mn>0</mn></math>: move <math><mi>r</mi></math> units in the direction of <math><mi>θ</mi></math>.</li>
+        <li>If <math><mi>r</mi><mo>&lt;</mo><mn>0</mn></math>: move <math><mo>|</mo><mi>r</mi><mo>|</mo></math> units in the <em>opposite</em> direction, <math><mi>θ</mi><mo>+</mo><mi>π</mi></math>.</li>
+        <li><strong>Same point, infinitely many names:</strong>
+          <math><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>+</mo><mn>2</mn><mi>n</mi><mi>π</mi><mo>)</mo><mo>=</mo><mo>(</mo><mo>−</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>π</mi><mo>)</mo></math> for any integer <math><mi>n</mi></math>.
+        </li>
+      </ul>
+    </div>
+
+    <h3>Conversion Formulas (p. 747)</h3>
+    <div class="grid-2">
+      <div class="formula-box">
+        <strong>Polar &rarr; Rectangular</strong>
+        <math display="block">
+          <mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mi>θ</mi>
+          <mspace width="1.2em"/><mo>,</mo><mspace width="1.2em"/>
+          <mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mi>θ</mi>
+        </math>
+      </div>
+      <div class="formula-box">
+        <strong>Rectangular &rarr; Polar</strong>
+        <math display="block">
+          <msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup>
+          <mspace width="1.2em"/><mo>,</mo><mspace width="1.2em"/>
+          <mi>tan</mi><mi>θ</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac><mspace width="0.4em"/><mo>(</mo><mi>x</mi><mo>≠</mo><mn>0</mn><mo>)</mo>
+        </math>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Interactive Polar Plotter &amp; Coordinate Converter</h2>
+    <p>Adjust <math><mi>r</mi></math> (including negative values!) and <math><mi>θ</mi></math>, click directly on the polar grid, or load textbook examples from Lesson 7-1 to inspect the point, rectangular coordinates, and alternative polar forms.</p>
+    <div>
+      <button onclick="setPolar(3, 150)" class="secondary">Ex 1a: (3, 5π/6)</button>
+      <button onclick="setPolar(5, -60)" class="secondary">Ex 1b: (5, −π/3)</button>
+      <button onclick="setPolar(-4, 60)" class="secondary">Ex 1d: (−4, π/3)</button>
+      <button onclick="setPolar(4, 270)" class="secondary">Ex 3a: (4, 3π/2)</button>
+      <button onclick="setPolar(4.2426, 135)" class="secondary">Ex 4: (−3, 3)</button>
+    </div>
+    <div class="lab-grid" style="margin-top:12px;">
+      <svg id="polarSvg" viewBox="0 0 420 420" style="cursor:crosshair"></svg>
+      <div class="panel">
+        <label class="slider-lbl">Directed distance <math><mi>r</mi></math>: <span id="rVal">3.0</span></label>
+        <input type="range" id="rSlider" min="-6" max="6" step="0.5" value="3" oninput="updatePolar()" onchange="updatePolar()">
+        <label class="slider-lbl">Angle <math><mi>θ</mi></math> (degrees): <span id="thVal">150°</span></label>
+        <input type="range" id="thSlider" min="-360" max="360" step="15" value="150" oninput="updatePolar()" onchange="updatePolar()">
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+        <div class="kv"><span>Polar (r, θ°)</span><strong id="polDeg">(3.0, 150°)</strong></div>
+        <div class="kv"><span>Polar (radians)</span><strong id="polRad">(3.0, 2.618 rad)</strong></div>
+        <div class="kv"><span>Rectangular (x, y)</span><strong id="rectOut">(−2.598, 1.500)</strong></div>
+        <div class="kv"><span>Alt (+r, θ + 360°)</span><strong id="altPos">(3.0, 510°)</strong></div>
+        <div class="kv"><span>Alt (−r, θ + 180°)</span><strong id="altNeg">(−3.0, 330°)</strong></div>
+        <p class="hint">Tip: Click anywhere inside the polar grid to place <math><mi>P</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>)</mo></math> directly (snapped to 0.5 units and 15°).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Converting Equations &amp; Polar Curve Explorer (Examples 6 &amp; 7)</h2>
+    <p>Key strategies to convert polar equations to rectangular form: (1) substitute <math><mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mi>θ</mi></math>, <math><mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mi>θ</mi></math>, <math><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></math>; (2) multiply both sides by <math><mi>r</mi></math>; (3) square both sides.</p>
+    <div style="margin-bottom:10px;">
+      <button onclick="plotCurve('circleSin')" id="c-circleSin" class="active">Ex 6b: r = 4 sin θ</button>
+      <button onclick="plotCurve('circleCos')" id="c-circleCos" class="secondary">Ex 7d: r = −8 cos θ</button>
+      <button onclick="plotCurve('circleOrigin')" id="c-circleOrigin" class="secondary">Ex 7a: r = 2</button>
+      <button onclick="plotCurve('lineH')" id="c-lineH" class="secondary">Ex 7c: r = 4 csc θ</button>
+      <button onclick="plotCurve('lineDiag')" id="c-lineDiag" class="secondary">Ex 6a: r = 4/(2cos θ + sin θ)</button>
+    </div>
+    <div class="lab-grid">
+      <svg id="curveSvg" viewBox="0 0 420 340"></svg>
+      <div class="panel" id="curveInfo"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5. Check Your Understanding</h2>
+    <div class="cyu-q">
+      <strong>Q1.</strong> Which rectangular point corresponds to the polar coordinates <math><mo>(</mo><mn>4</mn><mo>,</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>)</mo></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, true)"> <math><mo>(</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>4</mn><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> <math><mo>(</mo><mo>−</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math></label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <strong>Q2.</strong> What curve does the polar equation <math><mi>r</mi><mo>=</mo><mn>4</mn><mi>csc</mi><mi>θ</mi></math> represent in rectangular coordinates?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> Circle <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> Vertical line <math><mi>x</mi><mo>=</mo><mn>4</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, true)"> Horizontal line <math><mi>y</mi><mo>=</mo><mn>4</mn></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+function setPolar(r, deg) {
+  document.getElementById("rSlider").value = r;
+  document.getElementById("thSlider").value = deg;
+  updatePolar();
+}
+
+function updatePolar() {
+  const r = parseFloat(document.getElementById("rSlider").value);
+  const deg = parseFloat(document.getElementById("thSlider").value);
+  const rad = deg * Math.PI / 180;
+  const x = r * Math.cos(rad);
+  const y = r * Math.sin(rad);
+
+  document.getElementById("rVal").textContent = r.toFixed(1);
+  document.getElementById("thVal").textContent = deg + "°";
+  document.getElementById("polDeg").textContent = `(${r.toFixed(1)}, ${deg}°)`;
+  document.getElementById("polRad").textContent = `(${r.toFixed(1)}, ${rad.toFixed(3)} rad)`;
+  document.getElementById("rectOut").textContent = `(${x.toFixed(3)}, ${y.toFixed(3)})`;
+  document.getElementById("altPos").textContent = `(${r.toFixed(1)}, ${deg + 360}°)`;
+  document.getElementById("altNeg").textContent = `(${(-r).toFixed(1)}, ${deg + 180}°)`;
+
+  const svg = document.getElementById("polarSvg");
+  const cx = 210, cy = 210, scale = 27.5;
+  let h = "";
+  for (let ring=1; ring<=6; ring++) {
+    h += `<circle cx="${cx}" cy="${cy}" r="${ring*scale}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+    h += `<text x="${cx + ring*scale + 2}" y="${cy - 4}" font-size="10" fill="#64748b">${ring}</text>`;
+  }
+  for (let a=0; a<360; a+=30) {
+    const ar = a * Math.PI/180;
+    h += `<line x1="${cx}" y1="${cy}" x2="${cx + 6.15*scale*Math.cos(ar)}" y2="${cy - 6.15*scale*Math.sin(ar)}" stroke="#f1f5f9"/>`;
+    const lx = cx + 6.72*scale*Math.cos(ar);
+    const ly = cy - 6.72*scale*Math.sin(ar);
+    h += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#64748b">${a}°</text>`;
+  }
+  h += `<line x1="22" y1="${cy}" x2="398" y2="${cy}" stroke="#94a3b8" stroke-width="1.2"/>`;
+  h += `<line x1="${cx}" y1="22" x2="${cx}" y2="398" stroke="#94a3b8" stroke-width="1.2"/>`;
+  h += `<line x1="${cx}" y1="${cy}" x2="${cx + 6.1*scale*Math.cos(rad)}" y2="${cy - 6.1*scale*Math.sin(rad)}" stroke="#a78bfa" stroke-dasharray="5,4" stroke-width="1.8"/>`;
+
+  const px = cx + x*scale, py = cy - y*scale;
+  h += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#6d28d9" stroke-width="2.5"/>`;
+  h += `<line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="#0f766e" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+  h += `<line x1="${cx}" y1="${py}" x2="${px}" y2="${py}" stroke="#0f766e" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+  h += `<circle cx="${px}" cy="${py}" r="6.5" fill="#6d28d9" stroke="#fff" stroke-width="2"/>`;
+  h += `<text x="${Math.min(335, Math.max(24, px+10))}" y="${Math.max(26, py-10)}" font-size="12" font-weight="bold" fill="#4c1d95">P(${r.toFixed(1)}, ${deg}°)</text>`;
+  svg.innerHTML = h;
+}
+
+document.getElementById("polarSvg").addEventListener("click", (e) => {
+  const svg = document.getElementById("polarSvg");
+  const rect = svg.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (420 / rect.width);
+  const sy = (e.clientY - rect.top) * (420 / rect.height);
+  const cx = 210, cy = 210, scale = 27.5;
+  const dx = (sx - cx) / scale;
+  const dy = (cy - sy) / scale;
+  let r = Math.min(6, Math.round(Math.hypot(dx, dy) * 2) / 2);
+  let deg = Math.round((Math.atan2(dy, dx) * 180 / Math.PI) / 15) * 15;
+  if (deg < 0) deg += 360;
+  if (deg === 360) deg = 0;
+  setPolar(r, deg);
+});
+
+const curves = {
+  circleSin: {
+    title: "r = 4 sin θ", rect: "x² + (y − 2)² = 4", desc: "Multiply by r → r² = 4r sin θ → x² + y² = 4y. Circle with center (0, 2) and radius 2.",
+    fn: th => 4*Math.sin(th), range: 6, step: 2
+  },
+  circleCos: {
+    title: "r = −8 cos θ", rect: "(x + 4)² + y² = 16", desc: "Multiply by r → r² = −8r cos θ → x² + 8x + y² = 0. Circle with center (−4, 0) and radius 4.",
+    fn: th => -8*Math.cos(th), range: 10, step: 2
+  },
+  circleOrigin: {
+    title: "r = 2", rect: "x² + y² = 4", desc: "Square both sides → r² = 4 → x² + y² = 4. Circle centered at origin with radius 2.",
+    fn: th => 2, range: 5, step: 1
+  },
+  lineH: {
+    title: "r = 4 csc θ", rect: "y = 4", desc: "Write r = 4/sin θ → r sin θ = 4 → y = 4. Horizontal line.",
+    fn: th => Math.abs(Math.sin(th)) > 0.02 ? 4/Math.sin(th) : NaN, range: 8, step: 2
+  },
+  lineDiag: {
+    title: "r = 4 / (2 cos θ + sin θ)", rect: "2x + y = 4  (y = −2x + 4)", desc: "Multiply denominator → 2r cos θ + r sin θ = 4 → 2x + y = 4. Line with slope −2 and y-intercept 4.",
+    fn: th => { const d = 2*Math.cos(th)+Math.sin(th); return Math.abs(d) > 0.02 ? 4/d : NaN; }, range: 8, step: 2
+  }
+};
+
+function plotCurve(key) {
+  document.querySelectorAll("[id^='c-']").forEach(b => b.classList.remove("active"));
+  document.getElementById("c-"+key).classList.add("active");
+  const c = curves[key];
+  document.getElementById("curveInfo").innerHTML = `
+    <h3 style="margin-top:0">${c.title}</h3>
+    <div class="kv"><span>Rectangular Form</span><strong>${c.rect}</strong></div>
+    <p style="margin-top:10px;">${c.desc}</p>`;
+  const svg = document.getElementById("curveSvg");
+  const padX = 20, padY = 15, pw = 380, ph = 310;
+  const cx = 210, cy = 170, scale = 140 / c.range;
+  let h = `<defs><clipPath id="curveClip"><rect x="${padX}" y="${padY}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  h += `<rect x="${padX}" y="${padY}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+  let grid = "";
+  for (let v = -c.range; v <= c.range; v += c.step) {
+    if (v === 0) continue;
+    const gx = cx + v * scale;
+    const gy = cy - v * scale;
+    grid += `<line x1="${gx.toFixed(1)}" y1="${padY}" x2="${gx.toFixed(1)}" y2="${padY+ph}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<line x1="${padX}" y1="${gy.toFixed(1)}" x2="${padX+pw}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+    if (gx >= padX + 12 && gx <= padX + pw - 12) {
+      grid += `<text x="${gx.toFixed(1)}" y="${cy + 13}" text-anchor="middle" font-size="10" fill="#64748b">${v}</text>`;
+    }
+    if (gy >= padY + 12 && gy <= padY + ph - 12) {
+      grid += `<text x="${cx - 6}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`;
+    }
+  }
+  h += `<g clip-path="url(#curveClip)">${grid}`;
+  h += `<line x1="${padX}" y1="${cy}" x2="${padX+pw}" y2="${cy}" stroke="#94a3b8" stroke-width="1.5"/>`;
+  h += `<line x1="${cx}" y1="${padY}" x2="${cx}" y2="${padY+ph}" stroke="#94a3b8" stroke-width="1.5"/>`;
+
+  let d = "", pen = false, lastX = 0, lastY = 0;
+  for (let i=0; i<=1440; i++) {
+    const th = i * Math.PI / 720;
+    const r = c.fn(th);
+    if (isNaN(r) || Math.abs(r) > c.range*3) { pen = false; continue; }
+    const x = cx + r*Math.cos(th)*scale;
+    const y = cy - r*Math.sin(th)*scale;
+    if (pen && (Math.abs(x - lastX) > 200 || Math.abs(y - lastY) > 200)) pen = false;
+    d += (pen ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+    lastX = x; lastY = y; pen = true;
+  }
+  h += `<path d="${d}" fill="none" stroke="#6d28d9" stroke-width="2.8"/></g>`;
+  svg.innerHTML = h;
+}
+
+function checkCYU(q, ok) {
+  const el = document.getElementById("fb"+q);
+  el.textContent = ok ? "Correct!" : "Review the conversion rules and try again.";
+  el.style.color = ok ? "#15803d" : "#b91c1c";
+}
+
+updatePolar();
+plotCurve("circleSin");
+</script>
+</body>
+</html>

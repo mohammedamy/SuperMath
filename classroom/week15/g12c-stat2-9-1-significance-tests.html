@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Statistics II — 9.1 Significance Tests: The Basics</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1e293b; --muted: #64748b;
+    --primary: #b91c1c; --primary-soft: #fee2e2; --blue: #1d4ed8; --blue-soft: #dbeafe; --teal: #0f766e; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #7f1d1d, #b91c1c); color: #fff; padding: 28px 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  h1 { margin: 6px 0 4px; font-size: 28px; }
+  .sub { opacity: 0.92; font-size: 15px; margin: 0; }
+  main { padding: 24px 0 56px; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top: 0; font-size: 20px; border-bottom: 2px solid var(--primary-soft); padding-bottom: 8px; }
+  h3 { color: var(--primary); font-size: 16px; margin: 16px 0 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .callout { background: var(--blue-soft); border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .callout.red { background: var(--primary-soft); border-left-color: var(--primary); }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; margin: 10px 0; overflow-x: auto; }
+  .lab-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+  .panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 14px; }
+  button { background: var(--blue); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; margin: 4px 4px 4px 0; }
+  button.secondary { background: #e2e8f0; color: #0f172a; }
+  button.active { background: #b91c1c; color: #fff; }
+  input[type=range] { width: 100%; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .kv:last-child { border-bottom: none; }
+  table.err-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; text-align: center; }
+  table.err-tbl th, table.err-tbl td { border: 1px solid var(--border); padding: 12px; }
+  table.err-tbl th { background: #f1f5f9; }
+  .ok-cell { background: #dcfce7; color: #166534; font-weight: 700; }
+  .t1-cell { background: #fee2e2; color: #991b1b; font-weight: 700; }
+  .t2-cell { background: #fef3c7; color: #92400e; font-weight: 700; }
+  .cyu-q { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .cyu-opt { display: block; margin: 6px 0; cursor: pointer; }
+  .feedback { margin-top: 8px; font-weight: 600; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">Class: G12C — AP Statistics II</span>
+      <span class="badge">Week 15: Dec 13–17, 2026</span>
+      <span class="badge">Standard: CCSS.HSS-IC.A.2</span>
+      <span class="badge">Posted: Tue, Dec 15, 2026</span>
+      <span class="badge">Deadline: Tue, Dec 22, 2026 (7 days)</span>
+    </div>
+    <h1>Section 9.1: Significance Tests: The Basics</h1>
+    <p class="sub">Textbook Reference: <em>The Practice of Statistics</em> (G12 Stat 25-26), pp. 536–553</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Stating Hypotheses (<math><msub><mi>H</mi><mn>0</mn></msub></math> and <math><msub><mi>H</mi><mi>a</mi></msub></math>)</h2>
+    <div class="grid-2">
+      <div class="callout">
+        <strong>Null Hypothesis (<math><msub><mi>H</mi><mn>0</mn></msub></math>):</strong> The claim of "no difference" or status quo we weigh evidence against:
+        <div class="formula-box"><math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mtext>parameter</mtext><mo>=</mo><mtext>value</mtext></math></div>
+      </div>
+      <div class="callout red">
+        <strong>Alternative Hypothesis (<math><msub><mi>H</mi><mi>a</mi></msub></math>):</strong> The claim we hope to find evidence for:
+        <div class="formula-box"><math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mtext>parameter</mtext><mo>&lt;</mo><mtext>value</mtext><mo>,</mo><mspace width="0.4em"/><mo>&gt;</mo><mtext>value</mtext><mspace width="0.4em"/><mtext>(one-sided)</mtext><mspace width="0.4em"/><mtext>or</mtext><mspace width="0.4em"/><mo>≠</mo><mtext>value (two-sided)</mtext></math></div>
+      </div>
+    </div>
+    <p><strong>Caution (p. 541):</strong> Hypotheses ALWAYS use <strong>population parameters</strong> (<math><mi>p</mi><mo>,</mo><mi>μ</mi></math>), never sample statistics (<math><mover><mi>p</mi><mo>^</mo></mover><mo>,</mo><mover><mi>x</mi><mo>¯</mo></mover></math>), and must be chosen <em>before</em> looking at the data.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. P-Values, Significance Level <math><mi>α</mi></math>, and Conclusions</h2>
+    <p>The <strong>P-value</strong> is the probability, assuming <math><msub><mi>H</mi><mn>0</mn></msub></math> is true, of getting a sample statistic at least as extreme as the observed result in the direction of <math><msub><mi>H</mi><mi>a</mi></msub></math>.</p>
+    <div class="formula-box">
+      <math display="block">
+        <mtext>P-value</mtext><mo>&lt;</mo><mi>α</mi><mspace width="0.6em"/><mo>⇒</mo><mspace width="0.6em"/><mtext>Reject </mtext><msub><mi>H</mi><mn>0</mn></msub><mtext> (convincing evidence for </mtext><msub><mi>H</mi><mi>a</mi></msub><mtext>)</mtext>
+      </math>
+      <math display="block">
+        <mtext>P-value</mtext><mo>≥</mo><mi>α</mi><mspace width="0.6em"/><mo>⇒</mo><mspace width="0.6em"/><mtext>Fail to reject </mtext><msub><mi>H</mi><mn>0</mn></msub><mtext> (NOT convincing evidence for </mtext><msub><mi>H</mi><mi>a</mi></msub><mtext>)</mtext>
+      </math>
+    </div>
+    <p><em>Never say "accept <math><msub><mi>H</mi><mn>0</mn></msub></math>"!</em> Failing to reject <math><msub><mi>H</mi><mn>0</mn></msub></math> is like a "not guilty" verdict — it means we lack convincing evidence against <math><msub><mi>H</mi><mn>0</mn></msub></math>, not that <math><msub><mi>H</mi><mn>0</mn></msub></math> is proved true.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Interactive P-Value &amp; Rejection Region Simulator (Perfect Potatoes, p. 549)</h2>
+    <p>In the textbook <em>Perfect Potatoes</em> example (<math><mi>n</mi><mo>=</mo><mn>500</mn></math>), we test <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.08</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.08</mn></math> with <math><msub><mi>σ</mi><mover><mi>p</mi><mo>^</mo></mover></msub><mo>=</mo><msqrt><mfrac><mrow><mn>0.08</mn><mo>(</mo><mn>0.92</mn><mo>)</mo></mrow><mn>500</mn></mfrac></msqrt><mo>=</mo><mn>0.01213</mn></math>. Adjust the observed <math><mover><mi>p</mi><mo>^</mo></mover></math> and <math><mi>α</mi></math> to see the shaded P-value and Type I error cutoff!</p>
+    <div>
+      <button onclick="setAlpha(0.10)" id="a-10" class="secondary">α = 0.10</button>
+      <button onclick="setAlpha(0.05)" id="a-05" class="active">α = 0.05</button>
+      <button onclick="setAlpha(0.01)" id="a-01" class="secondary">α = 0.01</button>
+    </div>
+    <div class="lab-grid" style="margin-top:12px;">
+      <svg id="normSvg" viewBox="0 0 500 300"></svg>
+      <div class="panel">
+        <label style="font-weight:600;">Observed sample proportion <math><mover><mi>p</mi><mo>^</mo></mover></math>: <span id="phatLbl">0.100</span></label>
+        <input type="range" id="phatSlider" min="0.05" max="0.12" step="0.002" value="0.100" oninput="drawNorm()" onchange="drawNorm()">
+        <div class="kv"><span>Null Mean <math><msub><mi>μ</mi><mover><mi>p</mi><mo>^</mo></mover></msub></math></span><strong>0.080</strong></div>
+        <div class="kv"><span>Null SD <math><msub><mi>σ</mi><mover><mi>p</mi><mo>^</mo></mover></msub></math></span><strong>0.01213</strong></div>
+        <div class="kv"><span>Test Statistic z</span><strong id="zOut">1.65</strong></div>
+        <div class="kv"><span>P-value (right tail)</span><strong id="pvalOut">0.0496</strong></div>
+        <div class="kv"><span>Critical Cutoff (<math><mi>α</mi></math>)</span><strong id="critOut">0.1000</strong></div>
+        <div class="kv"><span>Decision</span><strong id="decOut">Reject H₀</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Type I and Type II Errors (Figure 9.2, p. 548)</h2>
+    <table class="err-tbl">
+      <tr>
+        <th colspan="2" rowspan="2"></th>
+        <th colspan="2">Truth about the Population</th>
+      </tr>
+      <tr>
+        <th><math><msub><mi>H</mi><mn>0</mn></msub></math> is true</th>
+        <th><math><msub><mi>H</mi><mi>a</mi></msub></math> is true</th>
+      </tr>
+      <tr>
+        <th rowspan="2">Conclusion based on sample</th>
+        <th>Reject <math><msub><mi>H</mi><mn>0</mn></msub></math></th>
+        <td class="t1-cell">Type I Error<br><small>P(Type I Error) = α</small></td>
+        <td class="ok-cell">Correct Conclusion</td>
+      </tr>
+      <tr>
+        <th>Fail to reject <math><msub><mi>H</mi><mn>0</mn></msub></math></th>
+        <td class="ok-cell">Correct Conclusion</td>
+        <td class="t2-cell">Type II Error<br><small>P(Type II Error) = β</small></td>
+      </tr>
+    </table>
+    <p><strong>Memory Trick (p. 548):</strong> <em>“Fail to” goes with Type II!</em> A Type I error rejects a true <math><msub><mi>H</mi><mn>0</mn></msub></math>; a Type II error fails to reject a false <math><msub><mi>H</mi><mn>0</mn></msub></math>.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Check Your Understanding</h2>
+    <div class="cyu-q">
+      <strong>Q1.</strong> In the <em>Better Batteries</em> example (<math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>=</mo><mn>30</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>μ</mi><mo>&gt;</mo><mn>30</mn></math>), researchers obtain <math><mtext>P-value</mtext><mo>=</mo><mn>0.0729</mn></math>. What is the conclusion at <math><mi>α</mi><mo>=</mo><mn>0.05</mn></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> Reject <math><msub><mi>H</mi><mn>0</mn></msub></math>; there is convincing evidence that mean life exceeds 30 hours.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, true)"> Fail to reject <math><msub><mi>H</mi><mn>0</mn></msub></math>; there is not convincing evidence that mean life exceeds 30 hours.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> Accept <math><msub><mi>H</mi><mn>0</mn></msub></math>; mean life is definitely 30 hours.</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <strong>Q2.</strong> If a significance test uses <math><mi>α</mi><mo>=</mo><mn>0.01</mn></math>, what is the probability of committing a Type I error when <math><msub><mi>H</mi><mn>0</mn></msub></math> is actually true?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, true)"> 0.01</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> 0.99</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> 0.05</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+let alpha = 0.05;
+const mu = 0.08, sd = 0.012132;
+const zCritMap = {0.10: 1.2816, 0.05: 1.6449, 0.01: 2.3263};
+
+function normCDF(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z*z/2);
+  let p = d * t * (0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+
+function setAlpha(a) {
+  alpha = a;
+  document.querySelectorAll("[id^='a-']").forEach(b=>b.classList.remove("active"));
+  const id = a===0.10 ? "a-10" : a===0.05 ? "a-05" : "a-01";
+  document.getElementById(id).classList.add("active");
+  drawNorm();
+}
+
+function drawNorm() {
+  const phat = parseFloat(document.getElementById("phatSlider").value);
+  const z = (phat - mu) / sd;
+  const pval = 1 - normCDF(z);
+  const critP = mu + zCritMap[alpha]*sd;
+  const reject = pval < alpha;
+
+  document.getElementById("phatLbl").textContent = phat.toFixed(3);
+  document.getElementById("zOut").textContent = z.toFixed(2);
+  document.getElementById("pvalOut").textContent = pval.toFixed(4);
+  document.getElementById("critOut").textContent = critP.toFixed(4);
+  const dEl = document.getElementById("decOut");
+  dEl.textContent = reject ? `Reject H₀ (P < ${alpha})` : `Fail to reject H₀ (P ≥ ${alpha})`;
+  dEl.style.color = reject ? "#b91c1c" : "#0f766e";
+
+  const svg = document.getElementById("normSvg");
+  const W=500, H=300, padL=30, padR=20, padT=25, padB=45, pw=W-padL-padR, ph=H-padT-padB;
+  const xMin = mu - 3.5*sd, xMax = mu + 3.5*sd;
+  const toX = x => padL + ((x - xMin)/(xMax - xMin))*pw;
+  const pdf = x => Math.exp(-0.5*((x-mu)/sd)**2);
+  const toY = v => padT + ph - v*(ph*0.88);
+
+  let curve = "", shade = "";
+  const steps = 160;
+  for (let i=0; i<=steps; i++) {
+    const x = xMin + (xMax - xMin)*i/steps;
+    const px = toX(x), py = toY(pdf(x));
+    curve += (i===0?"M":"L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+  }
+  const startX = Math.max(xMin, Math.min(xMax, phat));
+  shade = `M${toX(startX).toFixed(1)},${toY(0).toFixed(1)} `;
+  for (let i=0; i<=60; i++) {
+    const x = startX + (xMax - startX)*i/60;
+    shade += `L${toX(x).toFixed(1)},${toY(pdf(x)).toFixed(1)} `;
+  }
+  shade += `L${toX(xMax).toFixed(1)},${toY(0).toFixed(1)} Z`;
+
+  let h = `<path d="${shade}" fill="rgba(185,28,28,0.28)"/>`;
+  h += `<path d="${curve}" fill="none" stroke="#1e293b" stroke-width="2.4"/>`;
+  h += `<line x1="${padL}" y1="${toY(0)}" x2="${padL+pw}" y2="${toY(0)}" stroke="#475569" stroke-width="1.5"/>`;
+  h += `<line x1="${toX(critP)}" y1="${padT}" x2="${toX(critP)}" y2="${toY(0)}" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>`;
+  h += `<text x="${toX(critP)}" y="${padT+12}" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">α=${alpha} cutoff (${critP.toFixed(3)})</text>`;
+  h += `<line x1="${toX(phat)}" y1="${padT+24}" x2="${toX(phat)}" y2="${toY(0)}" stroke="#b91c1c" stroke-width="2.2"/>`;
+  h += `<text x="${toX(phat)}" y="${toY(0)+32}" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">p̂=${phat.toFixed(3)}</text>`;
+  for (let k=-3; k<=3; k++) {
+    const xv = mu + k*sd;
+    h += `<text x="${toX(xv)}" y="${toY(0)+16}" text-anchor="middle" font-size="10" fill="#475569">${xv.toFixed(3)}</text>`;
+  }
+  svg.innerHTML = h;
+}
+
+function checkCYU(q, ok) {
+  const el = document.getElementById("fb"+q);
+  el.textContent = ok ? "Correct!" : "Review Section 9.1 rules above and try again.";
+  el.style.color = ok ? "#15803d" : "#b91c1c";
+}
+
+setAlpha(0.05);
+</script>
+</body>
+</html>

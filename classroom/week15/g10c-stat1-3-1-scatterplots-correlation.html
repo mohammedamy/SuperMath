@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10C AP Statistics I — 3.1 Scatterplots and Correlation</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1e293b; --muted: #64748b;
+    --primary: #1d4ed8; --primary-soft: #dbeafe; --accent: #0f766e; --accent-soft: #ccfbf1;
+    --warn: #b45309; --warn-soft: #fef3c7; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 28px 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+  h1 { margin: 6px 0 4px; font-size: 28px; }
+  .sub { opacity: 0.92; font-size: 15px; margin: 0; }
+  main { padding: 24px 0 56px; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top: 0; color: #0f172a; font-size: 20px; border-bottom: 2px solid var(--primary-soft); padding-bottom: 8px; }
+  h3 { color: var(--primary); font-size: 16px; margin: 16px 0 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .callout { background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+  .callout.teal { background: var(--accent-soft); border-left-color: var(--accent); }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; text-align: center; margin: 12px 0; font-size: 1.08rem; overflow-x: auto; }
+  math { font-size: 1.08em; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+  button { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  button.secondary { background: #e2e8f0; color: #0f172a; }
+  button.active { background: #0f766e; color: #fff; }
+  button:hover { opacity: 0.92; }
+  .canvas-wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 780px) { .canvas-wrap { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+  .stat-panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 14px; }
+  .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+  .r-big { font-size: 26px; font-weight: 800; color: var(--primary); text-align: center; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  .cyu-q { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .cyu-opt { display: block; margin: 6px 0; cursor: pointer; }
+  .feedback { margin-top: 8px; font-weight: 600; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">Class: G10C — AP Statistics I</span>
+      <span class="badge">Week 15: Dec 13–17, 2026</span>
+      <span class="badge">Standard: CCSS.HSS-ID.B.6</span>
+      <span class="badge">Posted: Mon, Dec 14, 2026</span>
+      <span class="badge">Deadline: Mon, Dec 21, 2026 (7 days)</span>
+    </div>
+    <h1>Section 3.1: Scatterplots and Correlation</h1>
+    <p class="sub">Textbook Reference: <em>The Practice of Statistics</em> (G10 Stat 25-26), pp. 143–160</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Learning Objectives</h2>
+    <ul>
+      <li>Identify explanatory (<math><mi>x</mi></math>) and response (<math><mi>y</mi></math>) variables in a two-variable quantitative relationship.</li>
+      <li>Construct and interpret a scatterplot by describing <strong>Direction</strong>, <strong>Form</strong>, <strong>Strength</strong>, and <strong>Outliers</strong> (<strong>DFSO</strong>).</li>
+      <li>Compute and interpret the linear correlation coefficient <math><mi>r</mi></math>, and recognize key properties and cautions.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. Describing a Scatterplot (DFSO Framework)</h2>
+    <div class="grid-2">
+      <div class="callout">
+        <strong>Direction:</strong>
+        <ul>
+          <li><strong>Positive association:</strong> Above-average <math><mi>x</mi></math> tends to accompany above-average <math><mi>y</mi></math>.</li>
+          <li><strong>Negative association:</strong> Above-average <math><mi>x</mi></math> tends to accompany below-average <math><mi>y</mi></math>.</li>
+        </ul>
+      </div>
+      <div class="callout teal">
+        <strong>Form, Strength &amp; Outliers:</strong>
+        <ul>
+          <li><strong>Form:</strong> Linear (straight line), curved, or clustered.</li>
+          <li><strong>Strength:</strong> How tightly points follow a clear form (strong, moderate, weak).</li>
+          <li><strong>Outliers:</strong> Individual points falling outside the overall pattern.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Textbook Example: SEC Football (p. 147 &amp; p. 154)</h3>
+    <p>In the Southeastern Conference dataset (<math><mi>n</mi><mo>=</mo><mn>12</mn></math> teams), points per game (<math><mi>x</mi></math>, <math><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mn>27.07</mn></math>, <math><msub><mi>s</mi><mi>x</mi></msub><mo>=</mo><mn>7.16</mn></math>) and wins (<math><mi>y</mi></math>, <math><mover><mi>y</mi><mo>¯</mo></mover><mo>=</mo><mn>8.08</mn></math>, <math><msub><mi>s</mi><mi>y</mi></msub><mo>=</mo><mn>3.34</mn></math>) show a <strong>strong, positive, linear</strong> relationship with <math><mi>r</mi><mo>=</mo><mn>0.936</mn></math> and no major outliers.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Native Formula &amp; Meaning of Correlation <math><mi>r</mi></math></h2>
+    <div class="formula-box">
+      <math display="block">
+        <mi>r</mi>
+        <mo>=</mo>
+        <mfrac>
+          <mn>1</mn>
+          <mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+        </mfrac>
+        <munderover>
+          <mo>∑</mo>
+          <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+          <mi>n</mi>
+        </munderover>
+        <mrow>
+          <mo>(</mo>
+          <mfrac>
+            <mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover></mrow>
+            <msub><mi>s</mi><mi>x</mi></msub>
+          </mfrac>
+          <mo>)</mo>
+        </mrow>
+        <mrow>
+          <mo>(</mo>
+          <mfrac>
+            <mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover></mrow>
+            <msub><mi>s</mi><mi>y</mi></msub>
+          </mfrac>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mfrac>
+          <mn>1</mn>
+          <mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+        </mfrac>
+        <mo>∑</mo>
+        <msub><mi>z</mi><mi>x</mi></msub>
+        <msub><mi>z</mi><mi>y</mi></msub>
+      </math>
+    </div>
+    <p>For Alabama (<math><mi>x</mi><mo>=</mo><mn>34.8</mn></math>, <math><mi>y</mi><mo>=</mo><mn>12</mn></math>):
+      <math><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mn>34.8</mn><mo>−</mo><mn>27.07</mn></mrow><mn>7.16</mn></mfrac><mo>=</mo><mn>1.08</mn></math> and
+      <math><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mn>12</mn><mo>−</mo><mn>8.08</mn></mrow><mn>3.34</mn></mfrac><mo>=</mo><mn>1.17</mn></math>, giving <math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub><mo>=</mo><mn>1.2636</mn></math>.
+    </p>
+
+    <h3>Correlation Spectrum Diagram</h3>
+    <svg viewBox="0 0 760 110" aria-label="Correlation r spectrum from -1 to +1">
+      <defs>
+        <linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#dc2626"/>
+          <stop offset="50%" stop-color="#94a3b8"/>
+          <stop offset="100%" stop-color="#16a34a"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="34" width="680" height="16" rx="8" fill="url(#rgrad)"/>
+      <g font-family="sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">
+        <line x1="40" y1="26" x2="40" y2="58" stroke="#1e293b" stroke-width="2"/><text x="40" y="75" font-weight="bold">−1.0</text><text x="40" y="92" fill="#dc2626">Perfect Negative</text>
+        <line x1="210" y1="28" x2="210" y2="56" stroke="#1e293b"/><text x="210" y="75">−0.5</text><text x="210" y="92">Moderate Neg.</text>
+        <line x1="380" y1="26" x2="380" y2="58" stroke="#1e293b" stroke-width="2"/><text x="380" y="75" font-weight="bold">0</text><text x="380" y="92" fill="#64748b">No Linear Rel.</text>
+        <line x1="550" y1="28" x2="550" y2="56" stroke="#1e293b"/><text x="550" y="75">+0.5</text><text x="550" y="92">Moderate Pos.</text>
+        <line x1="720" y1="26" x2="720" y2="58" stroke="#1e293b" stroke-width="2"/><text x="720" y="75" font-weight="bold">+1.0</text><text x="720" y="92" fill="#16a34a">Perfect Positive</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="card">
+    <h2>4. Interactive Scatterplot &amp; Correlation Lab</h2>
+    <p>Click inside the plot to add points, click an existing point to remove it, or load textbook datasets to test how quadrants <math><mo>(</mo><mover><mi>x</mi><mo>¯</mo></mover><mo>,</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo></math> and outliers change <math><mi>r</mi></math>.</p>
+    <div class="controls">
+      <button onclick="loadDataset('sec')" id="btn-sec" class="active">SEC Football (p. 154)</button>
+      <button onclick="loadDataset('manatee')" id="btn-manatee" class="secondary">Manatees Sample (p. 148)</button>
+      <button onclick="loadDataset('curved')" id="btn-curved" class="secondary">Curved Pattern (r ≈ 0)</button>
+      <button onclick="loadDataset('outlier')" id="btn-outlier" class="secondary">Outlier Effect Demo</button>
+      <button onclick="toggleMeans()" class="secondary">Toggle (x̄, ȳ) Crosshairs</button>
+      <button onclick="loadDataset(current)" class="secondary">Reset Dataset</button>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="scatterSvg" viewBox="0 0 520 360" style="cursor:crosshair"></svg>
+      <div class="stat-panel">
+        <div class="r-big" id="rDisplay">r = 0.936</div>
+        <div class="stat-row"><span>Count (n)</span><strong id="nDisplay">12</strong></div>
+        <div class="stat-row"><span>Mean x̄</span><strong id="xMeanDisplay">27.07</strong></div>
+        <div class="stat-row"><span>SD s<sub>x</sub></span><strong id="xSdDisplay">7.16</strong></div>
+        <div class="stat-row"><span>Mean ȳ</span><strong id="yMeanDisplay">8.08</strong></div>
+        <div class="stat-row"><span>SD s<sub>y</sub></span><strong id="ySdDisplay">3.34</strong></div>
+        <div class="stat-row"><span>Interpretation</span><strong id="interpDisplay">Strong Positive</strong></div>
+        <p style="font-size:12px; color:var(--muted); margin:10px 0 0;">Dashed lines split data at (<math><mover><mi>x</mi><mo>¯</mo></mover><mo>,</mo><mover><mi>y</mi><mo>¯</mo></mover></math>). Points in Upper-Right &amp; Lower-Left give positive <math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub></math>; Upper-Left &amp; Lower-Right give negative <math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub></math>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5. Key Facts &amp; Cautions About Correlation (pp. 156–157)</h2>
+    <div class="callout warn">
+      <ul>
+        <li><strong>Correlation does not imply causation!</strong> (e.g., cell phone ownership and AP pass rates both rose over time.)</li>
+        <li><strong>Both variables must be quantitative</strong> (never compute <math><mi>r</mi></math> for categorical variables like city).</li>
+        <li><strong>No units &amp; unit-invariant:</strong> Switching inches to cm or swapping <math><mi>x</mi></math> and <math><mi>y</mi></math> leaves <math><mi>r</mi></math> unchanged.</li>
+        <li><strong>Measures LINEAR strength only:</strong> <math><mi>r</mi><mo>≈</mo><mn>0</mn></math> can still hide a strong curved pattern; always plot your data!</li>
+        <li><strong>Not resistant to outliers:</strong> A single extreme point can dramatically raise or lower <math><mi>r</mi></math>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6. Check Your Understanding (Interactive Self-Check)</h2>
+    <div class="cyu-q">
+      <strong>Q1.</strong> If we convert height from inches to centimeters and weight from pounds to kilograms, how does the correlation <math><mi>r</mi></math> change?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> It increases by a factor of 2.54.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, true)"> It stays exactly the same.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> Its sign flips.</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <strong>Q2.</strong> A scatterplot shows a smooth upside-down U-shaped parabola with <math><mi>r</mi><mo>=</mo><mn>0.02</mn></math>. What is true?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> There is no relationship between <math><mi>x</mi></math> and <math><mi>y</mi></math>.</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, true)"> There is almost no <em>linear</em> relationship, even though a strong curved relationship exists.</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> An arithmetic mistake occurred because <math><mi>r</mi></math> must be negative.</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const datasets = {
+  sec: {
+    xLabel: "Points per game", yLabel: "Wins", xMin: 12, xMax: 40, yMin: 0, yMax: 15,
+    pts: [[34.8,12],[36.8,11],[25.7,8],[25.5,7],[32.0,10],[15.8,5],[35.7,13],[16.1,2],[25.3,7],[30.1,11],[20.3,5],[26.7,6]]
+  },
+  manatee: {
+    xLabel: "Boats (1000s)", yLabel: "Manatees killed", xMin: 400, xMax: 1100, yMin: 0, yMax: 110,
+    pts: [[447,13],[498,16],[559,34],[614,33],[675,43],[719,47],[732,60],[830,82],[944,81],[983,69],[1024,92],[942,83]]
+  },
+  curved: {
+    xLabel: "x", yLabel: "y", xMin: -5, xMax: 5, yMin: 0, yMax: 28,
+    pts: [[-4,2],[-3,8],[-2,14],[-1,20],[0,24],[1,20],[2,14],[3,8],[4,2]]
+  },
+  outlier: {
+    xLabel: "x", yLabel: "y", xMin: 0, xMax: 12, yMin: 0, yMax: 12,
+    pts: [[1,2],[1.5,2.4],[2,2.1],[2.3,2.8],[2.7,3.1],[3,3.5],[3.5,3.2],[10,2]]
+  }
+};
+let current = "sec";
+let showMeans = true;
+let pts = [];
+let meta = {};
+
+function loadDataset(k) {
+  current = k;
+  meta = {...datasets[k]};
+  pts = datasets[k].pts.map(p => [...p]);
+  document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
+  const b = document.getElementById("btn-"+k);
+  if (b) b.classList.add("active");
+  render();
+}
+function toggleMeans() { showMeans = !showMeans; render(); }
+
+function stats(arr) {
+  const n = arr.length;
+  if (n < 2) return {n, mx:0, sx:0, my:0, sy:0, r:NaN};
+  const mx = arr.reduce((a,p)=>a+p[0],0)/n;
+  const my = arr.reduce((a,p)=>a+p[1],0)/n;
+  const sx = Math.sqrt(arr.reduce((a,p)=>a+(p[0]-mx)**2,0)/(n-1));
+  const sy = Math.sqrt(arr.reduce((a,p)=>a+(p[1]-my)**2,0)/(n-1));
+  let sum = 0;
+  if (sx > 0 && sy > 0) {
+    for (const p of arr) sum += ((p[0]-mx)/sx)*((p[1]-my)/sy);
+    return {n, mx, sx, my, sy, r: sum/(n-1)};
+  }
+  return {n, mx, sx, my, sy, r: 0};
+}
+
+function render() {
+  const svg = document.getElementById("scatterSvg");
+  const W=520, H=360, padL=56, padR=20, padT=20, padB=46;
+  const pw = W-padL-padR, ph = H-padT-padB;
+  const toX = x => padL + ((x - meta.xMin)/(meta.xMax - meta.xMin))*pw;
+  const toY = y => padT + ph - ((y - meta.yMin)/(meta.yMax - meta.yMin))*ph;
+
+  const s = stats(pts);
+  document.getElementById("nDisplay").textContent = s.n;
+  document.getElementById("xMeanDisplay").textContent = s.mx.toFixed(2);
+  document.getElementById("xSdDisplay").textContent = s.sx.toFixed(2);
+  document.getElementById("yMeanDisplay").textContent = s.my.toFixed(2);
+  document.getElementById("ySdDisplay").textContent = s.sy.toFixed(2);
+  document.getElementById("rDisplay").textContent = isNaN(s.r) ? "r = N/A" : `r = ${s.r.toFixed(3)}`;
+  const ar = Math.abs(s.r);
+  let interp = isNaN(s.r) ? "Need ≥ 2 points" : (ar >= 0.8 ? "Strong" : ar >= 0.5 ? "Moderate" : "Weak") + (s.r >= 0 ? " Positive" : " Negative");
+  if (!isNaN(s.r) && ar < 0.15) interp = "Very Weak / None";
+  document.getElementById("interpDisplay").textContent = interp;
+
+  let html = `<defs><clipPath id="scatterClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  html += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1"/>`;
+  for (let i=0; i<=4; i++) {
+    const xv = meta.xMin + (meta.xMax - meta.xMin)*i/4;
+    const yv = meta.yMin + (meta.yMax - meta.yMin)*i/4;
+    const px = toX(xv), py = toY(yv);
+    html += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT+ph}" stroke="#e2e8f0" stroke-width="1"/>`;
+    html += `<text x="${px}" y="${padT+ph+16}" text-anchor="middle" font-size="11" fill="#475569">${Number.isInteger(xv)?xv:xv.toFixed(1)}</text>`;
+    html += `<line x1="${padL}" y1="${py}" x2="${padL+pw}" y2="${py}" stroke="#e2e8f0" stroke-width="1"/>`;
+    html += `<text x="${padL-8}" y="${py+4}" text-anchor="end" font-size="11" fill="#475569">${Number.isInteger(yv)?yv:yv.toFixed(1)}</text>`;
+  }
+  html += `<text x="${padL+pw/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">${meta.xLabel}</text>`;
+  html += `<text x="16" y="${padT+ph/2}" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 16 ${padT+ph/2})">${meta.yLabel}</text>`;
+
+  let inner = "";
+  if (showMeans && s.n >= 2) {
+    const mxp = toX(s.mx), myp = toY(s.my);
+    inner += `<line x1="${mxp}" y1="${padT}" x2="${mxp}" y2="${padT+ph}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+    inner += `<line x1="${padL}" y1="${myp}" x2="${padL+pw}" y2="${myp}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+  }
+  pts.forEach((p, idx) => {
+    const cx = toX(p[0]), cy = toY(p[1]);
+    inner += `<circle cx="${cx}" cy="${cy}" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="1.5" data-idx="${idx}" style="cursor:pointer"/>`;
+  });
+  html += `<g clip-path="url(#scatterClip)">${inner}</g>`;
+  svg.innerHTML = html;
+}
+
+document.getElementById("scatterSvg").addEventListener("click", (e) => {
+  const idx = e.target.getAttribute("data-idx");
+  if (idx !== null) { pts.splice(Number(idx), 1); render(); return; }
+  const svg = document.getElementById("scatterSvg");
+  const rect = svg.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (520 / rect.width);
+  const sy = (e.clientY - rect.top) * (360 / rect.height);
+  const padL=56, padR=20, padT=20, padB=46, pw=520-padL-padR, ph=360-padT-padB;
+  if (sx >= padL && sx <= padL+pw && sy >= padT && sy <= padT+ph) {
+    const x = meta.xMin + ((sx - padL)/pw)*(meta.xMax - meta.xMin);
+    const y = meta.yMin + ((padT+ph - sy)/ph)*(meta.yMax - meta.yMin);
+    pts.push([x, y]);
+    render();
+  }
+});
+
+function checkCYU(q, ok) {
+  const el = document.getElementById("fb"+q);
+  el.textContent = ok ? "Correct! Well done." : "Not quite — review the correlation properties above and try again.";
+  el.style.color = ok ? "#15803d" : "#b91c1c";
+}
+
+loadDataset("sec");
+</script>
+</body>
+</html>

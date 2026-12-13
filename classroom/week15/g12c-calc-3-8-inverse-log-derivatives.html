@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Calculus AB — 3.8 Derivatives of Inverse Functions and Logarithms</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --ink: #1e293b; --muted: #64748b;
+    --primary: #0f766e; --primary-soft: #ccfbf1; --blue: #1d4ed8; --blue-soft: #dbeafe; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #115e59, #0f766e); color: #fff; padding: 28px 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  h1 { margin: 6px 0 4px; font-size: 28px; }
+  .sub { opacity: 0.92; font-size: 15px; margin: 0; }
+  main { padding: 24px 0 56px; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top: 0; font-size: 20px; border-bottom: 2px solid var(--primary-soft); padding-bottom: 8px; }
+  h3 { color: var(--primary); font-size: 16px; margin: 16px 0 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; margin: 10px 0; overflow-x: auto; }
+  .callout { background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .callout.blue { background: var(--blue-soft); border-left-color: var(--blue); }
+  .lab-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+  .panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 14px; }
+  button { background: var(--primary); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; margin: 4px 4px 4px 0; }
+  button.secondary { background: #e2e8f0; color: #0f172a; }
+  button.active { background: #1d4ed8; color: #fff; }
+  input[type=range] { width: 100%; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .kv:last-child { border-bottom: none; }
+  .cyu-q { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .cyu-opt { display: block; margin: 6px 0; cursor: pointer; }
+  .feedback { margin-top: 8px; font-weight: 600; font-size: 14px; }
+  .e-lab { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">Class: G12C — AP Calculus AB</span>
+      <span class="badge">Week 15: Dec 13–17, 2026</span>
+      <span class="badge">Standard: HSF-LE.A.1</span>
+      <span class="badge">Posted: Sun, Dec 13, 2026</span>
+      <span class="badge">Deadline: Sun, Dec 20, 2026 (7 days)</span>
+    </div>
+    <h1>Section 3.8: Derivatives of Inverse Functions and Logarithms</h1>
+    <p class="sub">Textbook Reference: <em>Thomas’ Calculus: Early Transcendentals</em> (SI Units), pp. 189–199</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Theorem 3: Derivative Rule for Inverses (p. 190)</h2>
+    <div class="callout">
+      If <math><mi>f</mi></math> has an interval <math><mi>I</mi></math> as domain and <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math> exists and is never zero on <math><mi>I</mi></math>, then <math><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> is differentiable at every point in its domain. The slope of <math><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> at <math><mi>b</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></math> is the <strong>reciprocal</strong> of the slope of <math><mi>f</mi></math> at <math><mi>a</mi><mo>=</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>b</mi><mo>)</mo></math>:
+    </div>
+    <div class="formula-box">
+      <math display="block">
+        <msup><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mo>'</mo></msup><mo>(</mo><mi>b</mi><mo>)</mo>
+        <mo>=</mo>
+        <mfrac><mn>1</mn><mrow><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>b</mi><mo>)</mo><mo>)</mo></mrow></mfrac>
+        <mo>=</mo>
+        <mfrac><mn>1</mn><mrow><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac>
+      </math>
+    </div>
+    <p><strong>Textbook Example 2 (p. 191):</strong> Let <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn></math> (<math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>). Find <math><mfrac><mrow><mi>d</mi><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></math> at <math><mi>b</mi><mo>=</mo><mn>6</mn><mo>=</mo><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo></math>. Since <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></math>, <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>12</mn></math>, so <math><msup><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mo>'</mo></msup><mo>(</mo><mn>6</mn><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></math>.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Interactive Inverse Slope &amp; Symmetry Explorer</h2>
+    <p>Explore how reflecting <math><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> across <math><mi>y</mi><mo>=</mo><mi>x</mi></math> exchanges <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↔</mo><mo>(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> and inverts the tangent slope from <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></math> to <math><mn>1</mn><mo>/</mo><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></math>.</p>
+    <div>
+      <button onclick="setPair('exp')" id="p-exp" class="active">eˣ &amp; ln x</button>
+      <button onclick="setPair('sq')" id="p-sq" class="secondary">x² (x&gt;0) &amp; √x (Ex 1)</button>
+      <button onclick="setPair('cub')" id="p-cub" class="secondary">x³ − 2 &amp; (x+2)¹/³ (Ex 2)</button>
+    </div>
+    <div class="lab-grid" style="margin-top:12px;">
+      <svg id="invSvg" viewBox="0 0 440 400"></svg>
+      <div class="panel">
+        <label style="font-weight:600;">Move <math><mi>a</mi></math>: <span id="aVal">1.00</span></label>
+        <input type="range" id="aSlider" min="0.2" max="2.4" step="0.05" value="1.0" oninput="drawInv()" onchange="drawInv()">
+        <div class="kv"><span>Point on f(x)</span><strong id="ptF">(1.00, 2.72)</strong></div>
+        <div class="kv"><span>Slope f'(a)</span><strong id="slF">2.718</strong></div>
+        <div class="kv"><span>Point on f⁻¹(x)</span><strong id="ptInv">(2.72, 1.00)</strong></div>
+        <div class="kv"><span>Slope (f⁻¹)'(b) = 1/f'(a)</span><strong id="slInv">0.368</strong></div>
+        <div class="kv"><span>Product f'(a)·(f⁻¹)'(b)</span><strong>1.000</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Essential Derivative Formulas (Equations 2–9, pp. 192–197)</h2>
+    <div class="grid-2">
+      <div class="formula-box">
+        <strong>Natural Logarithm</strong>
+        <math display="block">
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>ln</mi><mo>|</mo><mi>x</mi><mo>|</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.5em"/><mo>(</mo><mi>x</mi><mo>≠</mo><mn>0</mn><mo>)</mo>
+        </math>
+        <math display="block">
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>ln</mi><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mi>u</mi></mfrac><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width="0.5em"/><mo>(</mo><mi>u</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo>
+        </math>
+      </div>
+      <div class="formula-box">
+        <strong>General Exponential &amp; Logarithm (<math><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>≠</mo><mn>1</mn></math>)</strong>
+        <math display="block">
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>a</mi><mi>u</mi></msup><mo>=</mo><msup><mi>a</mi><mi>u</mi></msup><mi>ln</mi><mi>a</mi><mo>·</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac>
+        </math>
+        <math display="block">
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msub><mi>log</mi><mi>a</mi></msub><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>u</mi><mi>ln</mi><mi>a</mi></mrow></mfrac><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac>
+        </math>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <strong>Logarithmic Differentiation (Examples 6 &amp; 7, pp. 195–197):</strong>
+      For complicated products/quotients/powers or variable-base exponents like <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mi>x</mi></msup></math> (<math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>):
+      <ol>
+        <li>Take <math><mi>ln</mi></math> of both sides: <math><mi>ln</mi><mi>y</mi><mo>=</mo><mi>x</mi><mi>ln</mi><mi>x</mi></math>.</li>
+        <li>Differentiate implicitly: <math><mfrac><mn>1</mn><mi>y</mi></mfrac><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>ln</mi><mi>x</mi><mo>+</mo><mn>1</mn></math>.</li>
+        <li>Multiply by <math><mi>y</mi></math>: <math><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msup><mi>x</mi><mi>x</mi></msup><mo>(</mo><mi>ln</mi><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>.</li>
+      </ol>
+    </div>
+
+    <h3>Theorem 4: The Number <math><mi>e</mi></math> as a Limit (p. 197)</h3>
+    <div class="formula-box">
+      <math display="block">
+        <mi>e</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>x</mi></mrow></msup><mo>≈</mo><mn>2.7182818</mn>
+      </math>
+    </div>
+    <div class="e-lab">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-weight:600;">Interactive Limit Explorer (<math><mi>x</mi><mo>→</mo><mn>0</mn></math>):</span>
+        <div>
+          <button onclick="setSign(1)" id="sgn-pos" class="active">Right (+x)</button>
+          <button onclick="setSign(-1)" id="sgn-neg" class="secondary">Left (−x)</button>
+        </div>
+      </div>
+      <label style="display:block; font-weight:600; margin-top:8px;">Shrink <math><mo>|</mo><mi>x</mi><mo>|</mo></math> toward <math><mn>0</mn></math>: <span id="limXOut">+0.01000</span></label>
+      <input type="range" id="limSlider" min="0.05" max="4" step="0.05" value="2" oninput="drawLim()" onchange="drawLim()">
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="kv"><span><math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>x</mi></mrow></msup></math></span><strong id="limValOut">2.7048138</strong></div>
+        <div class="kv"><span>Error <math><mo>|</mo><mtext>approx</mtext><mo>−</mo><mi>e</mi><mo>|</mo></math></span><strong id="limErrOut">0.0134680</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Check Your Understanding</h2>
+    <div class="cyu-q">
+      <strong>Q1.</strong> If <math><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math> and <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>, what is <math><msup><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mo>'</mo></msup><mo>(</mo><mn>4</mn><mo>)</mo></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> <math><mfrac><mn>1</mn><mn>3</mn></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, true)"> <math><mn>3</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="checkCYU(1, false)"> <math><mo>−</mo><mn>3</mn></math></label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <strong>Q2.</strong> Find <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo>(</mo><msup><mn>3</mn><mrow><mi>sin</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow></math>.
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> <math><mi>sin</mi><mi>x</mi><mo>·</mo><msup><mn>3</mn><mrow><mi>sin</mi><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, true)"> <math><msup><mn>3</mn><mrow><mi>sin</mi><mi>x</mi></mrow></msup><mo>(</mo><mi>ln</mi><mn>3</mn><mo>)</mo><mi>cos</mi><mi>x</mi></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="checkCYU(2, false)"> <math><mfrac><msup><mn>3</mn><mrow><mi>sin</mi><mi>x</mi></mrow></msup><mrow><mi>ln</mi><mn>3</mn></mrow></mfrac><mi>cos</mi><mi>x</mi></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const pairs = {
+  exp: {
+    nameF: "y = eˣ", nameInv: "y = ln x", min: -2, max: 6, aMin: -0.8, aMax: 1.7, aDef: 1.0,
+    f: x => Math.exp(x), df: x => Math.exp(x), inv: x => x>0 ? Math.log(x) : NaN
+  },
+  sq: {
+    nameF: "y = x² (x>0)", nameInv: "y = √x", min: -0.5, max: 6, aMin: 0.4, aMax: 2.3, aDef: 1.5,
+    f: x => x>=0 ? x*x : NaN, df: x => 2*x, inv: x => x>=0 ? Math.sqrt(x) : NaN
+  },
+  cub: {
+    nameF: "y = x³ − 2 (x>0)", nameInv: "y = (x+2)¹/³", min: -2.5, max: 7, aMin: 0.5, aMax: 2.0, aDef: 2.0,
+    f: x => x>=0 ? x**3 - 2 : NaN, df: x => 3*x*x, inv: x => Math.cbrt(x+2)
+  }
+};
+let cur = "exp";
+let limSign = 1;
+
+function setPair(k) {
+  cur = k;
+  document.querySelectorAll("[id^='p-']").forEach(b=>b.classList.remove("active"));
+  document.getElementById("p-"+k).classList.add("active");
+  const sl = document.getElementById("aSlider");
+  sl.min = pairs[k].aMin; sl.max = pairs[k].aMax; sl.value = pairs[k].aDef;
+  drawInv();
+}
+
+function drawInv() {
+  const p = pairs[cur];
+  const a = parseFloat(document.getElementById("aSlider").value);
+  const b = p.f(a);
+  const slopeF = p.df(a);
+  const slopeInv = 1 / slopeF;
+
+  document.getElementById("aVal").textContent = a.toFixed(2);
+  document.getElementById("ptF").textContent = `(${a.toFixed(2)}, ${b.toFixed(2)})`;
+  document.getElementById("slF").textContent = slopeF.toFixed(3);
+  document.getElementById("ptInv").textContent = `(${b.toFixed(2)}, ${a.toFixed(2)})`;
+  document.getElementById("slInv").textContent = slopeInv.toFixed(3);
+
+  const svg = document.getElementById("invSvg");
+  const W=440, H=400, pad=36, pw=W-2*pad, ph=H-2*pad;
+  const toX = x => pad + ((x - p.min)/(p.max - p.min))*pw;
+  const toY = y => pad + ph - ((y - p.min)/(p.max - p.min))*ph;
+
+  let h = `<defs><clipPath id="invClip"><rect x="${pad}" y="${pad}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  h += `<rect x="${pad}" y="${pad}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1"/>`;
+
+  const tStart = Math.ceil(p.min), tEnd = Math.floor(p.max);
+  let ticks = "";
+  for (let t = tStart; t <= tEnd; t++) {
+    const gx = toX(t), gy = toY(t);
+    h += `<line x1="${gx.toFixed(1)}" y1="${pad}" x2="${gx.toFixed(1)}" y2="${pad+ph}" stroke="#eef2f6" stroke-width="1"/>`;
+    h += `<line x1="${pad}" y1="${gy.toFixed(1)}" x2="${pad+pw}" y2="${gy.toFixed(1)}" stroke="#eef2f6" stroke-width="1"/>`;
+    ticks += `<text x="${gx.toFixed(1)}" y="${pad+ph+14}" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`;
+    ticks += `<text x="${pad-6}" y="${(gy+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${t}</text>`;
+  }
+
+  let clipped = `<line x1="${toX(p.min)}" y1="${toY(0)}" x2="${toX(p.max)}" y2="${toY(0)}" stroke="#94a3b8"/>`;
+  clipped += `<line x1="${toX(0)}" y1="${toY(p.min)}" x2="${toX(0)}" y2="${toY(p.max)}" stroke="#94a3b8"/>`;
+  clipped += `<line x1="${toX(p.min)}" y1="${toY(p.min)}" x2="${toX(p.max)}" y2="${toY(p.max)}" stroke="#94a3b8" stroke-dasharray="6,4"/>`;
+
+  const pathFor = (fn, col) => {
+    let d="", pen=false;
+    for (let i=0; i<=220; i++) {
+      const x = p.min + (p.max - p.min)*i/220;
+      const y = fn(x);
+      if (isNaN(y) || y < p.min - 1 || y > p.max + 1) { pen=false; continue; }
+      d += (pen?"L":"M") + toX(x).toFixed(1) + "," + toY(y).toFixed(1) + " ";
+      pen=true;
+    }
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+  };
+  clipped += pathFor(p.f, "#0f766e");
+  clipped += pathFor(p.inv, "#1d4ed8");
+
+  const dx = 1.2;
+  clipped += `<line x1="${toX(a-dx)}" y1="${toY(b-slopeF*dx)}" x2="${toX(a+dx)}" y2="${toY(b+slopeF*dx)}" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,2"/>`;
+  clipped += `<line x1="${toX(b-dx)}" y1="${toY(a-slopeInv*dx)}" x2="${toX(b+dx)}" y2="${toY(a+slopeInv*dx)}" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3,2"/>`;
+  clipped += `<line x1="${toX(a)}" y1="${toY(b)}" x2="${toX(b)}" y2="${toY(a)}" stroke="#cbd5e1" stroke-dasharray="3,3"/>`;
+  clipped += `<circle cx="${toX(a)}" cy="${toY(b)}" r="5.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>`;
+  clipped += `<circle cx="${toX(b)}" cy="${toY(a)}" r="5.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>`;
+
+  h += `<g clip-path="url(#invClip)">${clipped}</g>${ticks}`;
+  h += `<rect x="${pad+6}" y="${pad+6}" width="136" height="40" rx="6" fill="rgba(255,255,255,0.9)" stroke="#e2e8f0"/>`;
+  h += `<text x="${pad+14}" y="${pad+21}" font-size="11.5" font-weight="600" fill="#0f766e">${p.nameF}</text>`;
+  h += `<text x="${pad+14}" y="${pad+37}" font-size="11.5" font-weight="600" fill="#1d4ed8">${p.nameInv}</text>`;
+  svg.innerHTML = h;
+}
+
+function setSign(s) {
+  limSign = s;
+  document.getElementById("sgn-pos").className = s === 1 ? "active" : "secondary";
+  document.getElementById("sgn-neg").className = s === -1 ? "active" : "secondary";
+  drawLim();
+}
+
+function drawLim() {
+  const k = parseFloat(document.getElementById("limSlider").value);
+  const x = limSign * Math.pow(10, -k);
+  const val = Math.pow(1 + x, 1 / x);
+  const err = Math.abs(val - Math.E);
+  document.getElementById("limXOut").textContent = (x >= 0 ? "+" : "") + x.toFixed(5);
+  document.getElementById("limValOut").textContent = val.toFixed(7);
+  document.getElementById("limErrOut").textContent = err.toFixed(7);
+}
+
+function checkCYU(q, ok) {
+  const el = document.getElementById("fb"+q);
+  el.textContent = ok ? "Correct!" : "Check the formula in Section 3.8 and try again.";
+  el.style.color = ok ? "#15803d" : "#b91c1c";
+}
+
+setPair("exp");
+drawLim();
+</script>
+</body>
+</html>
