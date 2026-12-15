@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Calculus AB — 3.8 Daily Practice (Tue Dec 15)</title>
+<style>
+  :root {
+    --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --muted:#64748b;
+    --primary:#0f766e; --primary-soft:#ccfbf1; --accent:#1d4ed8; --border:#e2e8f0;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#0f766e,#065f46); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .canvas-wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .canvas-wrap { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:8px 13px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  button.active { background:#1d4ed8; color:#fff; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px 14px; font-weight:700; color:#065f46; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G12C — AP Calculus AB (Daily Practice)</span>
+      <span class="badge">Week 15 | Tue, Dec 15, 2026</span>
+      <span class="badge">Standard: HSF-LE.A.1</span>
+      <span class="badge">Deadline: Tue, Dec 22, 2026</span>
+    </div>
+    <h1>Section 3.8 Daily Lab: Domain-Restricted Inverses &amp; Log Derivatives</h1>
+    <p class="sub">Fresh Textbook Exercises (pp. 198–199) &amp; 5 New Self-Check Questions — <em>Thomas' Calculus</em></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Inverse Slope Explorer (Thomas Ex. 7, Ex. 8 &amp; Ex. 33)</h2>
+    <p>Switch presets from Section 3.8 Exercises and drag <math><mi>a</mi></math> to compare the tangent slope <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></math> against the reflected inverse slope <math><msup><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mo>'</mo></msup><mo>(</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math>.</p>
+    <div style="margin-bottom:10px;">
+      <button onclick="setPreset('ex7')" id="p-ex7" class="active">Ex. 7: x³ − 3x² − 1 (x ≥ 2)</button>
+      <button onclick="setPreset('ex8')" id="p-ex8" class="secondary">Ex. 8: x² − 4x − 5 (x &gt; 2)</button>
+      <button onclick="setPreset('lnln')" id="p-lnln" class="secondary">Ex. 33: ln(ln x) (x &gt; 1)</button>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="calcSvg" viewBox="0 0 440 400"></svg>
+      <div class="panel">
+        <label><strong>Select a:</strong> <span id="aOut">3.00</span></label>
+        <input type="range" id="aSlide" min="2.2" max="4.0" step="0.05" value="3.0" oninput="drawCalc()">
+        <div class="kv"><span>Point (a, b) on f</span><strong id="pt1">(3.00, -1.00)</strong></div>
+        <div class="kv"><span>Slope f′(a)</span><strong id="sl1" style="color:#0f766e;">9.000</strong></div>
+        <div class="kv"><span>Point (b, a) on f⁻¹</span><strong id="pt2">(-1.00, 3.00)</strong></div>
+        <div class="kv"><span>Slope (f⁻¹)′(b)</span><strong id="sl2" style="color:#1d4ed8;">0.111</strong></div>
+        <div class="kv"><span>Product f′(a)·(f⁻¹)′(b)</span><strong>1.000</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Tuesday Dec 15 New Self-Check Questions (5 Fresh MCQs)</h2>
+    <div class="scorebar"><span>Daily Score Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+
+    <div class="cyu-q">
+      <strong>Q1 (Ex. 8, p. 198).</strong> Let <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></math> for <math><mi>x</mi><mo>&gt;</mo><mn>2</mn></math>. Given <math><mi>f</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>, what is <math><msup><mrow><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mo>'</mo></msup><mo>(</mo><mn>0</mn><mo>)</mo></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Compute f prime(5) first: f prime(x) = 2x - 4, then take its reciprocal.')"> <math><mn>6</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! f prime(5) = 2(5) - 4 = 6, so (f^-1) prime(0) = 1/6.')"> <math><mfrac><mn>1</mn><mn>6</mn></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check f(5) = 0; evaluate f prime at a = 5, not at 0.')"> <math><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></math></label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q2 (Ex. 29, p. 199).</strong> Find <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mo>(</mo><mfrac><mrow><mi>ln</mi><mi>t</mi></mrow><mi>t</mi></mfrac><mo>)</mo></mrow></math>.
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! By Quotient Rule: (t*(1/t) - ln(t)*1)/t^2 = (1 - ln t)/t^2.')"> <math><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ln</mi><mi>t</mi></mrow><msup><mi>t</mi><mn>2</mn></msup></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Do not forget the minus sign in the quotient rule numerator!')"> <math><mfrac><mrow><mn>1</mn><mo>+</mo><mi>ln</mi><mi>t</mi></mrow><msup><mi>t</mi><mn>2</mn></msup></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'You must apply the Quotient or Product Rule rather than differentiating numerator and denominator separately.')"> <math><mfrac><mn>1</mn><mi>t</mi></mfrac></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q3 (Ex. 33, p. 199).</strong> Evaluate <math><msub><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>ln</mi><mo>(</mo><mi>ln</mi><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>x</mi><mo>=</mo><mi>e</mi></mrow></msub></math>.
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Remember the inner derivative d/dx[ln x] = 1/x multiplies 1/(ln x).')"> <math><mn>1</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! The derivative is 1/(x ln x), and at x = e we get 1/(e * 1) = 1/e.')"> <math><mfrac><mn>1</mn><mi>e</mi></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Notice ln e = 1, not e.')"> <math><mfrac><mn>1</mn><msup><mi>e</mi><mn>2</mn></msup></mfrac></math></label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q4 (Ex. 79, p. 199).</strong> Find <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msub><mi>log</mi><mn>4</mn></msub><mi>x</mi><mo>+</mo><msub><mi>log</mi><mn>4</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></math> for <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>.
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! log_4(x) + 2 log_4(x) = 3 log_4(x), whose derivative is 3 / (x ln 4).')"> <math><mfrac><mn>3</mn><mrow><mi>x</mi><mi>ln</mi><mn>4</mn></mrow></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'By log rules, log_4(x^2) = 2 log_4(x), giving 3 terms total and keeping ln 4 in the denominator.')"> <math><mfrac><mrow><mn>3</mn><mi>ln</mi><mn>4</mn></mrow><mi>x</mi></mfrac></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Include the derivative of log_4(x^2), which adds 2/(x ln 4).')"> <math><mfrac><mn>1</mn><mrow><mi>x</mi><mi>ln</mi><mn>4</mn></mrow></mfrac></math></label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q5 (Logarithmic Differentiation).</strong> For <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mrow><mi>ln</mi><mi>x</mi></mrow></msup></math> (<math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>), what is <math><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></math>?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Because the exponent also varies with x, power rule does not apply.')"> <math><mo>(</mo><mi>ln</mi><mi>x</mi><mo>)</mo><msup><mi>x</mi><mrow><mi>ln</mi><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! ln y = (ln x)^2 gives (1/y) y prime = 2(ln x)/x.')"> <math><mfrac><mrow><mn>2</mn><mi>ln</mi><mi>x</mi></mrow><mi>x</mi></mfrac><msup><mi>x</mi><mrow><mi>ln</mi><mi>x</mi></mrow></msup></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Check the chain rule on (ln x)^2: derivative is 2(ln x)(1/x).')"> <math><mfrac><mrow><mi>ln</mi><mi>x</mi></mrow><mi>x</mi></mfrac><msup><mi>x</mi><mrow><mi>ln</mi><mi>x</mi></mrow></msup></math></label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const presets = {
+  ex7:{nf:"f(x)=x³−3x²−1", ninv:"f⁻¹(x)", min:-6, max:6, aMin:2.2, aMax:3.8, aDef:3.0, f:x=>x**3-3*x**2-1, df:x=>3*x**2-6*x, inv:x=>{
+    let lo=2, hi=4.5; for(let i=0;i<36;i++){const m=(lo+hi)/2; if(m**3-3*m**2-1<x) lo=m; else hi=m;} return (lo+hi)/2;
+  }},
+  ex8:{nf:"f(x)=x²−4x−5", ninv:"f⁻¹(x)=2+√(x+9)", min:-9, max:9, aMin:2.4, aMax:5.8, aDef:5.0, f:x=>x*x-4*x-5, df:x=>2*x-4, inv:x=>x>=-9?2+Math.sqrt(x+9):NaN},
+  lnln:{nf:"f(x)=ln(ln x)", ninv:"f⁻¹(x)=e^(e^x)", min:-2.5, max:6, aMin:1.35, aMax:5.2, aDef:Math.E, f:x=>x>1?Math.log(Math.log(x)):NaN, df:x=>1/(x*Math.log(x)), inv:x=>Math.exp(Math.exp(x))}
+};
+let cur="ex7"; const solved={};
+function setPreset(k) {
+  cur=k;
+  document.querySelectorAll("[id^='p-']").forEach(b=>b.classList.remove("active"));
+  document.getElementById("p-"+k).classList.add("active");
+  const s=document.getElementById("aSlide");
+  s.min=presets[k].aMin; s.max=presets[k].aMax; s.value=presets[k].aDef;
+  drawCalc();
+}
+function drawCalc() {
+  const p=presets[cur], a=parseFloat(document.getElementById("aSlide").value), b=p.f(a), sf=p.df(a), si=1/sf;
+  document.getElementById("aOut").textContent=a.toFixed(2);
+  document.getElementById("pt1").textContent=`(${a.toFixed(2)}, ${b.toFixed(2)})`;
+  document.getElementById("sl1").textContent=sf.toFixed(3);
+  document.getElementById("pt2").textContent=`(${b.toFixed(2)}, ${a.toFixed(2)})`;
+  document.getElementById("sl2").textContent=si.toFixed(3);
+
+  const svg=document.getElementById("calcSvg"), W=440, H=400, pad=36, pw=W-2*pad, ph=H-2*pad;
+  const toX=x=>pad+((x-p.min)/(p.max-p.min))*pw, toY=y=>pad+ph-((y-p.min)/(p.max-p.min))*ph;
+  let h=`<defs><clipPath id="calcClip"><rect x="${pad}" y="${pad}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  h+=`<rect x="${pad}" y="${pad}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1"/>`;
+  let clipped=`<line x1="${toX(p.min)}" y1="${toY(0)}" x2="${toX(p.max)}" y2="${toY(0)}" stroke="#94a3b8"/>`+
+    `<line x1="${toX(0)}" y1="${toY(p.min)}" x2="${toX(0)}" y2="${toY(p.max)}" stroke="#94a3b8"/>`+
+    `<line x1="${toX(p.min)}" y1="${toY(p.min)}" x2="${toX(p.max)}" y2="${toY(p.max)}" stroke="#94a3b8" stroke-dasharray="6,4"/>`;
+  const curve=(fn, col, x0, x1)=>{
+    let d="", pen=false;
+    for(let i=0;i<=240;i++){
+      const x=x0+(x1-x0)*i/240, y=fn(x);
+      if(isNaN(y)||y<p.min-2||y>p.max+2){pen=false;continue;}
+      d+=(pen?"L":"M")+toX(x).toFixed(1)+","+toY(y).toFixed(1)+" "; pen=true;
+    }
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+  };
+  clipped+=curve(p.f, "#0f766e", p.aMin-0.2, p.max);
+  clipped+=curve(p.inv, "#1d4ed8", p.min, p.max);
+  const dx=1.4;
+  clipped+=`<line x1="${toX(a-dx)}" y1="${toY(b-sf*dx)}" x2="${toX(a+dx)}" y2="${toY(b+sf*dx)}" stroke="#0f766e" stroke-dasharray="4,2" stroke-width="1.6"/>`;
+  clipped+=`<line x1="${toX(b-dx)}" y1="${toY(a-si*dx)}" x2="${toX(b+dx)}" y2="${toY(a+si*dx)}" stroke="#1d4ed8" stroke-dasharray="4,2" stroke-width="1.6"/>`;
+  clipped+=`<circle cx="${toX(a)}" cy="${toY(b)}" r="5.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>`;
+  clipped+=`<circle cx="${toX(b)}" cy="${toY(a)}" r="5.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>`;
+  h+=`<g clip-path="url(#calcClip)">${clipped}</g>`;
+  h+=`<rect x="${pad+6}" y="${pad+6}" width="150" height="40" rx="6" fill="rgba(255,255,255,0.9)" stroke="#e2e8f0"/>`;
+  h+=`<text x="${pad+14}" y="${pad+21}" font-size="11.5" font-weight="600" fill="#0f766e">${p.nf}</text>`;
+  h+=`<text x="${pad+14}" y="${pad+37}" font-size="11.5" font-weight="600" fill="#1d4ed8">${p.ninv}</text>`;
+  svg.innerHTML=h;
+}
+function ans(q, ok, msg) {
+  const el=document.getElementById("fb"+q);
+  el.textContent=msg; el.style.color=ok?"#15803d":"#b91c1c";
+  if(ok) solved[q]=true; else delete solved[q];
+  document.getElementById("scoreText").textContent=`${Object.keys(solved).length} / 5 answered correctly`;
+}
+setPreset("ex7");
+</script>
+</body>
+</html>

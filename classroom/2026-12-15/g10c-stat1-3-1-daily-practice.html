@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10C AP Statistics I — 3.1 Daily Practice (Tue Dec 15)</title>
+<style>
+  :root {
+    --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --muted:#64748b;
+    --primary:#1d4ed8; --primary-soft:#dbeafe; --accent:#0f766e; --accent-soft:#ccfbf1;
+    --warn:#b45309; --warn-soft:#fef3c7; --border:#e2e8f0;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .callout { background:var(--primary-soft); border-left:4px solid var(--primary); padding:12px 16px; border-radius:8px; margin:12px 0; }
+  .callout.warn { background:var(--warn-soft); border-left-color:var(--warn); }
+  .formula-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-align:center; margin:12px 0; font-size:1.06rem; overflow-x:auto; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; align-items:center; }
+  button { background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  button.active { background:#0f766e; color:#fff; }
+  .canvas-wrap { display:grid; grid-template-columns:1.5fr 1fr; gap:16px; align-items:start; }
+  @media (max-width:780px) { .canvas-wrap { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .stat-panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .stat-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .stat-row:last-child { border-bottom:none; }
+  .r-big { font-size:26px; font-weight:800; color:var(--primary); text-align:center; margin:6px 0; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+  th, td { border:1px solid var(--border); padding:7px 9px; text-align:center; }
+  th { background:#f1f5f9; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#ecfeff; border:1px solid #99f6e4; border-radius:10px; padding:10px 14px; font-weight:700; color:#0f766e; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G10C — AP Statistics I (Daily Practice)</span>
+      <span class="badge">Week 15 | Tue, Dec 15, 2026</span>
+      <span class="badge">Standard: CCSS.HSS-ID.B.6</span>
+      <span class="badge">Deadline: Tue, Dec 22, 2026</span>
+    </div>
+    <h1>Section 3.1 Daily Lab: Quadrant Products &amp; Outlier Rescue</h1>
+    <p class="sub">Fresh Worked Examples &amp; 5 New Self-Check Questions — <em>The Practice of Statistics</em>, pp. 143–160</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Today's Worked Example: 5-Point Hand Calculation &amp; Outlier Leverage</h2>
+    <p>Consider <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>2</mn><mo>,</mo><mn>7</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> with <math><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mn>3</mn></math>, <math><msub><mi>s</mi><mi>x</mi></msub><mo>=</mo><msqrt><mn>2.5</mn></msqrt></math>, <math><mover><mi>y</mi><mo>¯</mo></mover><mo>=</mo><mn>5</mn></math>, <math><msub><mi>s</mi><mi>y</mi></msub><mo>=</mo><msqrt><mn>12.5</mn></msqrt></math>.</p>
+    <div class="formula-box">
+      <math display="block">
+        <mi>r</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac>
+        <mo>(</mo><mo>−</mo><mn>1.431</mn><mo>−</mo><mn>0.358</mn><mo>+</mo><mn>0</mn><mo>−</mo><mn>0.358</mn><mo>−</mo><mn>1.789</mn><mo>)</mo>
+        <mo>=</mo><mfrac><mrow><mo>−</mo><mn>3.9355</mn></mrow><mn>4</mn></mfrac><mo>≈</mo><mo>−</mo><mn>0.984</mn>
+      </math>
+    </div>
+    <table>
+      <tr><th>Point</th><th><math><msub><mi>z</mi><mi>x</mi></msub></math></th><th><math><msub><mi>z</mi><mi>y</mi></msub></math></th><th><math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub></math></th></tr>
+      <tr><td>(1, 9)</td><td>−1.265</td><td>+1.131</td><td>−1.431</td></tr>
+      <tr><td>(2, 7)</td><td>−0.632</td><td>+0.566</td><td>−0.358</td></tr>
+      <tr><td>(3, 6)</td><td>0.000</td><td>+0.283</td><td>0.000</td></tr>
+      <tr><td>(4, 3)</td><td>+0.632</td><td>−0.566</td><td>−0.358</td></tr>
+      <tr><td>(5, 0)</td><td>+1.265</td><td>−1.414</td><td>−1.789</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. Interactive Quadrant Product &amp; Outlier Rescue Lab</h2>
+    <p>Points in <strong>teal</strong> contribute positive <math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub></math>; points in <strong>amber</strong> contribute negative <math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub></math>. Click a point to remove it (great for rescuing the correlation in the Outlier Challenge!), or click empty grid space to add a point.</p>
+    <div class="controls">
+      <button onclick="loadSet('gas')" id="btn-gas" class="active">Home Heating Gas (p. 159)</button>
+      <button onclick="loadSet('five')" id="btn-five" class="secondary">5-Point Hand Calc</button>
+      <button onclick="loadSet('iq')" id="btn-iq" class="secondary">IQ vs GPA (p. 159)</button>
+      <button onclick="loadSet('rescue')" id="btn-rescue" class="secondary">Outlier Rescue Challenge</button>
+      <button onclick="loadSet(cur)" class="secondary">Reset</button>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="quadSvg" viewBox="0 0 520 360" style="cursor:crosshair"></svg>
+      <div class="stat-panel">
+        <div class="r-big" id="rOut">r = -0.996</div>
+        <div class="stat-row"><span>Points (n)</span><strong id="nOut">10</strong></div>
+        <div class="stat-row"><span>Mean x̄</span><strong id="mxOut">40.00</strong></div>
+        <div class="stat-row"><span>Mean ȳ</span><strong id="myOut">486.00</strong></div>
+        <div class="stat-row"><span>Sum ∑ z_x z_y</span><strong id="sumOut">-8.96</strong></div>
+        <div class="stat-row"><span>Shape</span><strong id="shapeOut">Strong Negative</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Tuesday Dec 15 New Self-Check Questions (5 Fresh MCQs)</h2>
+    <div class="scorebar"><span>Daily Score Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+
+    <div class="cyu-q">
+      <strong>Q1 (p. 159 Coral Reefs).</strong> Researchers control aquarium water temperature and measure coral weight gain before and after the experiment. Which classification is correct?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! Water temperature is controlled to explain coral weight gain; both are numeric measurements.')"> Explanatory: water temperature (quantitative); Response: coral weight gain (quantitative).</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check which variable is deliberately varied to explain changes in coral growth.')"> Explanatory: coral weight gain (quantitative); Response: water temperature (categorical).</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Both temperature in degrees and weight in grams are measured numbers, not categories.')"> Explanatory: water temperature (categorical); Response: coral weight gain (quantitative).</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q2.</strong> In the Home Heating Gas dataset, a mild month has <math><mi>x</mi><mo>&gt;</mo><mover><mi>x</mi><mo>¯</mo></mover></math> (above-average temperature) and <math><mi>y</mi><mo>&lt;</mo><mover><mi>y</mi><mo>¯</mo></mover></math> (below-average gas usage). What is the sign of <math><msub><mi>z</mi><mi>x</mi></msub><mo>·</mo><msub><mi>z</mi><mi>y</mi></msub></math>?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Recall z_x is positive when x > x-bar, while z_y is negative when y < y-bar.')"> Positive (<math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub><mo>&gt;</mo><mn>0</mn></math>)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! (+) times (−) is negative, pulling r below 0.')"> Negative (<math><msub><mi>z</mi><mi>x</mi></msub><msub><mi>z</mi><mi>y</mi></msub><mo>&lt;</mo><mn>0</mn></math>)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'A product is only 0 if x = x-bar or y = y-bar.')"> Always zero</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q3.</strong> Suppose for every point in a dataset (<math><mi>n</mi><mo>≥</mo><mn>2</mn></math>), the standardized values satisfy <math><msub><mi>z</mi><mrow><mi>y</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>z</mi><mrow><mi>x</mi><mo>,</mo><mi>i</mi></mrow></msub></math>. What is the exact correlation <math><mi>r</mi></math>?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Remember (1/(n-1)) sum(z_x^2) = 1 for standardized data.')"> <math><mn>0</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Notice the minus sign: above-average x matches below-average y.')"> <math><mo>+</mo><mn>1</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! r = -(1/(n-1)) sum(z_x^2) = -1, a perfect downward line.')"> <math><mo>−</mo><mn>1</mn></math></label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q4.</strong> Adding a single extreme point at <math><mo>(</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>)</mo></math> to our 5-point dataset shifted <math><mi>r</mi></math> from <math><mo>−</mo><mn>0.984</mn></math> to <math><mo>−</mo><mn>0.369</mn></math>. Which correlation property does this demonstrate?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! A single outlier with large leverage can sharply pull r.')"> Correlation is not resistant to outliers.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Unit invariance is about changing scales like °F to °C, not adding points.')"> Correlation has no units.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Correlation can fall anywhere in [-1, 1] depending on linear fit.')"> Correlation cannot be negative when <math><mi>n</mi></math> is even.</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q5.</strong> If heating bills are converted from <math><msup><mtext>ft</mtext><mn>3</mn></msup></math> to <math><msup><mtext>m</mtext><mn>3</mn></msup></math> and temperature is moved from the horizontal axis to the vertical axis, how does <math><mi>r</mi></math> change?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Changing axes swaps z_x and z_y, whose product is identical!')"> It becomes <math><mn>1</mn><mo>/</mo><mi>r</mi></math>.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! z-scores are dimensionless and z_x * z_y = z_y * z_x.')"> It stays completely unchanged.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Unit conversion multiplies both deviation and SD by the same positive factor.')"> It is multiplied by <math><mn>0.0283</mn></math>.</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const sets = {
+  gas: { xL:"Temp (F)", yL:"Gas (ft3/day)", xMin:18, xMax:62, yMin:0, yMax:1050, pts:[[22,940],[26,820],[30,730],[34,630],[38,530],[42,415],[46,320],[50,240],[54,150],[58,80]] },
+  five: { xL:"x", yL:"y", xMin:0, xMax:6, yMin:-1, yMax:11, pts:[[1,9],[2,7],[3,6],[4,3],[5,0]] },
+  iq: { xL:"IQ Score", yL:"GPA (12-pt)", xMin:75, xMax:138, yMin:0, yMax:13, pts:[[82,3.1],[88,5.2],[93,4.8],[96,6.5],[100,7.1],[104,6.2],[108,8.3],[112,8.9],[116,9.7],[121,10.2],[126,11.1],[130,10.8]] },
+  rescue: { xL:"x", yL:"y", xMin:0, xMax:6, yMin:-1, yMax:11, pts:[[1,9],[2,7],[3,6],[4,3],[5,0],[5,9],[1,1]] }
+};
+let cur = "gas", pts = [], meta = {};
+const solved = {};
+
+function loadSet(k) {
+  cur = k; meta = {...sets[k]}; pts = sets[k].pts.map(p=>[...p]);
+  document.querySelectorAll(".controls button").forEach(b=>b.classList.remove("active"));
+  const b = document.getElementById("btn-"+k); if (b) b.classList.add("active");
+  render();
+}
+
+function stats(arr) {
+  const n = arr.length;
+  if (n < 2) return {n, mx:0, my:0, sx:0, sy:0, sumZ:0, r:NaN};
+  const mx = arr.reduce((a,p)=>a+p[0],0)/n;
+  const my = arr.reduce((a,p)=>a+p[1],0)/n;
+  const sx = Math.sqrt(arr.reduce((a,p)=>a+(p[0]-mx)**2,0)/(n-1));
+  const sy = Math.sqrt(arr.reduce((a,p)=>a+(p[1]-my)**2,0)/(n-1));
+  if (sx === 0 || sy === 0) return {n, mx, my, sx, sy, sumZ:0, r:0};
+  let sumZ = 0;
+  for (const p of arr) sumZ += ((p[0]-mx)/sx)*((p[1]-my)/sy);
+  return {n, mx, my, sx, sy, sumZ, r: sumZ/(n-1)};
+}
+
+function render() {
+  const svg = document.getElementById("quadSvg");
+  const W=520, H=360, pL=56, pR=20, pT=20, pB=46, pw=W-pL-pR, ph=H-pT-pB;
+  const toX = x => pL + ((x - meta.xMin)/(meta.xMax - meta.xMin))*pw;
+  const toY = y => pT + ph - ((y - meta.yMin)/(meta.yMax - meta.yMin))*ph;
+  const s = stats(pts);
+  document.getElementById("nOut").textContent = s.n;
+  document.getElementById("mxOut").textContent = s.mx.toFixed(2);
+  document.getElementById("myOut").textContent = s.my.toFixed(2);
+  document.getElementById("sumOut").textContent = isNaN(s.r) ? "N/A" : s.sumZ.toFixed(3);
+  document.getElementById("rOut").textContent = isNaN(s.r) ? "r = N/A" : `r = ${s.r.toFixed(3)}`;
+  const ar = Math.abs(s.r);
+  document.getElementById("shapeOut").textContent = isNaN(s.r) ? "Need >= 2" : (ar>=0.8?"Strong ":ar>=0.5?"Moderate ":"Weak ") + (s.r>=0?"Positive":"Negative");
+
+  let h = `<defs><clipPath id="qClip"><rect x="${pL}" y="${pT}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  h += `<rect x="${pL}" y="${pT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1"/>`;
+  for (let i=0;i<=4;i++) {
+    const xv = meta.xMin + (meta.xMax-meta.xMin)*i/4, yv = meta.yMin + (meta.yMax-meta.yMin)*i/4;
+    h += `<line x1="${toX(xv)}" y1="${pT}" x2="${toX(xv)}" y2="${pT+ph}" stroke="#e2e8f0"/>`;
+    h += `<text x="${toX(xv)}" y="${pT+ph+16}" text-anchor="middle" font-size="11" fill="#475569">${Number.isInteger(xv)?xv:xv.toFixed(1)}</text>`;
+    h += `<line x1="${pL}" y1="${toY(yv)}" x2="${pL+pw}" y2="${toY(yv)}" stroke="#e2e8f0"/>`;
+    h += `<text x="${pL-8}" y="${toY(yv)+4}" text-anchor="end" font-size="11" fill="#475569">${Number.isInteger(yv)?yv:yv.toFixed(1)}</text>`;
+  }
+  h += `<text x="${pL+pw/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600">${meta.xL}</text>`;
+  h += `<text x="16" y="${pT+ph/2}" text-anchor="middle" font-size="12" font-weight="600" transform="rotate(-90 16 ${pT+ph/2})">${meta.yL}</text>`;
+  let inner = "";
+  if (s.n >= 2) {
+    inner += `<line x1="${toX(s.mx)}" y1="${pT}" x2="${toX(s.mx)}" y2="${pT+ph}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.6"/>`;
+    inner += `<line x1="${pL}" y1="${toY(s.my)}" x2="${pL+pw}" y2="${toY(s.my)}" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.6"/>`;
+  }
+  pts.forEach((p, idx) => {
+    const prod = (p[0]-s.mx)*(p[1]-s.my);
+    const fill = prod >= 0 ? "#0f766e" : "#d97706";
+    inner += `<circle cx="${toX(p[0])}" cy="${toY(p[1])}" r="6.5" fill="${fill}" stroke="#fff" stroke-width="1.6" data-idx="${idx}" style="cursor:pointer"/>`;
+  });
+  h += `<g clip-path="url(#qClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+
+document.getElementById("quadSvg").addEventListener("click", e => {
+  const idx = e.target.getAttribute("data-idx");
+  if (idx !== null) { pts.splice(Number(idx), 1); render(); return; }
+  const svg = document.getElementById("quadSvg");
+  const rect = svg.getBoundingClientRect();
+  const sx = (e.clientX - rect.left)*(520/rect.width), sy = (e.clientY - rect.top)*(360/rect.height);
+  const pL=56, pR=20, pT=20, pB=46, pw=520-pL-pR, ph=360-pT-pB;
+  if (sx>=pL && sx<=pL+pw && sy>=pT && sy<=pT+ph) {
+    pts.push([meta.xMin + ((sx-pL)/pw)*(meta.xMax-meta.xMin), meta.yMin + ((pT+ph-sy)/ph)*(meta.yMax-meta.yMin)]);
+    render();
+  }
+});
+
+function ans(q, ok, msg) {
+  const el = document.getElementById("fb"+q);
+  el.textContent = msg; el.style.color = ok ? "#15803d" : "#b91c1c";
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById("scoreText").textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+
+loadSet("gas");
+</script>
+</body>
+</html>
