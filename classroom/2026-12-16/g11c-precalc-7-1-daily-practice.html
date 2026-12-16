@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus — 7-1 Daily Practice (Wed Dec 16)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#5b21b6,#312e81); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#5b21b6; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Daily Practice)</span>
+      <span class="badge">Week 15 | Wed, Dec 16, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSG-SRT.C.8</span>
+      <span class="badge">Deadline: Wed, Dec 23, 2026</span>
+    </div>
+    <h1>Lesson 7-1 Daily Lab: Polar Equivalence &amp; Annular Sectors</h1>
+    <p class="sub">Fresh Textbook Mixed Exercises (pp. 757–758) &amp; 5 New Self-Check Questions — <em>Precalculus</em></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Annular Sector Area Lab (Sprinkler Ex. 90, p. 758)</h2>
+    <p>Explore the shaded region <math><msub><mi>r</mi><mtext>in</mtext></msub><mo>≤</mo><mi>r</mi><mo>≤</mo><msub><mi>r</mi><mtext>out</mtext></msub></math>, <math><msub><mi>θ</mi><mn>1</mn></msub><mo>≤</mo><mi>θ</mi><mo>≤</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>+</mo><mi>Δ</mi><mi>θ</mi></math> using <math><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mi>θ</mi><mo>(</mo><msup><msub><mi>r</mi><mtext>out</mtext></msub><mn>2</mn></msup><mo>−</mo><msup><msub><mi>r</mi><mtext>in</mtext></msub><mn>2</mn></msup><mo>)</mo></math>.</p>
+    <div class="grid">
+      <svg id="secSvg" viewBox="0 0 420 400"></svg>
+      <div class="panel">
+        <label><strong>Inner radius r_in:</strong> <span id="riV">4</span> ft</label>
+        <input type="range" id="riS" min="0" max="15" step="1" value="4" oninput="drawSec()">
+        <label><strong>Outer radius r_out:</strong> <span id="roV">24</span> ft</label>
+        <input type="range" id="roS" min="16" max="30" step="1" value="24" oninput="drawSec()">
+        <label><strong>Start θ₁:</strong> <span id="t1V">30°</span></label>
+        <input type="range" id="t1S" min="0" max="330" step="15" value="30" oninput="drawSec()">
+        <label><strong>Sweep Δθ:</strong> <span id="dtV">120°</span></label>
+        <input type="range" id="dtS" min="15" max="300" step="15" value="120" oninput="drawSec()">
+        <button onclick="presetSec(4,24,30,120)" class="secondary">Ex. 90 Sprinkler (4..24, 120°)</button>
+        <button onclick="presetSec(3,10,315,90)" class="secondary">Ex. 89 Theater (30..100 / 10)</button>
+        <div class="kv"><span>Δθ (radians)</span><strong id="radOut">2.094</strong></div>
+        <div class="kv"><span>Exact Fraction of π</span><strong id="piOut">560π / 3</strong></div>
+        <div class="kv"><span>Sector Area A</span><strong id="areaOut" style="color:#6d28d9;font-size:16px;">586.43 ft²</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Same-Point Polar Equivalence Checker (Ex. 73–76)</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <span>P₁(r₁, θ₁°): <input id="pr1" type="number" value="3" style="width:60px;"> , <input id="pt1" type="number" value="150" style="width:65px;">°</span>
+      <span>P₂(r₂, θ₂°): <input id="pr2" type="number" value="-3" style="width:60px;"> , <input id="pt2" type="number" value="-30" style="width:65px;">°</span>
+      <button onclick="checkEq()">Check Equivalence</button>
+    </div>
+    <p id="eqMsg" style="font-weight:700;margin-top:10px;color:#0f766e;"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Wednesday Dec 16 New Self-Check Questions (5 Fresh MCQs)</h2>
+    <div class="scorebar"><span>Daily Score Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+
+    <div class="cyu-q">
+      <strong>Q1 (Ex. 74).</strong> Which polar pair represents the exact SAME point as <math><mo>(</mo><mn>3</mn><mo>,</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>)</mo></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! Subtracting pi gives -pi/6, and negating r flips backward onto the 5pi/6 ray.')"> <math><mo>(</mo><mo>−</mo><mn>3</mn><mo>,</mo><mo>−</mo><mfrac><mi>π</mi><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Adding 2pi keeps the same angle, so negating r lands on the opposite side of the pole.')"> <math><mo>(</mo><mo>−</mo><mn>3</mn><mo>,</mo><mfrac><mrow><mn>17</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Adding only pi with positive r flips across the origin.')"> <math><mo>(</mo><mn>3</mn><mo>,</mo><mfrac><mrow><mn>11</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q2 (QIII Trap).</strong> Convert the rectangular point <math><mo>(</mo><mo>−</mo><mn>4</mn><msqrt><mn>3</mn></msqrt><mo>,</mo><mo>−</mo><mn>4</mn><mo>)</mo></math> to polar coordinates with <math><mi>r</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><mn>2</mn><mi>π</mi></math>.
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'arctan(1/sqrt(3)) = pi/6 is in QI, but (-4*sqrt(3), -4) is in Quadrant III! Add pi.')"> <math><mo>(</mo><mn>8</mn><mo>,</mo><mfrac><mi>π</mi><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! r = 8 and because x < 0, y < 0 (QIII), theta = pi/6 + pi = 7pi/6.')"> <math><mo>(</mo><mn>8</mn><mo>,</mo><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Check the radius sqrt(48 + 16) = 8 and Quadrant III angle pi + pi/6.')"> <math><mo>(</mo><mn>8</mn><mo>,</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>)</mo></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q3 (Ex. 77).</strong> For any two polar points <math><mi>P</mi><mo>(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>)</mo></math> and <math><mi>Q</mi><mo>(</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>)</mo></math>, if <math><mo>|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>|</mo><mo>=</mo><mo>|</mo><msub><mi>r</mi><mn>2</mn></msub><mo>|</mo></math>, what is guaranteed?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! Both points lie on the circle of radius |r1| centered at the pole.')"> Both points are the same distance from the pole.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Equal radii puts points on the same circle, not necessarily the same ray or point.')"> <math><mi>P</mi></math> and <math><mi>Q</mi></math> are the same point.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Their angles can differ by anything while keeping distance from the pole equal.')"> <math><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>θ</mi><mn>2</mn></msub></math></label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q4.</strong> Which curve is described by <math><mi>r</mi><mo>=</mo><mn>10</mn><mi>sin</mi><mi>θ</mi><mo>+</mo><mn>4</mn><mi>cos</mi><mi>θ</mi></math>?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! x^2 + y^2 = 10y + 4x completes to (x - 2)^2 + (y - 5)^2 = 29.')"> Circle centered at <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>)</mo></math> with radius <math><msqrt><mn>29</mn></msqrt></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Complete the square carefully on x^2 - 4x + y^2 - 10y = 0: divide linear coefficients by 2.')"> Circle centered at <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>10</mn><mo>)</mo></math> with radius <math><msqrt><mn>116</mn></msqrt></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Notice x^2 + y^2 appears after multiplying both sides by r.')"> Straight line <math><mn>4</mn><mi>x</mi><mo>+</mo><mn>10</mn><mi>y</mi><mo>=</mo><mn>1</mn></math></label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q5 (Ex. 90 Sprinkler).</strong> Find the exact area swept for <math><mn>4</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>24</mn></math> ft and <math><mfrac><mi>π</mi><mn>6</mn></mfrac><mo>≤</mo><mi>θ</mi><mo>≤</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac></math>.
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Remember A = (1/2) * (2pi/3) * (24^2 - 4^2), not 24^2 + 4^2 or forgetting the 1/2.')"> <math><mn>384</mn><mi>π</mi><msup><mtext> ft</mtext><mn>2</mn></msup></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Delta theta = 2pi/3 and 24^2 - 4^2 = 560, so A = (1/2)(2pi/3)(560) = 560pi/3 ft^2.')"> <math><mfrac><mrow><mn>560</mn><mi>π</mi></mrow><mn>3</mn></mfrac><msup><mtext> ft</mtext><mn>2</mn></msup></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Subtract the inner circle sector area 4^2, do not take (24 - 4)^2 = 400.')"> <math><mfrac><mrow><mn>400</mn><mi>π</mi></mrow><mn>3</mn></mfrac><msup><mtext> ft</mtext><mn>2</mn></msup></math></label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const solved = {};
+function presetSec(ri, ro, t1, dt) {
+  document.getElementById("riS").value=ri; document.getElementById("roS").value=ro;
+  document.getElementById("t1S").value=t1; document.getElementById("dtS").value=dt;
+  drawSec();
+}
+function drawSec() {
+  const ri = parseFloat(document.getElementById("riS").value), ro = parseFloat(document.getElementById("roS").value);
+  const t1 = parseFloat(document.getElementById("t1S").value), dt = parseFloat(document.getElementById("dtS").value);
+  const rad = dt * Math.PI / 180, area = 0.5 * rad * (ro*ro - ri*ri);
+  document.getElementById("riV").textContent = ri; document.getElementById("roV").textContent = ro;
+  document.getElementById("t1V").textContent = t1 + "°"; document.getElementById("dtV").textContent = dt + "°";
+  document.getElementById("radOut").textContent = rad.toFixed(3);
+  document.getElementById("piOut").textContent = (area / Math.PI).toFixed(2) + " π";
+  document.getElementById("areaOut").textContent = area.toFixed(2) + " ft²";
+
+  const svg = document.getElementById("secSvg"), cx=210, cy=200, sc=172/30;
+  let h = `<defs><clipPath id="secClip"><rect x="12" y="12" width="396" height="376" rx="8"/></clipPath></defs>`;
+  h += `<rect x="12" y="12" width="396" height="376" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = "";
+  for (let rr=5; rr<=30; rr+=5) inner += `<circle cx="${cx}" cy="${cy}" r="${rr*sc}" fill="none" stroke="#e2e8f0"/>`;
+  inner += `<line x1="12" y1="${cy}" x2="408" y2="${cy}" stroke="#94a3b8"/><line x1="${cx}" y1="12" x2="${cx}" y2="388" stroke="#94a3b8"/>`;
+  const a0 = t1*Math.PI/180, a1 = (t1+dt)*Math.PI/180;
+  let pts = [];
+  for (let i=0; i<=60; i++) { const a = a0 + (a1-a0)*i/60; pts.push(`${(cx+ro*sc*Math.cos(a)).toFixed(1)},${(cy-ro*sc*Math.sin(a)).toFixed(1)}`); }
+  for (let i=60; i>=0; i--) { const a = a0 + (a1-a0)*i/60; pts.push(`${(cx+ri*sc*Math.cos(a)).toFixed(1)},${(cy-ri*sc*Math.sin(a)).toFixed(1)}`); }
+  inner += `<polygon points="${pts.join(" ")}" fill="rgba(109,40,217,0.28)" stroke="#6d28d9" stroke-width="2.4"/>`;
+  h += `<g clip-path="url(#secClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function checkEq() {
+  const r1=parseFloat(document.getElementById("pr1").value), t1=parseFloat(document.getElementById("pt1").value)*Math.PI/180;
+  const r2=parseFloat(document.getElementById("pr2").value), t2=parseFloat(document.getElementById("pt2").value)*Math.PI/180;
+  const x1=r1*Math.cos(t1), y1=r1*Math.sin(t1), x2=r2*Math.cos(t2), y2=r2*Math.sin(t2);
+  const same = Math.hypot(x1-x2, y1-y2) < 1e-6;
+  const el = document.getElementById("eqMsg");
+  el.textContent = same ? `EQUIVALENT! Both plot at (${x1.toFixed(2)}, ${y1.toFixed(2)}).` : `NOT the same point: (${x1.toFixed(2)}, ${y1.toFixed(2)}) vs (${x2.toFixed(2)}, ${y2.toFixed(2)}).`;
+  el.style.color = same ? "#0f766e" : "#b91c1c";
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById("fb"+q); el.textContent = msg; el.style.color = ok ? "#15803d" : "#b91c1c";
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById("scoreText").textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawSec();
+checkEq();
+</script>
+</body>
+</html>

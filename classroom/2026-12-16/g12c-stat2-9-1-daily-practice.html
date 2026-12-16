@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Statistics II — 9.1 Daily Practice (Wed Dec 16)</title>
+<style>
+  :root {
+    --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --muted:#64748b;
+    --primary:#b91c1c; --primary-soft:#fee2e2; --blue:#1d4ed8; --teal:#0f766e; --border:#e2e8f0;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#991b1b,#7f1d1d); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .lab-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .lab-grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--blue); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  button.active { background:#b91c1c; color:#fff; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px 14px; font-weight:700; color:#991b1b; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G12C — AP Statistics II (Daily Practice)</span>
+      <span class="badge">Week 15 | Wed, Dec 16, 2026</span>
+      <span class="badge">Standard: CCSS.HSS-IC.A.2</span>
+      <span class="badge">Deadline: Wed, Dec 23, 2026</span>
+    </div>
+    <h1>Section 9.1 Daily Lab: Statistical Power &amp; Error Trade-Offs</h1>
+    <p class="sub">Fresh Examples (Ex. 7–21) &amp; 5 New Self-Check Questions — <em>The Practice of Statistics</em>, pp. 536–553</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Power (<math><mn>1</mn><mo>−</mo><mi>β</mi></math>), Type I (<math><mi>α</mi></math>) &amp; Type II (<math><mi>β</mi></math>) Lab</h2>
+    <p>Explore testing <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.50</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.50</mn></math>. Adjust true <math><msub><mi>p</mi><mi>a</mi></msub></math>, sample size <math><mi>n</mi></math>, and <math><mi>α</mi></math> to see how <math><mi>β</mi></math> and Power respond!</p>
+    <div>
+      <button onclick="setA(0.10)" id="al-10" class="secondary">α = 0.10</button>
+      <button onclick="setA(0.05)" id="al-05" class="active">α = 0.05</button>
+      <button onclick="setA(0.01)" id="al-01" class="secondary">α = 0.01</button>
+    </div>
+    <div class="lab-grid" style="margin-top:10px;">
+      <svg id="pwrSvg" viewBox="0 0 520 320"></svg>
+      <div class="panel">
+        <label><strong>True alternative pₐ:</strong> <span id="paV">0.62</span></label>
+        <input type="range" id="paS" min="0.52" max="0.76" step="0.01" value="0.62" oninput="drawPwr()">
+        <label><strong>Sample size n:</strong> <span id="nV">100</span></label>
+        <input type="range" id="nS" min="30" max="260" step="10" value="100" oninput="drawPwr()">
+        <div class="kv"><span>Null Cutoff p̂*</span><strong id="cutV">0.5822</strong></div>
+        <div class="kv"><span>Type I Error P(Type I | H₀) = α</span><strong id="t1V" style="color:#b91c1c;">0.050</strong></div>
+        <div class="kv"><span>Type II Error P(Type II | pₐ) = β</span><strong id="t2V" style="color:#b45309;">0.218</strong></div>
+        <div class="kv"><span>Statistical Power (1 − β)</span><strong id="pwV" style="color:#0f766e;font-size:16px;">78.2%</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Wednesday Dec 16 New Self-Check Questions (5 Fresh MCQs)</h2>
+    <div class="scorebar"><span>Daily Score Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+
+    <div class="cyu-q">
+      <strong>Q1 (Ex. 14 Don't Argue!, p. 552).</strong> A significance test produces <math><mtext>P-value</mtext><mo>=</mo><mn>0.0291</mn></math>. Which decision pair is correct?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! 0.0291 < 0.05 rejects H0, whereas 0.0291 >= 0.01 fails to reject H0.')"> Reject <math><msub><mi>H</mi><mn>0</mn></msub></math> at <math><mi>α</mi><mo>=</mo><mn>0.05</mn></math>, but fail to reject <math><msub><mi>H</mi><mn>0</mn></msub></math> at <math><mi>α</mi><mo>=</mo><mn>0.01</mn></math>.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check 0.0291 vs 0.01: P-value must be STRICTLY smaller than 0.01 to reject at alpha=0.01.')"> Reject <math><msub><mi>H</mi><mn>0</mn></msub></math> at both <math><mi>α</mi><mo>=</mo><mn>0.05</mn></math> and <math><mi>α</mi><mo>=</mo><mn>0.01</mn></math>.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Never say accept H0, and compare 0.0291 < 0.05 carefully.')"> Accept <math><msub><mi>H</mi><mn>0</mn></msub></math> at <math><mi>α</mi><mo>=</mo><mn>0.05</mn></math>.</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q2 (Ex. 7 Better Parking, p. 552).</strong> Currently <math><mn>37</mn><mo>%</mo></math> of students approve of school parking. After changes, <math><mn>40</mn><mo>%</mo></math> in a new sample approve. Which hypotheses are properly written to test whether approval improved?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Hypotheses must use the population parameter p, never the sample statistic p-hat.')"> <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mover><mi>p</mi><mo>^</mo></mover><mo>=</mo><mn>0.37</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mover><mi>p</mi><mo>^</mo></mover><mo>&gt;</mo><mn>0.37</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Always test against the claimed population null proportion 0.37 with parameter p.')"> <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.37</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.37</mn></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Do not put the observed sample outcome 0.40 inside the null or alternative hypothesis!')"> <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.37</mn></math> vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.40</mn></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q3 (Ex. 17 P-Value Meaning).</strong> A test yields <math><mtext>P-value</mtext><mo>=</mo><mn>0.2184</mn></math>. What is WRONG with saying “There is about a 22% chance that <math><msub><mi>H</mi><mn>0</mn></msub></math> is true”?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! A P-value assumes H0 is true and measures how likely the sample result (or more extreme) is — not P(H0 is true).')"> The P-value assumes <math><msub><mi>H</mi><mn>0</mn></msub></math> is true and gives the probability of the observed data (or more extreme), NOT the probability that <math><msub><mi>H</mi><mn>0</mn></msub></math> is true.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'P-value is a probability between 0 and 1, not 1 - P-value.')"> It actually means there is a 78% chance <math><msub><mi>H</mi><mn>0</mn></msub></math> is true.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Significance tests never assign probabilities to hypotheses being true.')"> It only gives <math><mi>P</mi><mo>(</mo><msub><mi>H</mi><mn>0</mn></msub><mtext> is true</mtext><mo>)</mo></math> when the test is two-sided.</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q4 (Ex. 21 Paramedics Response Time).</strong> Paramedics test <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>=</mo><mn>6.7</mn></math> min vs. <math><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>μ</mi><mo>&lt;</mo><mn>6.7</mn></math> min. Which outcome is a Type II error?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Concluding response improved when it did NOT is rejecting a true H0 (Type I error).')"> Concluding mean response time dropped below 6.7 min when it actually remained 6.7 min.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! Failing to reject H0 when Ha is actually true (improvement really occurred) is a Type II error.')"> Failing to find convincing evidence of improvement when the true mean response time actually decreased below 6.7 min.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Correctly rejecting a false H0 is a correct decision (Power!).')"> Rejecting <math><msub><mi>H</mi><mn>0</mn></msub></math> when the true mean really is 5.9 min.</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q5 (Power &amp; Sample Size).</strong> Holding <math><mi>α</mi><mo>=</mo><mn>0.05</mn></math> and true <math><msub><mi>p</mi><mi>a</mi></msub><mo>=</mo><mn>0.62</mn></math> fixed, a researcher quadruples the sample size from <math><mi>n</mi><mo>=</mo><mn>60</mn></math> to <math><mi>n</mi><mo>=</mo><mn>240</mn></math>. What happens?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Larger n never lowers Power; alpha stays fixed at 0.05.')"> Power decreases and Type I error rate <math><mi>α</mi></math> doubles.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Larger n shrinks standard error, reducing beta and raising Power (1 - beta).')"> Type II error probability <math><mi>β</mi></math> decreases and statistical Power (<math><mn>1</mn><mo>−</mo><mi>β</mi></math>) increases.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Test it in the simulator above: changing n strongly changes beta and Power!')"> Both <math><mi>β</mi></math> and Power remain unchanged because <math><mi>α</mi></math> is fixed.</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let alpha = 0.05;
+const zC = {0.10:1.2816, 0.05:1.6449, 0.01:2.3263}, solved = {};
+function normCDF(z) {
+  const t = 1/(1+0.2316419*Math.abs(z)), d = 0.3989423*Math.exp(-z*z/2);
+  const p = d*t*(0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function setA(a) {
+  alpha = a;
+  document.querySelectorAll("[id^='al-']").forEach(b=>b.classList.remove("active"));
+  document.getElementById(a===0.10?"al-10":a===0.05?"al-05":"al-01").classList.add("active");
+  drawPwr();
+}
+function drawPwr() {
+  const pa = parseFloat(document.getElementById("paS").value);
+  const n = parseInt(document.getElementById("nS").value, 10);
+  const p0 = 0.50, sd0 = Math.sqrt(p0*(1-p0)/n), sda = Math.sqrt(pa*(1-pa)/n);
+  const cut = p0 + zC[alpha]*sd0;
+  const beta = normCDF((cut - pa)/sda);
+  const power = 1 - beta;
+  document.getElementById("paV").textContent = pa.toFixed(2);
+  document.getElementById("nV").textContent = n;
+  document.getElementById("cutV").textContent = cut.toFixed(4);
+  document.getElementById("t1V").textContent = alpha.toFixed(3);
+  document.getElementById("t2V").textContent = beta.toFixed(3);
+  document.getElementById("pwV").textContent = (power*100).toFixed(1) + "%";
+
+  const svg = document.getElementById("pwrSvg"), W=520, H=320, pL=24, pR=20, pT=26, pB=40, pw=W-pL-pR, ph=H-pT-pB;
+  const xMin = 0.30, xMax = 0.88, toX = x=>pL+((x-xMin)/(xMax-xMin))*pw;
+  const peak = Math.max(1/sd0, 1/sda), pdf0 = x=>Math.exp(-0.5*((x-p0)/sd0)**2)*(1/sd0)/peak, pdfa = x=>Math.exp(-0.5*((x-pa)/sda)**2)*(1/sda)/peak;
+  const toY = v => pT + ph - v*(ph*0.86);
+
+  let h = `<defs><clipPath id="pwrClip"><rect x="${pL}" y="${pT}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  h += `<rect x="${pL}" y="${pT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1"/>`;
+  let shP = `M${toX(cut).toFixed(1)},${toY(0).toFixed(1)} `, shA = `M${toX(cut).toFixed(1)},${toY(0).toFixed(1)} `, shB = `M${toX(xMin).toFixed(1)},${toY(0).toFixed(1)} `;
+  let c0 = "", ca = "";
+  for (let i=0;i<=180;i++){
+    const x = xMin + (xMax-xMin)*i/180;
+    c0 += (i===0?"M":"L") + toX(x).toFixed(1) + "," + toY(pdf0(x)).toFixed(1) + " ";
+    ca += (i===0?"M":"L") + toX(x).toFixed(1) + "," + toY(pdfa(x)).toFixed(1) + " ";
+  }
+  for (let i=0;i<=60;i++){
+    const xr = cut + (xMax-cut)*i/60, xl = xMin + (cut-xMin)*i/60;
+    shP += `L${toX(xr).toFixed(1)},${toY(pdfa(xr)).toFixed(1)} `;
+    shA += `L${toX(xr).toFixed(1)},${toY(pdf0(xr)).toFixed(1)} `;
+    shB += `L${toX(xl).toFixed(1)},${toY(pdfa(xl)).toFixed(1)} `;
+  }
+  shP += `L${toX(xMax).toFixed(1)},${toY(0).toFixed(1)} Z`;
+  shA += `L${toX(xMax).toFixed(1)},${toY(0).toFixed(1)} Z`;
+  shB += `L${toX(cut).toFixed(1)},${toY(0).toFixed(1)} Z`;
+  const inner = `<path d="${shP}" fill="rgba(15,118,110,0.22)"/><path d="${shB}" fill="rgba(217,119,6,0.25)"/><path d="${shA}" fill="rgba(185,28,28,0.28)"/>`+
+    `<path d="${c0}" fill="none" stroke="#1e293b" stroke-width="2.2"/><path d="${ca}" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>`+
+    `<line x1="${toX(cut)}" y1="${pT}" x2="${toX(cut)}" y2="${pT+ph}" stroke="#b91c1c" stroke-dasharray="5,4" stroke-width="2"/>`;
+  h += `<g clip-path="url(#pwrClip)">${inner}</g>`;
+  for (let t=0.35; t<=0.85; t+=0.10) h += `<text x="${toX(t)}" y="${pT+ph+16}" text-anchor="middle" font-size="11" fill="#475569">${t.toFixed(2)}</text>`;
+  h += `<text x="${pL+10}" y="${pT+16}" font-size="11" font-weight="700" fill="#1e293b">H₀ curve (0.50)</text>`;
+  h += `<text x="${pL+10}" y="${pT+31}" font-size="11" font-weight="700" fill="#1d4ed8">Hₐ curve (${pa.toFixed(2)})</text>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById("fb"+q); el.textContent = msg; el.style.color = ok ? "#15803d" : "#b91c1c";
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById("scoreText").textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+setA(0.05);
+</script>
+</body>
+</html>
