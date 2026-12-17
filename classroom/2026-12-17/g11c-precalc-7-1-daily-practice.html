@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus — 7-1 Daily Practice (Thu Dec 17)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#6d28d9,#4338ca); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#5b21b6; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Thu Daily Consolidation)</span>
+      <span class="badge">Week 15 | Thu, Dec 17, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSG-SRT.C.8</span>
+      <span class="badge">Deadline: Thu, Dec 24, 2026</span>
+    </div>
+    <h1>Lesson 7-1 Consolidation Lab: Polar Rays, Lines &amp; Curve Intersections</h1>
+    <p class="sub">Fresh Concept Checks &amp; 5 New Self-Check Questions — <em>Precalculus</em>, pp. 744–758</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Ray <math><mi>θ</mi><mo>=</mo><mi>α</mi></math> &amp; Circle Intersection Lab</h2>
+    <p>Move angle <math><mi>α</mi></math> to trace line <math><mi>θ</mi><mo>=</mo><mi>α</mi></math> (<math><mi>y</mi><mo>=</mo><mo>(</mo><mi>tan</mi><mi>α</mi><mo>)</mo><mi>x</mi></math>) and watch where it meets the shifted circle <math><mi>r</mi><mo>=</mo><mn>8</mn><mi>sin</mi><mi>θ</mi></math> and vertical line <math><mi>r</mi><mo>=</mo><mn>5</mn><mi>sec</mi><mi>θ</mi></math>!</p>
+    <div class="grid">
+      <svg id="raySvg" viewBox="0 0 420 400"></svg>
+      <div class="panel">
+        <label><strong>Ray angle α:</strong> <span id="aOut">60°</span></label>
+        <input type="range" id="aS" min="0" max="175" step="5" value="60" oninput="drawRay()">
+        <div style="margin:6px 0;">
+          <button onclick="setAng(60)" class="secondary">Ex. 7b: π/3 (60°)</button>
+          <button onclick="setAng(135)" class="secondary">3π/4 (135°)</button>
+          <button onclick="setAng(30)" class="secondary">π/6 (30°)</button>
+        </div>
+        <div class="kv"><span>Line Slope (tan α)</span><strong id="slOut">1.732</strong></div>
+        <div class="kv"><span>r on r = 8 sin α</span><strong id="rcOut">6.93</strong></div>
+        <div class="kv"><span>Circle Intersection (x, y)</span><strong id="icOut">(3.46, 6.00)</strong></div>
+        <div class="kv"><span>Line r = 5 sec α Intersection</span><strong id="ivOut">(5.00, 8.66)</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Thursday Dec 17 New Self-Check Questions (5 Fresh MCQs)</h2>
+    <div class="scorebar"><span>Daily Score Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+
+    <div class="cyu-q">
+      <strong>Q1 (Ex. 7b).</strong> What rectangular equation corresponds to the polar equation <math><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac></math>?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! tan(5pi/6) = -sqrt(3)/3, so y = (-sqrt(3)/3)x.')"> <math><mi>y</mi><mo>=</mo><mo>−</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac><mi>x</mi></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'5pi/6 lies in QII where tangent is negative (-sqrt(3)/3), not +sqrt(3).')"> <math><mi>y</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mi>x</mi></math></label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'y = -sqrt(3)x corresponds to theta = 2pi/3, not 5pi/6.')"> <math><mi>y</mi><mo>=</mo><mo>−</mo><msqrt><mn>3</mn></msqrt><mi>x</mi></math></label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q2.</strong> How is the horizontal line <math><mi>y</mi><mo>=</mo><mo>−</mo><mn>4</mn></math> written in polar form?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Substitute y = r sin(theta): dividing by sin(theta) gives csc(theta), not sec(theta).')"> <math><mi>r</mi><mo>=</mo><mo>−</mo><mn>4</mn><mi>sec</mi><mi>θ</mi></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! y = r sin(theta) = -4 becomes r = -4 / sin(theta) = -4 csc(theta).')"> <math><mi>r</mi><mo>=</mo><mo>−</mo><mn>4</mn><mi>csc</mi><mi>θ</mi></math></label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'r = -4 sin(theta) is a circle centered at (0, -2), not a line.')"> <math><mi>r</mi><mo>=</mo><mo>−</mo><mn>4</mn><mi>sin</mi><mi>θ</mi></math></label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q3 (Ex. 78).</strong> If two points <math><mi>P</mi><mo>(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>)</mo></math> and <math><mi>Q</mi><mo>(</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>)</mo></math> satisfy <math><mo>|</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>|</mo><mo>=</mo><mo>|</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>|</mo></math>, must they lie on the same line through the pole?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Test pi/4 and -pi/4: they have equal absolute value pi/4, yet point along slopes +1 and -1.')"> Yes, always.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! Counterexample: (2, pi/4) and (2, -pi/4) satisfy |theta1|=|theta2| yet lie on perpendicular lines.')"> No — counterexample: <math><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>,</mo><mspace width="0.4em"/><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>4</mn></mfrac></math>.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Equal |r| puts points on a circle centered at the pole, unrelated to line collinearity here.')"> Only if <math><mo>|</mo><msub><mi>r</mi><mn>1</mn></msub><mo>|</mo><mo>=</mo><mo>|</mo><msub><mi>r</mi><mn>2</mn></msub><mo>|</mo></math>.</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q4.</strong> Where does the circle <math><mi>r</mi><mo>=</mo><mn>8</mn><mi>sin</mi><mi>θ</mi></math> intersect the ray <math><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></math> (for <math><mi>r</mi><mo>&gt;</mo><mn>0</mn></math>)?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! r = 8 sin(pi/6) = 8*(1/2) = 4, giving (4, pi/6) -> rectangular (2*sqrt(3), 2).')"> Rectangular <math><mo>(</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>,</mo><mn>2</mn><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'sin(pi/6) = 1/2, not sqrt(3)/2.')"> Rectangular <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>4</mn><msqrt><mn>3</mn></msqrt><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Switch x and y carefully: x = r cos(pi/6), y = r sin(pi/6).')"> Rectangular <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>)</mo></math></label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="cyu-q">
+      <strong>Q5.</strong> Which polar coordinates correspond to the point on the negative <math><mi>y</mi></math>-axis at <math><mo>(</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>7</mn><mo>)</mo></math> with <math><mi>r</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><mn>2</mn><mi>π</mi></math>?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'pi/2 points along the POSITIVE y-axis (0, +7).')"> <math><mo>(</mo><mn>7</mn><mo>,</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'pi points along the negative x-axis (-7, 0).')"> <math><mo>(</mo><mn>7</mn><mo>,</mo><mi>π</mi><mo>)</mo></math></label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! 7 cos(3pi/2) = 0 and 7 sin(3pi/2) = -7.')"> <math><mo>(</mo><mn>7</mn><mo>,</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>)</mo></math></label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const solved = {};
+function setAng(a) { document.getElementById("aS").value = a; drawRay(); }
+function drawRay() {
+  const deg = parseFloat(document.getElementById("aS").value), rad = deg * Math.PI / 180;
+  document.getElementById("aOut").textContent = deg + "°";
+  const tanA = Math.abs(Math.cos(rad)) < 1e-4 ? Infinity : Math.tan(rad);
+  document.getElementById("slOut").textContent = isFinite(tanA) ? tanA.toFixed(3) : "Undefined (x=0)";
+  const rc = 8 * Math.sin(rad), cxI = rc * Math.cos(rad), cyI = rc * Math.sin(rad);
+  document.getElementById("rcOut").textContent = rc.toFixed(2);
+  document.getElementById("icOut").textContent = `(${cxI.toFixed(2)}, ${cyI.toFixed(2)})`;
+  document.getElementById("ivOut").textContent = isFinite(tanA) ? `(5.00, ${(5*tanA).toFixed(2)})` : "Parallel (no cross)";
+
+  const svg = document.getElementById("raySvg"), cx=190, cy=255, sc=18;
+  let h = `<defs><clipPath id="rClip"><rect x="12" y="12" width="396" height="376" rx="8"/></clipPath></defs>`;
+  h += `<rect x="12" y="12" width="396" height="376" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = "";
+  for (let r=2;r<=10;r+=2) inner += `<circle cx="${cx}" cy="${cy}" r="${r*sc}" fill="none" stroke="#e2e8f0"/>`;
+  inner += `<line x1="12" y1="${cy}" x2="408" y2="${cy}" stroke="#94a3b8"/><line x1="${cx}" y1="12" x2="${cx}" y2="388" stroke="#94a3b8"/>`;
+  inner += `<circle cx="${cx}" cy="${cy - 4*sc}" r="${4*sc}" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`;
+  inner += `<line x1="${cx + 5*sc}" y1="12" x2="${cx + 5*sc}" y2="388" stroke="#1d4ed8" stroke-width="2.2"/>`;
+  inner += `<line x1="${cx - 12*sc*Math.cos(rad)}" y1="${cy + 12*sc*Math.sin(rad)}" x2="${cx + 12*sc*Math.cos(rad)}" y2="${cy - 12*sc*Math.sin(rad)}" stroke="#0f766e" stroke-width="2.3"/>`;
+  inner += `<circle cx="${cx + cxI*sc}" cy="${cy - cyI*sc}" r="6" fill="#6d28d9" stroke="#fff" stroke-width="1.6"/>`;
+  if (isFinite(tanA) && Math.abs(5*tanA) <= 16) inner += `<circle cx="${cx + 5*sc}" cy="${cy - 5*tanA*sc}" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="1.6"/>`;
+  h += `<g clip-path="url(#rClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById("fb"+q); el.textContent = msg; el.style.color = ok ? "#15803d" : "#b91c1c";
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById("scoreText").textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawRay();
+</script>
+</body>
+</html>
