@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus — 7-3 Complex Numbers in Polar Form (Sun Dec 20)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#4c1d95,#6d28d9); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:27px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f5f3ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#4c1d95; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Lesson 7-3)</span>
+      <span class="badge">Week 16 | Sun, Dec 20, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSN-CN.B.5</span>
+      <span class="badge">Deadline: Sun, Dec 27, 2026</span>
+    </div>
+    <h1>Lesson 7-3 Lab: Complex Numbers in Polar Form &amp; De Moivre's Theorem</h1>
+    <p class="sub">Argand Plane, Polar Conversions, Products/Quotients, Powers &amp; nth Roots — <em>McGraw-Hill Precalculus (1st Ed.)</em></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Key Polar Complex Identities</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi>
+          <mo>=</mo><mi>r</mi><mo>(</mo><mi>cos</mi><mi>&theta;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>&theta;</mi><mo>)</mo>
+          <mo>,</mo><mspace width="0.8em"/>
+          <mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt>
+          <mo>,</mo><mspace width="0.8em"/>
+          <msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><mo>(</mo><mi>cos</mi><mi>n</mi><mi>&theta;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&theta;</mi><mo>)</mo>
+          <mo>,</mo><mspace width="0.8em"/>
+          <msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msup><mi>r</mi><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup>
+          <mi>cis</mi><mrow><mo>(</mo><mfrac><mrow><mi>&theta;</mi><mo>+</mo><msup><mn>360</mn><mo>&deg;</mo></msup><mi>k</mi></mrow><mi>n</mi></mfrac><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+    <p>Explore both <strong>De Moivre Powers</strong> (<math><msup><mi>z</mi><mi>n</mi></msup></math>) and <strong>n-th Roots</strong> (<math><msup><mi>z</mi><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup></math>) dynamically in the Argand plane below.</p>
+    <div class="grid">
+      <svg id="argSvg" viewBox="0 0 440 400"></svg>
+      <div class="panel">
+        <div style="margin-bottom:8px;">
+          <button id="btnRoots" onclick="setMode('roots')">Show n-th Roots</button>
+          <button id="btnPower" onclick="setMode('power')" class="secondary">Show Power zⁿ</button>
+        </div>
+        <label><strong>Modulus r:</strong> <span id="rOut">2.0</span></label>
+        <input type="range" id="rS" min="1" max="8" step="0.5" value="2" oninput="drawArg()">
+        <label><strong>Argument &theta; (degrees):</strong> <span id="tOut">0</span>&deg;</label>
+        <input type="range" id="tS" min="0" max="345" step="15" value="0" oninput="drawArg()">
+        <label><strong>Index n:</strong> <span id="nOut">6</span></label>
+        <input type="range" id="nS" min="2" max="6" step="1" value="6" oninput="drawArg()">
+        <div>
+          <button onclick="preset(2, 0, 6, 'roots')" class="secondary">6th Roots of 2 cis 0&deg;</button>
+          <button onclick="preset(1.5, 45, 4, 'power')" class="secondary">(1.5 cis 45&deg;)⁴</button>
+          <button onclick="preset(3, 114, 3, 'roots')" class="secondary">Ex. 65: Cube Roots</button>
+        </div>
+        <div class="kv"><span>Base z = a + bi</span><strong id="rectOut">2.00 + 0.00i</strong></div>
+        <div class="kv"><span>Result Summary</span><strong id="resOut" style="color:#6d28d9;">6 roots, r^(1/6) = 1.122</strong></div>
+        <div class="kv"><span>Angular Spacing / Angle</span><strong id="angOut">60.0&deg; apart</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Lesson 7-3 Self-Check Questions (5 MCQs)</h2>
+    <div class="scorebar"><span>Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q">
+      <p><strong>1.</strong> What is the modulus <math><mo>|</mo><mi>z</mi><mo>|</mo></math> of <math><mi>z</mi><mo>=</mo><mn>8</mn><mo>&minus;</mo><mn>15</mn><mi>i</mi></math> (Example 3b)?</p>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Try again: sqrt(64 + 225) = sqrt(289).')"> 7</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! |8 - 15i| = sqrt(64 + 225) = sqrt(289) = 17.')"> 17</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Remember to square both parts and take the square root.')"> 23</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>2.</strong> Write <math><mi>z</mi><mo>=</mo><mn>4</mn><mo>(</mo><mi>cos</mi><msup><mn>120</mn><mo>&deg;</mo></msup><mo>+</mo><mi>i</mi><mi>sin</mi><msup><mn>120</mn><mo>&deg;</mo></msup><mo>)</mo></math> in rectangular form <math><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math> (Example 4).</p>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! cos 120° = -1/2 and sin 120° = sqrt(3)/2, giving -2 + 2 sqrt(3) i.')"> -2 + 2&radic;3 i</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Check quadrant II signs: cos is negative, sin is positive.')"> 2 - 2&radic;3 i</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'cos 120° is -1/2, not -sqrt(3)/2.')"> -2&radic;3 + 2i</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>3.</strong> If <math><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mi>cis</mi><msup><mn>31</mn><mo>&deg;</mo></msup></math> and <math><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn><mi>cis</mi><msup><mn>14</mn><mo>&deg;</mo></msup></math>, what is <math><msub><mi>z</mi><mn>1</mn></msub><mo>/</mo><msub><mi>z</mi><mn>2</mn></msub></math> (Ex. 31)?</p>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'For quotients, divide moduli and subtract arguments.')"> 100 cis 45&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! 20/5 = 4 and 31° - 14° = 17°, so 4 cis 17°.')"> 4 cis 17&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Subtract arguments: 31° - 14°, not 31° + 14°.')"> 4 cis 45&deg;</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>4.</strong> Use De Moivre's Theorem to evaluate <math><msup><mrow><mo>(</mo><mo>&minus;</mo><mn>2</mn><mo>&minus;</mo><mn>2</mn><mi>i</mi><mo>)</mo></mrow><mn>4</mn></msup></math> (Checkpoint 8).</p>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Notice 4 * 225° = 900°, which is coterminal with 180°.')"> 64</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Since (-2 - 2i)^2 = 8i, squaring again gives 64 i^2.')"> 64i</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! r = 2 sqrt(2), theta = 225° => (2 sqrt(2))^4 cis(900°) = 64 cis 180° = -64.')"> -64</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>5.</strong> How many degrees separate consecutive fifth roots of any nonzero complex number?</p>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Divide a full rotation 360° by n = 5.')"> 60&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Consecutive nth roots differ by 360°/5 = 72°.')"> 72&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'90° is for n = 4 (fourth roots).')"> 90&deg;</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let mode = 'roots';
+const solved = {};
+function setMode(m) {
+  mode = m;
+  document.getElementById('btnRoots').className = m === 'roots' ? '' : 'secondary';
+  document.getElementById('btnPower').className = m === 'power' ? '' : 'secondary';
+  drawArg();
+}
+function preset(r, t, n, m) {
+  document.getElementById('rS').value = r;
+  document.getElementById('tS').value = t;
+  document.getElementById('nS').value = n;
+  setMode(m);
+}
+function drawArg() {
+  const r = parseFloat(document.getElementById('rS').value);
+  const deg = parseFloat(document.getElementById('tS').value);
+  const n = parseInt(document.getElementById('nS').value, 10);
+  document.getElementById('rOut').textContent = r.toFixed(1);
+  document.getElementById('tOut').textContent = deg.toFixed(0);
+  document.getElementById('nOut').textContent = n;
+  const rad = deg * Math.PI / 180;
+  const a = r * Math.cos(rad), b = r * Math.sin(rad);
+  document.getElementById('rectOut').textContent = `${a.toFixed(2)} ${b >= 0 ? '+' : '-'} ${Math.abs(b).toFixed(2)}i`;
+
+  const svg = document.getElementById('argSvg'), cx = 220, cy = 200;
+  const maxR = mode === 'power' ? Math.max(4, Math.pow(r, n), r) : Math.max(3, r, Math.pow(r, 1 / n));
+  const sc = 155 / maxR;
+  let h = `<defs><clipPath id="aClip"><rect x="12" y="12" width="416" height="376" rx="8"/></clipPath></defs>`;
+  h += `<rect x="12" y="12" width="416" height="376" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  for (let k = 1; k <= 4; k++) {
+    inner += `<circle cx="${cx}" cy="${cy}" r="${(k / 4) * 155}" fill="none" stroke="#e2e8f0"/>`;
+  }
+  inner += `<line x1="12" y1="${cy}" x2="428" y2="${cy}" stroke="#94a3b8"/>`;
+  inner += `<line x1="${cx}" y1="12" x2="${cx}" y2="388" stroke="#94a3b8"/>`;
+  inner += `<line x1="${cx}" y1="${cy}" x2="${cx + a * sc}" y2="${cy - b * sc}" stroke="#6d28d9" stroke-width="2.5"/>`;
+  inner += `<circle cx="${cx + a * sc}" cy="${cy - b * sc}" r="6" fill="#6d28d9" stroke="#fff" stroke-width="1.5"/>`;
+
+  if (mode === 'roots') {
+    const rr = Math.pow(r, 1 / n);
+    inner += `<circle cx="${cx}" cy="${cy}" r="${rr * sc}" fill="none" stroke="#1d4ed8" stroke-dasharray="4 4"/>`;
+    const pts = [];
+    for (let k = 0; k < n; k++) {
+      const ak = (deg + 360 * k) / n * Math.PI / 180;
+      const px = cx + rr * Math.cos(ak) * sc, py = cy - rr * Math.sin(ak) * sc;
+      pts.push([px, py]);
+      inner += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#93c5fd" stroke-width="1.6"/>`;
+      inner += `<circle cx="${px}" cy="${py}" r="5.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>`;
+    }
+    for (let k = 0; k < n; k++) {
+      const nxt = pts[(k + 1) % n];
+      inner += `<line x1="${pts[k][0]}" y1="${pts[k][1]}" x2="${nxt[0]}" y2="${nxt[1]}" stroke="#2563eb" stroke-width="1.8"/>`;
+    }
+    document.getElementById('resOut').textContent = `${n} roots on |w| = ${rr.toFixed(3)}`;
+    document.getElementById('angOut').textContent = `${(360 / n).toFixed(1)}° apart (first at ${(deg / n).toFixed(1)}°)`;
+  } else {
+    const rp = Math.pow(r, n);
+    const ap = (n * deg) % 360;
+    const ar = ap * Math.PI / 180;
+    const px = cx + rp * Math.cos(ar) * sc, py = cy - rp * Math.sin(ar) * sc;
+    inner += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#0f766e" stroke-width="2.8"/>`;
+    inner += `<circle cx="${px}" cy="${py}" r="6.5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>`;
+    document.getElementById('resOut').textContent = `|zⁿ| = ${rp.toFixed(2)}, (${(rp * Math.cos(ar)).toFixed(2)}, ${(rp * Math.sin(ar)).toFixed(2)})`;
+    document.getElementById('angOut').textContent = `nθ = ${(n * deg).toFixed(0)}° (≡ ${ap.toFixed(0)}°)`;
+  }
+  h += `<g clip-path="url(#aClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawArg();
+</script>
+</body>
+</html>
