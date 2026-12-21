@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10C AP Statistics I — Term 1 Revision Lab (Mon Dec 21)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#1d4ed8; --primary-soft:#dbeafe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#eff6ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px; font-weight:700; color:#1e3a8a; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G10C — AP Statistics I (Term 1 Revision)</span>
+      <span class="badge">Week 16 | Mon, Dec 21, 2026</span>
+      <span class="badge">Syllabus: Ch 2 (2.1, 2.2) &amp; Ch 3 (3.1)</span>
+      <span class="badge">Deadline: Mon, Dec 28, 2026</span>
+    </div>
+    <h1>Term 1 Revision Lab: Normal Models, Location &amp; Correlation (Ch 2 &amp; 3.1)</h1>
+    <p class="sub">Fresh Exam-Style Review aligned to <em>Materials term 1 2026-2027.pdf</em> — Percentiles, z-Scores, Normal Area &amp; Scatterplots</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Term 1 Exam Formula Reference</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>&minus;</mo><mi>&mu;</mi></mrow><mi>&sigma;</mi></mfrac>
+          <mo>,</mo><mspace width="1em"/>
+          <msub><mi>&mu;</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>&mu;</mi><mi>X</mi></msub>
+          <mo>,</mo><mspace width="1em"/>
+          <msub><mi>&sigma;</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow></msub><mo>=</mo><mo>|</mo><mi>b</mi><mo>|</mo><msub><mi>&sigma;</mi><mi>X</mi></msub>
+          <mo>,</mo><mspace width="1em"/>
+          <mi>r</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></mfrac>
+          <mo>&sum;</mo>
+          <mrow><mo>(</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&minus;</mo><mover><mi>x</mi><mo>&macr;</mo></mover></mrow><msub><mi>s</mi><mi>x</mi></msub></mfrac><mo>)</mo></mrow>
+          <mrow><mo>(</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&minus;</mo><mover><mi>y</mi><mo>&macr;</mo></mover></mrow><msub><mi>s</mi><mi>y</mi></msub></mfrac><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+    <p>Switch between the <strong>Normal Curve Area Lab (Ch 2.2)</strong> and <strong>Correlation &amp; Outlier Lab (Ch 3.1)</strong> below.</p>
+    <div style="margin-bottom:10px;">
+      <button id="btnNorm" onclick="setMode('norm')">Ch 2.2 Normal Distribution Lab</button>
+      <button id="btnCorr" onclick="setMode('corr')" class="secondary">Ch 3.1 Correlation &amp; Outlier Lab</button>
+    </div>
+    <div id="normPane" class="grid">
+      <svg id="normSvg" viewBox="0 0 460 320"></svg>
+      <div class="panel">
+        <label><strong>Mean &mu;:</strong> <span id="muOut">520</span></label>
+        <input type="range" id="muS" min="50" max="600" step="10" value="520" oninput="drawNorm()">
+        <label><strong>SD &sigma;:</strong> <span id="sdOut">80</span></label>
+        <input type="range" id="sdS" min="5" max="100" step="5" value="80" oninput="drawNorm()">
+        <label><strong>Lower z<sub>1</sub>:</strong> <span id="z1Out">-1.0</span></label>
+        <input type="range" id="z1S" min="-3.0" max="2.5" step="0.1" value="-1.0" oninput="drawNorm()">
+        <label><strong>Upper z<sub>2</sub>:</strong> <span id="z2Out">1.5</span></label>
+        <input type="range" id="z2S" min="-2.5" max="3.0" step="0.1" value="1.5" oninput="drawNorm()">
+        <div>
+          <button onclick="setZ(-1,1)" class="secondary">68% Rule</button>
+          <button onclick="setZ(-2,2)" class="secondary">95% Rule</button>
+          <button onclick="setZ(-1,1.5)" class="secondary">Exam Ex. C</button>
+        </div>
+        <div class="kv"><span>Interval [x<sub>1</sub>, x<sub>2</sub>]</span><strong id="xIntOut">[440.0, 640.0]</strong></div>
+        <div class="kv"><span>Shaded Area P(x<sub>1</sub> &lt; X &lt; x<sub>2</sub>)</span><strong id="areaOut" style="color:#1d4ed8;">0.7745 (77.45%)</strong></div>
+      </div>
+    </div>
+    <div id="corrPane" class="grid" style="display:none;">
+      <svg id="corrSvg" viewBox="0 0 460 320"></svg>
+      <div class="panel">
+        <p style="margin-top:0;">Toggle the outlier or adjust its vertical position to observe how non-resistant correlation <math><mi>r</mi></math> behaves:</p>
+        <label><strong>Include Outlier?</strong></label>
+        <div style="margin-bottom:8px;">
+          <button id="bOutOn" onclick="toggleOut(true)">Outlier Included</button>
+          <button id="bOutOff" onclick="toggleOut(false)" class="secondary">Outlier Removed</button>
+        </div>
+        <label><strong>Outlier y-value:</strong> <span id="oyOut">1.8</span></label>
+        <input type="range" id="oyS" min="0.5" max="9.5" step="0.5" value="1.8" oninput="drawCorr()">
+        <div class="kv"><span>Number of Points n</span><strong id="nPtsOut">9</strong></div>
+        <div class="kv"><span>Correlation r</span><strong id="rOut" style="color:#1d4ed8;">0.340</strong></div>
+        <div class="kv"><span>Strength &amp; Direction</span><strong id="strOut">Weak Positive</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Exam-Style Revision Self-Check (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q">
+      <p><strong>1.</strong> A student scores at the 82nd percentile on an AP Statistics benchmark test. What does this mean?</p>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Percentile describes relative standing in the group, not percentage of questions answered correctly.')"> The student answered 82% of the questions correctly.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! About 82% of scores in the distribution are at or below this student's score.')"> About 82% of test-takers scored at or below this student's score.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'82nd percentile is well above the 50th percentile (median).')"> The student scored 82 points below the mean.</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>2.</strong> Quiz scores have <math><mi>&mu;</mi><mo>=</mo><mn>14</mn></math> and <math><mi>&sigma;</mi><mo>=</mo><mn>2.5</mn></math>. If the teacher transforms every score via <math><mi>Y</mi><mo>=</mo><mn>4</mn><mi>X</mi><mo>+</mo><mn>10</mn></math>, what are <math><msub><mi>&mu;</mi><mi>Y</mi></msub></math> and <math><msub><mi>&sigma;</mi><mi>Y</mi></msub></math>?</p>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Adding +10 shifts the mean, not the standard deviation.')"> &mu; = 66, &sigma; = 20</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Mean = 4(14)+10 = 66, and SD scales only by |4|: 4(2.5) = 10.')"> &mu; = 66, &sigma; = 10</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'SD multiplies by 4 as well: 4 * 2.5 = 10.')"> &mu; = 56, &sigma; = 2.5</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>3.</strong> Battery life is approximately Normal with mean 12.0 h and SD 1.5 h. Using the Empirical Rule, roughly what percent of batteries last less than 9.0 h?</p>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! z = (9.0 - 12.0)/1.5 = -2. Since 95% is in [-2, 2], the left tail is 2.5%.')"> About 2.5%</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'5% is the sum of BOTH tails beyond +/- 2 SD.')"> About 5%</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'16% corresponds to 1 SD below the mean (10.5 h).')"> About 16%</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>4.</strong> A curved U-shaped scatterplot shows a clean quadratic relationship between speed and fuel consumption, with <math><mi>r</mi><mo>=</mo><mn>0.04</mn></math>. Which statement is true?</p>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'A curved relationship can be very strong even when r is near 0.')"> Speed and fuel consumption have no relationship at all.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! Correlation r measures only linear strength and misses curved patterns.')"> Correlation r near 0 only indicates almost no linear relationship, not no relationship.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Correlation cannot exceed 1 and depends only on linear fit.')"> r must actually be close to 1.0.</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>5.</strong> If all <math><mi>x</mi></math>-values (kilometers) are converted to meters (<math><mn>1000</mn><mi>x</mi></math>) and <math><mi>x</mi></math> and <math><mi>y</mi></math> are swapped, how does <math><mi>r</mi><mo>=</mo><mo>&minus;</mo><mn>0.78</mn></math> change?</p>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! r is unitless and symmetric between x and y, so it remains -0.78.')"> It stays -0.78.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'r is standardized and never multiplied by unit conversion factors.')"> It becomes -780.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Swapping axes does not change the sign of r.')"> It flips sign to +0.78.</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let mode = 'norm';
+let showOut = true;
+const solved = {};
+const corePts = [[1.2,1.8],[2.1,2.5],[3.0,3.6],[4.2,4.4],[5.0,5.5],[6.1,6.2],[7.2,7.6],[8.3,8.2]];
+function erfApprox(x) {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+  return sign * y;
+}
+function normCDF(z) { return 0.5 * (1 + erfApprox(z / Math.SQRT2)); }
+function normPDF(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('normPane').style.display = (m === 'norm') ? 'grid' : 'none';
+  document.getElementById('corrPane').style.display = (m === 'corr') ? 'grid' : 'none';
+  document.getElementById('btnNorm').className = (m === 'norm') ? '' : 'secondary';
+  document.getElementById('btnCorr').className = (m === 'corr') ? '' : 'secondary';
+  if (m === 'norm') drawNorm(); else drawCorr();
+}
+function setZ(a, b) {
+  document.getElementById('z1S').value = a;
+  document.getElementById('z2S').value = b;
+  drawNorm();
+}
+function drawNorm() {
+  const mu = parseFloat(document.getElementById('muS').value);
+  const sd = parseFloat(document.getElementById('sdS').value);
+  let z1 = parseFloat(document.getElementById('z1S').value);
+  let z2 = parseFloat(document.getElementById('z2S').value);
+  if (z1 > z2) { const tmp = z1; z1 = z2; z2 = tmp; }
+  document.getElementById('muOut').textContent = mu.toFixed(0);
+  document.getElementById('sdOut').textContent = sd.toFixed(0);
+  document.getElementById('z1Out').textContent = z1.toFixed(1);
+  document.getElementById('z2Out').textContent = z2.toFixed(1);
+
+  const svg = document.getElementById('normSvg');
+  const padL = 26, padT = 18, pw = 408, ph = 266;
+  const tx = z => padL + ((z + 3.4) / 6.8) * pw;
+  const ty = d => padT + ph - (d / 0.44) * (ph - 16);
+  const baseY = ty(0);
+
+  let h = `<defs><clipPath id="nClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  let shade = `M${tx(z1).toFixed(1)},${baseY.toFixed(1)} `;
+  for (let i = 0; i <= 80; i++) {
+    const zv = z1 + (z2 - z1) * i / 80;
+    shade += `L${tx(zv).toFixed(1)},${ty(normPDF(zv)).toFixed(1)} `;
+  }
+  shade += `L${tx(z2).toFixed(1)},${baseY.toFixed(1)} Z`;
+  inner += `<path d="${shade}" fill="#bfdbfe" opacity="0.85"/>`;
+  inner += `<line x1="${padL}" y1="${baseY}" x2="${padL + pw}" y2="${baseY}" stroke="#64748b" stroke-width="1.5"/>`;
+  let curve = '';
+  for (let i = 0; i <= 150; i++) {
+    const zv = -3.4 + 6.8 * i / 150;
+    curve += (i === 0 ? 'M' : 'L') + `${tx(zv).toFixed(1)},${ty(normPDF(zv)).toFixed(1)} `;
+  }
+  inner += `<path d="${curve}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>`;
+  [z1, z2].forEach(z => {
+    inner += `<line x1="${tx(z)}" y1="${baseY}" x2="${tx(z)}" y2="${ty(normPDF(z))}" stroke="#1e40af" stroke-width="1.8"/>`;
+  });
+  h += `<g clip-path="url(#nClip)">${inner}</g>`;
+  [-3,-2,-1,0,1,2,3].forEach(k => {
+    h += `<text x="${tx(k)}" y="${padT + ph + 18}" text-anchor="middle" font-size="11" fill="#475569">${(mu + k * sd).toFixed(0)}</text>`;
+  });
+  svg.innerHTML = h;
+
+  const prob = normCDF(z2) - normCDF(z1);
+  document.getElementById('xIntOut').textContent = `[${(mu + z1 * sd).toFixed(1)}, ${(mu + z2 * sd).toFixed(1)}]`;
+  document.getElementById('areaOut').textContent = `${prob.toFixed(4)} (${(prob * 100).toFixed(2)}%)`;
+}
+
+function toggleOut(v) {
+  showOut = v;
+  document.getElementById('bOutOn').className = v ? '' : 'secondary';
+  document.getElementById('bOutOff').className = v ? 'secondary' : '';
+  drawCorr();
+}
+function drawCorr() {
+  const oy = parseFloat(document.getElementById('oyS').value);
+  document.getElementById('oyOut').textContent = oy.toFixed(1);
+  const pts = showOut ? corePts.concat([[8.6, oy]]) : corePts.slice();
+  const n = pts.length;
+  const mx = pts.reduce((s, p) => s + p[0], 0) / n;
+  const my = pts.reduce((s, p) => s + p[1], 0) / n;
+  let num = 0, dx2 = 0, dy2 = 0;
+  pts.forEach(p => { num += (p[0] - mx) * (p[1] - my); dx2 += (p[0] - mx) ** 2; dy2 += (p[1] - my) ** 2; });
+  const r = num / Math.sqrt(dx2 * dy2);
+
+  const svg = document.getElementById('corrSvg');
+  const padL = 36, padT = 18, pw = 398, ph = 276;
+  const tx = x => padL + (x / 10.0) * pw;
+  const ty = y => padT + ph - (y / 10.0) * ph;
+  let h = `<defs><clipPath id="cClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  for (let g = 2; g <= 8; g += 2) {
+    inner += `<line x1="${tx(g)}" y1="${padT}" x2="${tx(g)}" y2="${padT + ph}" stroke="#e2e8f0"/>`;
+    inner += `<line x1="${padL}" y1="${ty(g)}" x2="${padL + pw}" y2="${ty(g)}" stroke="#e2e8f0"/>`;
+  }
+  corePts.forEach(p => { inner += `<circle cx="${tx(p[0])}" cy="${ty(p[1])}" r="6" fill="#0f766e"/>`; });
+  if (showOut) inner += `<circle cx="${tx(8.6)}" cy="${ty(oy)}" r="7.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>`;
+  h += `<g clip-path="url(#cClip)">${inner}</g>`;
+  svg.innerHTML = h;
+
+  document.getElementById('nPtsOut').textContent = String(n);
+  document.getElementById('rOut').textContent = r.toFixed(3);
+  const absR = Math.abs(r);
+  const str = (absR > 0.8 ? 'Strong ' : absR > 0.45 ? 'Moderate ' : 'Weak ') + (r >= 0 ? 'Positive' : 'Negative');
+  document.getElementById('strOut').textContent = str;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawNorm();
+</script>
+</body>
+</html>

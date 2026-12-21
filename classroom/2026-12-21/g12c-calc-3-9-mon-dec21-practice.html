@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Calculus AB — 3.9 Inverse Trig Practice (Mon Dec 21)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#0f766e; --primary-soft:#ccfbf1; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#115e59,#0f766e); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; color:#0f172a; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f0fdfa; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px 14px; font-weight:700; color:#115e59; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G12C — AP Calculus AB (Section 3.9)</span>
+      <span class="badge">Week 16 Daily Practice | Mon, Dec 21, 2026</span>
+      <span class="badge">Standard: HSF-TF.A.1</span>
+      <span class="badge">Deadline: Mon, Dec 28, 2026</span>
+    </div>
+    <h1>3.9 Daily Practice: Composite Inverse Trig Derivatives &amp; Right-Triangle Forms</h1>
+    <p class="sub">Brand-New Worked Examples &amp; Interactive Chain-Rule Explorer — Mon Dec 21 Edition</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Composite Function f(x) = g(k·x) &amp; Tangent Slope Lab</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>arccos</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo><mo>]</mo>
+          <mo>=</mo><mfrac><mrow><mo>&minus;</mo><mi>k</mi></mrow><msqrt><mrow><mn>1</mn><mo>&minus;</mo><msup><mi>k</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac>
+          <mo>,</mo><mspace width="1em"/>
+          <mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>arctan</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo><mo>]</mo>
+          <mo>=</mo><mfrac><mi>k</mi><mrow><mn>1</mn><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac>
+        </mrow>
+      </math>
+    </div>
+    <div class="grid">
+      <svg id="cSvg" viewBox="0 0 440 370"></svg>
+      <div class="panel">
+        <div style="margin-bottom:8px;">
+          <button id="bAcos" onclick="setFn('acos')">arccos(kx)</button>
+          <button id="bAsin" onclick="setFn('asin')" class="secondary">arcsin(kx)</button>
+          <button id="bAtan" onclick="setFn('atan')" class="secondary">arctan(kx)</button>
+        </div>
+        <label><strong>Inner Scale k:</strong> <span id="kOut">0.50</span></label>
+        <input type="range" id="kS" min="0.5" max="2.0" step="0.25" value="0.5" oninput="drawC()">
+        <label><strong>Evaluation Point x:</strong> <span id="xOut">1.00</span></label>
+        <input type="range" id="xS" min="-2.4" max="2.4" step="0.1" value="1.0" oninput="drawC()">
+        <div>
+          <button onclick="setPreset('acos',0.5,1.0)" class="secondary">Ex. C: arccos(x/2) at x=1</button>
+          <button onclick="setPreset('atan',1.0,1.0)" class="secondary">arctan(x) at x=1</button>
+        </div>
+        <div class="kv"><span>Domain for |kx| &le; 1</span><strong id="domOut">[-2.00, 2.00]</strong></div>
+        <div class="kv"><span>Value f(x)</span><strong id="valOut">1.0472 (pi/3)</strong></div>
+        <div class="kv"><span>Slope f'(x)</span><strong id="derOut" style="color:#0f766e;">-0.5774</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. New Self-Check Practice (5 Mon Dec 21 Questions)</h2>
+    <div class="scorebar"><span>Progress</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q">
+      <p><strong>1.</strong> Simplify <math><mi>tan</mi><mo>(</mo><mi>arcsec</mi><mo>(</mo><mi>x</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>)</mo></math> for <math><mi>x</mi><mo>&gt;</mo><mn>2</mn></math>.</p>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! Right triangle has hyp=x, adj=2, opp=sqrt(x^2-4), so tan = sqrt(x^2-4)/2.')"> &radic;(x&sup2; - 4) / 2</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check opp/adj, not adj/opp.')"> 2 / &radic;(x&sup2; - 4)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Hypotenuse is x > 2, so x^2 - 4 is inside the radical, not 4 - x^2.')"> &radic;(4 - x&sup2;) / x</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>2.</strong> Differentiate <math><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>arctan</mi><mo>(</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>)</mo></math>.</p>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Do not forget the Chain Rule factor d/dx(e^(3x)) = 3e^(3x).')"> 1 / (1 + e^(6x))</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! u' / (1 + u^2) = 3e^(3x) / (1 + (e^(3x))^2) = 3e^(3x) / (1 + e^(6x)).')"> 3e^(3x) / (1 + e^(6x))</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Remember (e^(3x))^2 = e^(6x), not e^(9x^2).')"> 3e^(3x) / (1 + e^(9x^2))</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>3.</strong> What is the slope of the tangent line to <math><mi>y</mi><mo>=</mo><mi>arccos</mi><mo>(</mo><mi>x</mi><mo>/</mo><mn>2</mn><mo>)</mo></math> at <math><mi>x</mi><mo>=</mo><mn>1</mn></math>?</p>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'arccos derivative carries a minus sign.')"> +1 / &radic;3</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! y'(x) = -1 / sqrt(4 - x^2), so y'(1) = -1 / sqrt(3).')"> -1 / &radic;3</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Check 4 - 1^2 = 3 under the radical.')"> -1 / 2</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>4.</strong> Differentiate <math><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>arcsec</mi><mo>(</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></math> for <math><mi>x</mi><mo>&gt;</mo><mn>1</mn><mo>/</mo><msqrt><mn>5</mn></msqrt></math>.</p>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! 10x / (5x^2 sqrt(25x^4 - 1)) simplifies to 2 / (x sqrt(25x^4 - 1)).')"> 2 / (x &radic;(25x&sup4; - 1))</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Divide both numerator 10x and denominator 5x^2 by 5x.')"> 10 / &radic;(25x&sup4; - 1)</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'arcsec has no minus sign in its derivative.')"> -2 / (x &radic;(25x&sup4; - 1))</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q">
+      <p><strong>5.</strong> Simplify <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>x</mi><mi>arctan</mi><mi>x</mi><mo>&minus;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>]</mo></math>.</p>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Check Product Rule: x/(1+x^2) cancels the derivative of (1/2)ln(1+x^2)!')"> x / (1 + x&sup2;)</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! arctan x + x/(1+x^2) - x/(1+x^2) = arctan x.')"> arctan x</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'arctan x remains after the rational terms cancel.')"> 1 / (1 + x&sup2;)</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let fn = 'acos';
+const solved = {};
+function setFn(f) {
+  fn = f;
+  ['acos', 'asin', 'atan'].forEach(key => {
+    const id = 'b' + key.charAt(0).toUpperCase() + key.slice(1);
+    document.getElementById(id).className = (key === f) ? '' : 'secondary';
+  });
+  drawC();
+}
+function setPreset(f, k, x) {
+  document.getElementById('kS').value = k;
+  document.getElementById('xS').value = x;
+  setFn(f);
+}
+function evalF(f, k, x) {
+  const u = k * x;
+  if (f === 'acos') return Math.abs(u) <= 1 ? Math.acos(u) : NaN;
+  if (f === 'asin') return Math.abs(u) <= 1 ? Math.asin(u) : NaN;
+  return Math.atan(u);
+}
+function evalD(f, k, x) {
+  const u = k * x;
+  if (f === 'acos') return Math.abs(u) < 1 ? -k / Math.sqrt(1 - u * u) : NaN;
+  if (f === 'asin') return Math.abs(u) < 1 ? k / Math.sqrt(1 - u * u) : NaN;
+  return k / (1 + u * u);
+}
+function drawC() {
+  const k = parseFloat(document.getElementById('kS').value);
+  const x = parseFloat(document.getElementById('xS').value);
+  document.getElementById('kOut').textContent = k.toFixed(2);
+  document.getElementById('xOut').textContent = x.toFixed(2);
+  const svg = document.getElementById('cSvg');
+  const padL = 38, padT = 18, pw = 386, ph = 330;
+  const xmin = -2.6, xmax = 2.6, ymin = -2.4, ymax = 3.5;
+  const tx = v => padL + ((v - xmin) / (xmax - xmin)) * pw;
+  const ty = v => padT + ph - ((v - ymin) / (ymax - ymin)) * ph;
+
+  let h = `<defs><clipPath id="gClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  for (let gx = -2; gx <= 2; gx++) inner += `<line x1="${tx(gx)}" y1="${padT}" x2="${tx(gx)}" y2="${padT + ph}" stroke="#e2e8f0"/>`;
+  [-Math.PI / 2, 0, Math.PI / 2, Math.PI].forEach(gy => {
+    inner += `<line x1="${padL}" y1="${ty(gy)}" x2="${padL + pw}" y2="${ty(gy)}" stroke="${gy === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-dasharray="${gy === 0 ? '' : '4 4'}"/>`;
+  });
+  inner += `<line x1="${tx(0)}" y1="${padT}" x2="${tx(0)}" y2="${padT + ph}" stroke="#94a3b8"/>`;
+
+  let pf = '', pd = '';
+  for (let i = 0; i <= 220; i++) {
+    const px = xmin + (xmax - xmin) * i / 220;
+    const yf = evalF(fn, k, px), yd = evalD(fn, k, px);
+    if (isFinite(yf)) pf += (pf && !pf.endsWith('B') ? 'L' : 'M') + `${tx(px).toFixed(1)},${ty(yf).toFixed(1)} `;
+    else if (pf && !pf.endsWith('B')) pf += 'B';
+    if (isFinite(yd)) pd += (pd && !pd.endsWith('B') ? 'L' : 'M') + `${tx(px).toFixed(1)},${ty(yd).toFixed(1)} `;
+    else if (pd && !pd.endsWith('B')) pd += 'B';
+  }
+  pf.split('B').forEach(s => { if (s.trim()) inner += `<path d="${s.trim()}" fill="none" stroke="#0f766e" stroke-width="2.8"/>`; });
+  pd.split('B').forEach(s => { if (s.trim()) inner += `<path d="${s.trim()}" fill="none" stroke="#6d28d9" stroke-width="2.0" stroke-dasharray="5 3"/>`; });
+
+  const yv = evalF(fn, k, x), dv = evalD(fn, k, x);
+  document.getElementById('domOut').textContent = fn === 'atan' ? 'All Real Numbers' : `[${(-1 / k).toFixed(2)}, ${(1 / k).toFixed(2)}]`;
+  if (isFinite(yv)) {
+    if (isFinite(dv)) inner += `<line x1="${tx(x - 0.9)}" y1="${ty(yv - dv * 0.9)}" x2="${tx(x + 0.9)}" y2="${ty(yv + dv * 0.9)}" stroke="#d97706" stroke-width="2.2"/>`;
+    inner += `<circle cx="${tx(x)}" cy="${ty(yv)}" r="6" fill="#d97706" stroke="#fff" stroke-width="1.5"/>`;
+    document.getElementById('valOut').textContent = `${yv.toFixed(4)} rad`;
+    document.getElementById('derOut').textContent = isFinite(dv) ? dv.toFixed(4) : 'Undefined (vertical)';
+  } else {
+    document.getElementById('valOut').textContent = 'Outside domain';
+    document.getElementById('derOut').textContent = '—';
+  }
+  h += `<g clip-path="url(#gClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawC();
+</script>
+</body>
+</html>
