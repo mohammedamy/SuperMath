@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10C AP Statistics I — Term 1 Revision Lab Day 2 (Tue Dec 22)</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1e293b; --primary:#1d4ed8; --primary-soft:#dbeafe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#eff6ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px; font-weight:700; color:#1e3a8a; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G10C — AP Statistics I (Day 2 Revision)</span>
+      <span class="badge">Week 16 | Tue, Dec 22, 2026</span>
+      <span class="badge">Ch 2 (2.1, 2.2) &amp; Ch 3 (3.1)</span>
+      <span class="badge">Deadline: Tue, Dec 29, 2026</span>
+    </div>
+    <h1>Term 1 Revision Day 2: Density Curves, Inverse Normal &amp; Linear Scaling</h1>
+    <p class="sub">Brand-new Tue Dec 22 Practice Lab aligned to <em>Materials term 1 2026-2027.pdf</em> (pp. 82–143)</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Trapezoid Density &amp; Inverse Normal Explorer</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <msub><mtext>Area</mtext><mtext>total</mtext></msub><mo>=</mo><mn>1</mn>
+          <mo>,</mo><mspace width="1em"/>
+          <mi>x</mi><mo>=</mo><mi>&mu;</mi><mo>+</mo><msup><mi>z</mi><mo>*</mo></msup><mi>&sigma;</mi>
+          <mo>,</mo><mspace width="1em"/>
+          <mtext>Mean</mtext><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi><mo>)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>&mu;</mi>
+          <mo>,</mo><mspace width="1em"/>
+          <mtext>SD</mtext><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>b</mi><mo>|</mo><mi>&sigma;</mi>
+        </mrow>
+      </math>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button id="bTrap" onclick="setTab('trap')">Trapezoid Density Curve [0, 6]</button>
+      <button id="bInv" class="secondary" onclick="setTab('inv')">Inverse Normal Cutoff Lab</button>
+    </div>
+    <div id="trapPane" class="grid">
+      <svg id="trapSvg" viewBox="0 0 460 320"></svg>
+      <div class="panel">
+        <p style="margin-top:0;">Density rises 0&rarr;0.25 on [0,2], flat on [2,4], falls 0.25&rarr;0 on [4,6].</p>
+        <label><strong>Lower Bound a:</strong> <span id="aOut">2.0</span></label>
+        <input type="range" id="aS" min="0" max="5.5" step="0.5" value="2.0" oninput="drawTrap()">
+        <label><strong>Upper Bound b:</strong> <span id="bOut">5.0</span></label>
+        <input type="range" id="bS" min="0.5" max="6" step="0.5" value="5.0" oninput="drawTrap()">
+        <div class="kv"><span>Density Height on [2,4]</span><strong>h = 0.25</strong></div>
+        <div class="kv"><span>Shaded Probability P(a &le; X &le; b)</span><strong id="tpOut" style="color:#1d4ed8;">0.6875</strong></div>
+      </div>
+    </div>
+    <div id="invPane" class="grid" style="display:none;">
+      <svg id="invSvg" viewBox="0 0 460 320"></svg>
+      <div class="panel">
+        <label><strong>Mean &mu;:</strong> <span id="imOut">680</span></label>
+        <input type="range" id="imS" min="100" max="750" step="10" value="680" oninput="drawInv()">
+        <label><strong>SD &sigma;:</strong> <span id="isOut">45</span></label>
+        <input type="range" id="isS" min="5" max="100" step="5" value="45" oninput="drawInv()">
+        <label><strong>Top Tail Percent (%):</strong> <span id="ipOut">8%</span></label>
+        <input type="range" id="ipS" min="1" max="45" step="1" value="8" oninput="drawInv()">
+        <div class="kv"><span>Percentile (Left Area)</span><strong id="pctOut">92nd</strong></div>
+        <div class="kv"><span>z-Score Cutoff z*</span><strong id="izOut">+1.405</strong></div>
+        <div class="kv"><span>Score Cutoff x</span><strong id="ixOut" style="color:#0f766e;">743.2</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Day 2 Interactive Check Your Understanding (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1. (2.2)</strong> A uniform density curve extends from x = 10 to x = 26. What are its height and P(14 &lt; X &lt; 22)?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! Width = 16 => h = 1/16 = 0.0625. Interval width 8 => 8/16 = 0.50.')"> Height = 1/16 (0.0625), Area = 0.50</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Total area = 16 * h = 1, so h cannot be 1/8.')"> Height = 1/8, Area = 0.25</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Uniform density has constant height 1/(b-a).')"> Height = 1/26, Area = 8/26</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2. (2.1)</strong> Final = 0.85*(Raw) + 12 transforms raw test scores. If Raw SD = 12, what is Final SD?
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Adding 12 does not change spread; SD scales by |0.85| = 0.85 -> 10.2.')"> 10.2 (since 0.85 &times; 12 = 10.2)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Never add constants to SD or IQR!')"> 22.2 (since 0.85 &times; 12 + 12)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Multiplying by 0.85 multiplies SD by 0.85.')"> 12.0</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3. (2.2)</strong> A test has mean 500 and the top 5% cutoff (z = +1.645) is 582.25. What is the SD &sigma;?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Divide (582.25 - 500) by 1.645.')"> 82.25</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! (582.25 - 500) / 1.645 = 82.25 / 1.645 = 50.')"> 50</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Check arithmetic: 82.25 / 1.645 = 50.')"> 40</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4. (3.1)</strong> Points (x, y) satisfy y = x&sup2; &minus; 4 cleanly on x &isin; [-3, 3], giving r = 0. This means:
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! r measures LINEAR strength only; a symmetric curve can have r = 0 yet follow an exact relationship.')"> There is zero linear correlation, even though a strong curved relationship exists.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'A curved relationship can still have r = 0!')"> There is no relationship of any kind between x and y.</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'r is computed correctly for symmetric parabolas around 0.')"> The calculation must contain a rounding bug.</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5. (3.1)</strong> Engine weight (lbs) vs fuel economy (mpg) has r = &minus;0.78. If we convert weights to kg and invert the x/y axes, r becomes:
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Positive unit conversions and axis swaps do not change r.')"> +0.78</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! r is unit-invariant (for positive rescaling) and symmetric between x and y.')"> &minus;0.78 (unchanged)</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'r uses standardized z-scores, so units vanish.')"> &minus;0.35</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const solved = {};
+function setTab(t) {
+  document.getElementById('trapPane').style.display = t === 'trap' ? 'grid' : 'none';
+  document.getElementById('invPane').style.display = t === 'inv' ? 'grid' : 'none';
+  document.getElementById('bTrap').className = t === 'trap' ? '' : 'secondary';
+  document.getElementById('bInv').className = t === 'inv' ? '' : 'secondary';
+  if (t === 'trap') drawTrap(); else drawInv();
+}
+function trapH(x) {
+  if (x <= 0 || x >= 6) return 0;
+  if (x < 2) return 0.125 * x;
+  if (x <= 4) return 0.25;
+  return 0.125 * (6 - x);
+}
+function trapCDF(x) {
+  if (x <= 0) return 0;
+  if (x <= 2) return 0.5 * x * (0.125 * x);
+  if (x <= 4) return 0.25 + (x - 2) * 0.25;
+  if (x < 6) return 1 - 0.5 * (6 - x) * (0.125 * (6 - x));
+  return 1;
+}
+function drawTrap() {
+  let a = parseFloat(document.getElementById('aS').value);
+  let b = parseFloat(document.getElementById('bS').value);
+  if (a > b) { const t = a; a = b; b = t; }
+  document.getElementById('aOut').textContent = a.toFixed(1);
+  document.getElementById('bOut').textContent = b.toFixed(1);
+
+  const svg = document.getElementById('trapSvg');
+  const padL = 38, padT = 18, pw = 396, ph = 266;
+  const tx = x => padL + (x / 6) * pw;
+  const ty = y => padT + ph - (y / 0.32) * ph;
+  const base = ty(0);
+  let h = `<defs><clipPath id="tClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  let shade = `M${tx(a).toFixed(1)},${base} `;
+  for (let i = 0; i <= 60; i++) {
+    const xv = a + (b - a) * i / 60;
+    shade += `L${tx(xv).toFixed(1)},${ty(trapH(xv)).toFixed(1)} `;
+  }
+  shade += `L${tx(b).toFixed(1)},${base} Z`;
+  inner += `<path d="${shade}" fill="#bfdbfe" opacity="0.88"/>`;
+  inner += `<line x1="${padL}" y1="${base}" x2="${padL + pw}" y2="${base}" stroke="#64748b" stroke-width="1.5"/>`;
+  const pts = [[0, 0], [2, 0.25], [4, 0.25], [6, 0]].map(p => `${tx(p[0]).toFixed(1)},${ty(p[1]).toFixed(1)}`).join(' L');
+  inner += `<path d="M${pts}" fill="none" stroke="#1d4ed8" stroke-width="3"/>`;
+  inner += `<line x1="${tx(a)}" y1="${base}" x2="${tx(a)}" y2="${ty(trapH(a))}" stroke="#1e40af" stroke-width="1.8"/>`;
+  inner += `<line x1="${tx(b)}" y1="${base}" x2="${tx(b)}" y2="${ty(trapH(b))}" stroke="#1e40af" stroke-width="1.8"/>`;
+  h += `<g clip-path="url(#tClip)">${inner}</g>`;
+  [0, 1, 2, 3, 4, 5, 6].forEach(x => { h += `<text x="${tx(x)}" y="${padT + ph + 18}" text-anchor="middle" font-size="11" fill="#475569">${x}</text>`; });
+  svg.innerHTML = h;
+  document.getElementById('tpOut').textContent = (trapCDF(b) - trapCDF(a)).toFixed(4);
+}
+function invNorm(p) {
+  // Bisection on normal CDF
+  let lo = -3.5, hi = 3.5;
+  for (let it = 0; it < 36; it++) {
+    const mid = 0.5 * (lo + hi);
+    const x = Math.abs(mid) / Math.SQRT2;
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    const cdf = 0.5 * (1 + (mid < 0 ? -1 : 1) * y);
+    if (cdf < p) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+function normPDF(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+function drawInv() {
+  const mu = parseFloat(document.getElementById('imS').value);
+  const sd = parseFloat(document.getElementById('isS').value);
+  const topPct = parseFloat(document.getElementById('ipS').value);
+  const zc = invNorm(1 - topPct / 100);
+  const xc = mu + zc * sd;
+  document.getElementById('imOut').textContent = mu.toFixed(0);
+  document.getElementById('isOut').textContent = sd.toFixed(0);
+  document.getElementById('ipOut').textContent = `${topPct.toFixed(0)}%`;
+  document.getElementById('pctOut').textContent = `${100 - topPct}th`;
+  document.getElementById('izOut').textContent = `+${zc.toFixed(3)}`;
+  document.getElementById('ixOut').textContent = xc.toFixed(1);
+
+  const svg = document.getElementById('invSvg');
+  const padL = 26, padT = 18, pw = 408, ph = 266;
+  const tx = z => padL + ((z + 3.4) / 6.8) * pw;
+  const ty = d => padT + ph - (d / 0.44) * (ph - 16);
+  const base = ty(0);
+  let h = `<defs><clipPath id="nClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  let shade = `M${tx(zc).toFixed(1)},${base} `;
+  for (let i = 0; i <= 50; i++) {
+    const zv = zc + (3.4 - zc) * i / 50;
+    shade += `L${tx(zv).toFixed(1)},${ty(normPDF(zv)).toFixed(1)} `;
+  }
+  shade += `L${tx(3.4).toFixed(1)},${base} Z`;
+  inner += `<path d="${shade}" fill="#a7f3d0" opacity="0.9"/>`;
+  inner += `<line x1="${padL}" y1="${base}" x2="${padL + pw}" y2="${base}" stroke="#64748b" stroke-width="1.5"/>`;
+  let curve = '';
+  for (let i = 0; i <= 150; i++) {
+    const zv = -3.4 + 6.8 * i / 150;
+    curve += (i === 0 ? 'M' : 'L') + `${tx(zv).toFixed(1)},${ty(normPDF(zv)).toFixed(1)} `;
+  }
+  inner += `<path d="${curve}" fill="none" stroke="#0f766e" stroke-width="2.8"/>`;
+  inner += `<line x1="${tx(zc)}" y1="${base}" x2="${tx(zc)}" y2="${ty(normPDF(zc))}" stroke="#b91c1c" stroke-width="2"/>`;
+  h += `<g clip-path="url(#nClip)">${inner}</g>`;
+  [-2, -1, 0, 1, 2].forEach(k => { h += `<text x="${tx(k)}" y="${padT + ph + 18}" text-anchor="middle" font-size="11" fill="#475569">${(mu + k * sd).toFixed(0)}</text>`; });
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawTrap();
+</script>
+</body>
+</html>

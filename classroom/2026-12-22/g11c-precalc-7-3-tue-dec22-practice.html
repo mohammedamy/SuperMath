@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus 7-3 — Tue Dec 22 Polar Quotients &amp; Roots Lab</title>
+<style>
+  :root { --bg:#faf8ff; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#4c1d95,#7c3aed); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f5f3ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#4c1d95; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Lesson 7-3)</span>
+      <span class="badge">Week 16 | Tue, Dec 22, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSN-CN.B.5</span>
+      <span class="badge">Deadline: Tue, Dec 29, 2026</span>
+    </div>
+    <h1>Lesson 7-3 Daily Lab (Tue Dec 22): Polar Division, High Powers &amp; Complex Roots</h1>
+    <p class="sub">Fresh Worked Examples &amp; Argand Plane Explorer for DeMoivre's Theorem and nth Roots</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Polar Quotient &amp; nth Roots Visualizer</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mfrac><msub><mi>z</mi><mn>1</mn></msub><msub><mi>z</mi><mn>2</mn></msub></mfrac>
+          <mo>=</mo><mfrac><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mfrac>
+          <mtext>&nbsp;cis(</mtext><msub><mi>&theta;</mi><mn>1</mn></msub><mo>&minus;</mo><msub><mi>&theta;</mi><mn>2</mn></msub><mtext>)</mtext>
+          <mo>,</mo><mspace width="1em"/>
+          <msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msup><mi>r</mi><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup>
+          <mtext>&nbsp;cis</mtext><mrow><mo>(</mo><mfrac><mrow><mi>&theta;</mi><mo>+</mo><mn>360</mn><mo>&deg;</mo><mi>k</mi></mrow><mi>n</mi></mfrac><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button id="bQuot" onclick="setM('quot')">Polar Quotient z₁ / z₂</button>
+      <button id="bRoot" class="secondary" onclick="setM('root')">nth Roots Polygon</button>
+    </div>
+    <div class="grid">
+      <svg id="pSvg" viewBox="0 0 440 380"></svg>
+      <div class="panel">
+        <label><strong>Modulus r₁:</strong> <span id="r1Out">12.0</span></label>
+        <input type="range" id="r1S" min="2" max="24" step="1" value="12" oninput="drawP()">
+        <label><strong>Angle &theta;₁ (deg):</strong> <span id="t1Out">210</span>&deg;</label>
+        <input type="range" id="t1S" min="0" max="345" step="15" value="210" oninput="drawP()">
+        <label id="l3"><strong>Modulus r₂:</strong> <span id="r2Out">3.0</span></label>
+        <input type="range" id="r2S" min="1" max="8" step="0.5" value="3" oninput="drawP()">
+        <label id="l4"><strong>Angle &theta;₂ (deg):</strong> <span id="t2Out">75</span>&deg;</label>
+        <input type="range" id="t2S" min="0" max="345" step="15" value="75" oninput="drawP()">
+        <div>
+          <button class="secondary" onclick="presetQ(12,210,3,75)">12 cis 210° / 3 cis 75°</button>
+          <button class="secondary" onclick="presetR(27,270,3)">Cube Roots of -27i</button>
+          <button class="secondary" onclick="presetR(64,0,6)">6th Roots of 64</button>
+        </div>
+        <div class="kv"><span>Result Summary</span><strong id="resOut" style="color:#6d28d9;">4.00 cis 135°</strong></div>
+        <div class="kv"><span>Rectangular Form</span><strong id="rectOut">-2.83 + 2.83i</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Tue Dec 22 Interactive Check Your Understanding (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1.</strong> Express <math><mo>&minus;</mo><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>3</mn></msqrt><mi>i</mi></math> in polar form (r &gt; 0, 0 &le; &theta; &lt; 360&deg;):
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'-3 is negative, 3sqrt(3) is positive => Quadrant II (120 deg), not 60 deg.')"> 6(cos 60&deg; + i sin 60&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! r = sqrt(9+27) = 6, reference angle 60 deg in Quadrant II => theta = 180 - 60 = 120 deg.')"> 6(cos 120&deg; + i sin 120&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check r = sqrt(9 + 27) = 6.')"> 3(cos 120&deg; + i sin 120&deg;)</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2.</strong> Compute the polar quotient <math><mfrac><mrow><mn>24</mn><mtext>&nbsp;cis&nbsp;</mtext><mn>15</mn><mo>&deg;</mo></mrow><mrow><mn>6</mn><mtext>&nbsp;cis&nbsp;</mtext><mn>75</mn><mo>&deg;</mo></mrow></mfrac></math> with positive coterminal angle in [0&deg;, 360&deg;):
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! 24/6 = 4, and 15 - 75 = -60 deg = 300 deg.')"> 4 cis 300&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Division subtracts arguments: 15 - 75, not 15 + 75.')"> 4 cis 90&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'15 - 75 = -60 deg; adding 360 gives 300 deg.')"> 4 cis 60&deg;</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3.</strong> Evaluate <math><msup><mrow><mo>(</mo><mn>1</mn><mo>&minus;</mo><msqrt><mn>3</mn></msqrt><mi>i</mi><mo>)</mo></mrow><mn>5</mn></msup></math> using DeMoivre's Theorem:
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! r=2, theta=300 deg => 2^5 cis(1500 deg) = 32 cis(60 deg) = 16 + 16*sqrt(3) i.')"> 16 + 16&radic;3 i</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Remember r = 2 raises to the 5th power: 2^5 = 32, and 32 cos 60 deg = 16.')"> &minus;16 + 16&radic;3 i</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'cos(1500 deg) = cos(60 deg) = +1/2.')"> 32 &minus; 32&radic;3 i</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4.</strong> Find the first root w<sub>0</sub> (smallest non-negative angle) of &minus;27i = 27 cis 270&deg; for n = 3:
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! 27^(1/3) = 3 and 270/3 = 90 deg => 3 cis 90 deg = 3i (and indeed (3i)^3 = -27i!).')"> 3i (i.e. 3 cis 90&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Compute 270/3 = 90 deg, not 270/3 = 30 deg.')"> 3 cis 30&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'(-3i)^3 = +27i, not -27i.')"> &minus;3i</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5.</strong> For the sixth roots of 64, what is the angular spacing between consecutive roots on the complex plane?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Spacing is 360/n, where n = 6.')"> 45&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! 360 deg / 6 = 60 deg around a circle of radius 2.')"> 60&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'360 / 6 = 60 deg.')"> 90&deg;</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let mode = 'quot', rootMod = 27;
+const solved = {};
+function setM(m) {
+  mode = m;
+  document.getElementById('bQuot').className = m === 'quot' ? '' : 'secondary';
+  document.getElementById('bRoot').className = m === 'root' ? '' : 'secondary';
+  const r2S = document.getElementById('r2S');
+  const t2S = document.getElementById('t2S');
+  if (m === 'root') {
+    r2S.style.display = 'none'; document.getElementById('l3').style.display = 'none';
+    t2S.min = 2; t2S.max = 8; t2S.step = 1; t2S.value = 3;
+    document.getElementById('l4').innerHTML = '<strong>Root Index n:</strong> <span id="t2Out">3</span>';
+    document.getElementById('r1S').min = 1; document.getElementById('r1S').max = 64;
+  } else {
+    r2S.style.display = ''; document.getElementById('l3').style.display = '';
+    t2S.min = 0; t2S.max = 345; t2S.step = 15; t2S.value = 75;
+    document.getElementById('l4').innerHTML = '<strong>&theta;₂ (deg):</strong> <span id="t2Out">75</span>&deg;';
+  }
+  drawP();
+}
+function presetQ(r1, t1, r2, t2) {
+  setM('quot');
+  document.getElementById('r1S').value = r1; document.getElementById('t1S').value = t1;
+  document.getElementById('r2S').value = r2; document.getElementById('t2S').value = t2;
+  drawP();
+}
+function presetR(R, t, n) {
+  setM('root');
+  rootMod = R;
+  document.getElementById('r1S').value = Math.min(64, R);
+  document.getElementById('t1S').value = t;
+  document.getElementById('t2S').value = n;
+  drawP();
+}
+function drawP() {
+  const r1 = parseFloat(document.getElementById('r1S').value);
+  const t1 = parseFloat(document.getElementById('t1S').value);
+  const r2 = parseFloat(document.getElementById('r2S').value);
+  const t2 = parseFloat(document.getElementById('t2S').value);
+  document.getElementById('r1Out').textContent = r1.toFixed(1);
+  document.getElementById('t1Out').textContent = t1.toFixed(0);
+  if (document.getElementById('r2Out')) document.getElementById('r2Out').textContent = r2.toFixed(1);
+  document.getElementById('t2Out').textContent = t2.toFixed(0);
+
+  const svg = document.getElementById('pSvg');
+  const pad = 16, w = 408, hBox = 348, cx = 220, cy = 190, sc = 24;
+  let h = `<defs><clipPath id="pClip"><rect x="${pad}" y="${pad}" width="${w}" height="${hBox}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${pad}" y="${pad}" width="${w}" height="${hBox}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  for (let rr = 2; rr <= 6; rr += 2) inner += `<circle cx="${cx}" cy="${cy}" r="${rr * sc}" fill="none" stroke="#e2e8f0"/>`;
+  inner += `<line x1="${pad}" y1="${cy}" x2="${pad + w}" y2="${cy}" stroke="#94a3b8"/>`;
+  inner += `<line x1="${cx}" y1="${pad}" x2="${cx}" y2="${pad + hBox}" stroke="#94a3b8"/>`;
+
+  if (mode === 'quot') {
+    const a1 = t1 * Math.PI / 180, a2 = t2 * Math.PI / 180;
+    const aq = ((t1 - t2) % 360 + 360) % 360;
+    const rq = r1 / r2;
+    const d1 = Math.min(6.4, r1 * 0.45), d2 = Math.min(6.4, r2), dq = Math.min(6.4, rq);
+    const x1 = cx + d1 * sc * Math.cos(a1), y1 = cy - d1 * sc * Math.sin(a1);
+    const x2 = cx + d2 * sc * Math.cos(a2), y2 = cy - d2 * sc * Math.sin(a2);
+    const xq = cx + dq * sc * Math.cos(aq * Math.PI / 180), yq = cy - dq * sc * Math.sin(aq * Math.PI / 180);
+    inner += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#1d4ed8" stroke-width="2.4"/><circle cx="${x1}" cy="${y1}" r="5" fill="#1d4ed8"/>`;
+    inner += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#0f766e" stroke-width="2.4"/><circle cx="${x2}" cy="${y2}" r="5" fill="#0f766e"/>`;
+    inner += `<line x1="${cx}" y1="${cy}" x2="${xq}" y2="${yq}" stroke="#6d28d9" stroke-width="3.2"/><circle cx="${xq}" cy="${yq}" r="6.5" fill="#6d28d9"/>`;
+    const re = rq * Math.cos(aq * Math.PI / 180), im = rq * Math.sin(aq * Math.PI / 180);
+    document.getElementById('resOut').textContent = `${rq.toFixed(2)} cis ${aq.toFixed(0)}°`;
+    document.getElementById('rectOut').textContent = `${re.toFixed(2)} ${im >= 0 ? '+' : '-'} ${Math.abs(im).toFixed(2)}i`;
+  } else {
+    const n = Math.max(2, Math.round(t2));
+    const mod = Math.pow(r1, 1 / n);
+    const drawR = Math.min(6.2, mod * 1.8);
+    inner += `<circle cx="${cx}" cy="${cy}" r="${drawR * sc}" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
+    let poly = '';
+    for (let k = 0; k < n; k++) {
+      const ang = (t1 + 360 * k) / n * Math.PI / 180;
+      const px = cx + drawR * sc * Math.cos(ang), py = cy - drawR * sc * Math.sin(ang);
+      poly += (k === 0 ? 'M' : 'L') + `${px.toFixed(1)},${py.toFixed(1)} `;
+      inner += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#ddd6fe" stroke-width="1.5"/>`;
+      inner += `<circle cx="${px}" cy="${py}" r="5.5" fill="#6d28d9"/>`;
+    }
+    inner += `<path d="${poly} Z" fill="none" stroke="#6d28d9" stroke-width="2.2"/>`;
+    document.getElementById('resOut').textContent = `${n} roots, |w|=${mod.toFixed(2)}, step=${(360 / n).toFixed(0)}°`;
+    document.getElementById('rectOut').textContent = `w₀ at ${(t1 / n).toFixed(1)}°`;
+  }
+  h += `<g clip-path="url(#pClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawP();
+</script>
+</body>
+</html>

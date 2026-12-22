@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Statistics II — Term 1 Revision Lab (Tue Dec 22)</title>
+<style>
+  :root { --bg:#f4faf9; --card:#fff; --ink:#0f172a; --primary:#0f766e; --primary-soft:#ccfbf1; --border:#cbd5e1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#115e59,#0d9488); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.94; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f0fdfa; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px 14px; font-weight:700; color:#115e59; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G12C — AP Statistics II (Term 1 Revision)</span>
+      <span class="badge">Week 16 | Tue, Dec 22, 2026</span>
+      <span class="badge">Sections 8.1, 8.2, 8.3 &amp; 9.1</span>
+      <span class="badge">Deadline: Tue, Dec 29, 2026</span>
+    </div>
+    <h1>Term 1 Revision Lab: Confidence Intervals (8.1–8.3) &amp; Significance Tests (9.1)</h1>
+    <p class="sub">Aligned to <em>Materials term 1 2026-2027.pdf</em> (pp. 477–536) — One-Proportion z-Intervals, t-Intervals &amp; P-Value Decisions</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Term 1 Inference Formula Sheet</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mover><mi>p</mi><mo>^</mo></mover><mo>&plusmn;</mo><msup><mi>z</mi><mo>*</mo></msup><msqrt><mfrac><mrow><mover><mi>p</mi><mo>^</mo></mover><mo>(</mo><mn>1</mn><mo>&minus;</mo><mover><mi>p</mi><mo>^</mo></mover><mo>)</mo></mrow><mi>n</mi></mfrac></msqrt>
+          <mo>,</mo><mspace width="1em"/>
+          <mover><mi>x</mi><mo>&macr;</mo></mover><mo>&plusmn;</mo><msup><mi>t</mi><mo>*</mo></msup><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac><mtext> (df = n &minus; 1)</mtext>
+          <mo>,</mo><mspace width="1em"/>
+          <mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>p</mi><mo>^</mo></mover><mo>&minus;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>p</mi><mn>0</mn></msub><mo>)</mo></mrow><mi>n</mi></mfrac></msqrt></mfrac>
+        </mrow>
+      </math>
+    </div>
+    <p>Explore how sample size <math><mi>n</mi></math>, confidence level <math><mi>C</mi></math>, and null value <math><msub><mi>p</mi><mn>0</mn></msub></math> connect <strong>8.2 Confidence Intervals</strong> with <strong>9.1 Significance Tests</strong>.</p>
+    <div class="grid">
+      <svg id="statSvg" viewBox="0 0 460 320"></svg>
+      <div class="panel">
+        <label><strong>Sample Proportion <math><mover><mi>p</mi><mo>^</mo></mover></math>:</strong> <span id="phOut">0.66</span></label>
+        <input type="range" id="phS" min="0.20" max="0.85" step="0.01" value="0.66" oninput="drawInf()">
+        <label><strong>Sample Size n:</strong> <span id="nOut">300</span></label>
+        <input type="range" id="nS" min="40" max="600" step="20" value="300" oninput="drawInf()">
+        <label><strong>Confidence Level:</strong> <span id="cOut">95% (z*=1.960)</span></label>
+        <div style="margin-bottom:8px;">
+          <button id="c90" class="secondary" onclick="setC(0.90, 1.645)">90%</button>
+          <button id="c95" onclick="setC(0.95, 1.960)">95%</button>
+          <button id="c99" class="secondary" onclick="setC(0.99, 2.576)">99%</button>
+        </div>
+        <label><strong>Null Value p<sub>0</sub> (9.1 Test p &gt; p<sub>0</sub>):</strong> <span id="p0Out">0.58</span></label>
+        <input type="range" id="p0S" min="0.20" max="0.85" step="0.01" value="0.58" oninput="drawInf()">
+        <div class="kv"><span>95/99/90% CI</span><strong id="ciOut">[0.606, 0.714]</strong></div>
+        <div class="kv"><span>Margin of Error (ME)</span><strong id="meOut">0.0536</strong></div>
+        <div class="kv"><span>Right-Tail z &amp; P-value</span><strong id="pvOut" style="color:#0f766e;">z = +2.81, P = 0.0025</strong></div>
+        <div class="kv"><span>Decision (&alpha; = 0.05)</span><strong id="decOut">Reject H₀</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Interactive Check Your Understanding (5 Brand-New Term 1 Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1. (8.1)</strong> A 95% confidence interval for mean battery life is (13.35 h, 15.05 h). Which statement is valid?
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Confidence applies to the population parameter capture method, not individual batteries.')"> 95% of batteries last between 13.35 and 15.05 hours.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! We are 95% confident the interval captures the true population mean battery life.')"> We are 95% confident the interval 13.35 to 15.05 hours captures the true mean battery life.</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'The true mean is fixed; 95% describes the procedure capture rate across repeated samples.')"> There is a 95% chance the sample mean lies in (13.35, 15.05).</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2. (8.2)</strong> To cut margin of error in half while holding confidence level fixed at 95%, sample size <math><mi>n</mi></math> must be:
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Doubling n only reduces ME by 1/sqrt(2).')"> Doubled (2n)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Since ME ~ 1/sqrt(n), dividing ME by 2 requires multiplying n by 2^2 = 4.')"> Quadrupled (4n)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Increasing n reduces ME.')"> Halved (n/2)</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3. (8.3)</strong> Why do we use a <math><msup><mi>t</mi><mo>*</mo></msup></math> critical value with df = n &minus; 1 instead of <math><msup><mi>z</mi><mo>*</mo></msup></math> for a population mean CI?
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! Estimating unknown population sigma with sample SD s adds extra spread, captured by t(n-1).')"> Because population standard deviation &sigma; is unknown and must be estimated using sample s.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Proportions use z*; means with unknown sigma use t*.')"> Because t* is only for categorical data.</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'t* actually yields slightly WIDER intervals than z*.')"> To guarantee a narrower interval.</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4. (9.1)</strong> A medical test evaluates H<sub>0</sub>: p = 0.58 vs. H<sub>a</sub>: p &gt; 0.58 and finds P-value = 0.0158 at &alpha; = 0.05. What error could our decision make?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! Since P = 0.0158 < 0.05, we reject H0, so only a Type I error (false rejection) is possible.')"> Type I error (rejecting H₀ when p is actually 0.58)</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Type II error happens only when failing to reject H0.')"> Type II error (failing to reject H₀ when p &gt; 0.58)</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Both error types cannot occur in a single decision.')"> Both Type I and Type II errors simultaneously</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5. (9.1)</strong> Keeping &alpha; = 0.05 fixed, how does increasing sample size from n = 80 to n = 320 affect Power?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Larger n lowers SE and increases Power.')"> Power decreases.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Larger n shrinks sampling variability SE, making real differences easier to detect (higher Power).')"> Power increases because standard error decreases.</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Type I error stays at alpha, not Power.')"> Power remains identical.</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let conf = 0.95, zStar = 1.960;
+const solved = {};
+function normCDF(z) {
+  const s = z < 0 ? -1 : 1;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return 0.5 * (1 + s * y);
+}
+function normPDF(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+function setC(c, z) {
+  conf = c; zStar = z;
+  document.getElementById('c90').className = c === 0.90 ? '' : 'secondary';
+  document.getElementById('c95').className = c === 0.95 ? '' : 'secondary';
+  document.getElementById('c99').className = c === 0.99 ? '' : 'secondary';
+  document.getElementById('cOut').textContent = `${Math.round(c * 100)}% (z*=${z.toFixed(3)})`;
+  drawInf();
+}
+function drawInf() {
+  const ph = parseFloat(document.getElementById('phS').value);
+  const n = parseInt(document.getElementById('nS').value, 10);
+  const p0 = parseFloat(document.getElementById('p0S').value);
+  document.getElementById('phOut').textContent = ph.toFixed(2);
+  document.getElementById('nOut').textContent = String(n);
+  document.getElementById('p0Out').textContent = p0.toFixed(2);
+
+  const seCI = Math.sqrt(ph * (1 - ph) / n);
+  const me = zStar * seCI;
+  const lo = Math.max(0, ph - me), hi = Math.min(1, ph + me);
+  const seNull = Math.sqrt(p0 * (1 - p0) / n);
+  const zStat = (ph - p0) / seNull;
+  const pVal = Math.max(0.00001, 1 - normCDF(zStat));
+
+  const svg = document.getElementById('statSvg');
+  const padL = 24, padT = 16, pw = 412, phH = 276;
+  let h = `<defs><clipPath id="iClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${phH}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${phH}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+
+  // Top half: CI visual along [0, 1]
+  const txP = p => padL + 22 + p * (pw - 44);
+  inner += `<line x1="${txP(0)}" y1="74" x2="${txP(1)}" y2="74" stroke="#94a3b8" stroke-width="1.5"/>`;
+  inner += `<line x1="${txP(lo)}" y1="56" x2="${txP(hi)}" y2="56" stroke="#0f766e" stroke-width="4.5"/>`;
+  inner += `<circle cx="${txP(ph)}" cy="56" r="5.5" fill="#1d4ed8"/>`;
+  inner += `<circle cx="${txP(p0)}" cy="56" r="5.5" fill="#dc2626"/>`;
+  inner += `<text x="${padL + 14}" y="38" font-size="11" font-weight="700" fill="#0f766e">Confidence Interval [${lo.toFixed(3)}, ${hi.toFixed(3)}] vs Null p0=${p0.toFixed(2)} (red)</text>`;
+
+  // Bottom half: Standard Normal test statistic curve with P-value tail
+  const txZ = z => padL + ((z + 3.4) / 6.8) * pw;
+  const tyZ = d => 270 - d * 360;
+  const zClamped = Math.max(-3.3, Math.min(3.3, zStat));
+  let shade = `M${txZ(zClamped).toFixed(1)},270 `;
+  for (let i = 0; i <= 50; i++) {
+    const zv = zClamped + (3.4 - zClamped) * i / 50;
+    shade += `L${txZ(zv).toFixed(1)},${tyZ(normPDF(zv)).toFixed(1)} `;
+  }
+  shade += `L${txZ(3.4).toFixed(1)},270 Z`;
+  inner += `<path d="${shade}" fill="#fecaca" opacity="0.85"/>`;
+  inner += `<line x1="${padL}" y1="270" x2="${padL + pw}" y2="270" stroke="#64748b" stroke-width="1.4"/>`;
+  let curve = '';
+  for (let i = 0; i <= 140; i++) {
+    const zv = -3.4 + 6.8 * i / 140;
+    curve += (i === 0 ? 'M' : 'L') + `${txZ(zv).toFixed(1)},${tyZ(normPDF(zv)).toFixed(1)} `;
+  }
+  inner += `<path d="${curve}" fill="none" stroke="#6d28d9" stroke-width="2.5"/>`;
+  inner += `<line x1="${txZ(zClamped)}" y1="270" x2="${txZ(zClamped)}" y2="${tyZ(normPDF(zClamped))}" stroke="#dc2626" stroke-width="2"/>`;
+  h += `<g clip-path="url(#iClip)">${inner}</g>`;
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(v => {
+    h += `<text x="${txP(v)}" y="92" text-anchor="middle" font-size="10" fill="#475569">${v.toFixed(2)}</text>`;
+  });
+  [-3, -2, -1, 0, 1, 2, 3].forEach(z => {
+    h += `<text x="${txZ(z)}" y="287" text-anchor="middle" font-size="10" fill="#475569">z=${z}</text>`;
+  });
+  svg.innerHTML = h;
+
+  document.getElementById('ciOut').textContent = `[${lo.toFixed(3)}, ${hi.toFixed(3)}]`;
+  document.getElementById('meOut').textContent = me.toFixed(4);
+  document.getElementById('pvOut').textContent = `z = ${zStat >= 0 ? '+' : ''}${zStat.toFixed(2)}, P = ${pVal < 0.0001 ? '<0.0001' : pVal.toFixed(4)}`;
+  document.getElementById('decOut').textContent = pVal < 0.05 ? 'Reject H₀ (P < 0.05)' : 'Fail to Reject H₀ (P ≥ 0.05)';
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawInf();
+</script>
+</body>
+</html>
