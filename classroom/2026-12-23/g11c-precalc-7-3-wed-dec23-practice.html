@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus 7-3 — Wed Dec 23 Combined DeMoivre &amp; Roots Lab</title>
+<style>
+  :root { --bg:#faf8ff; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#4c1d95,#6d28d9); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f5f3ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#4c1d95; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Lesson 7-3)</span>
+      <span class="badge">Week 16 | Wed, Dec 23, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSN-CN.B.5</span>
+      <span class="badge">Deadline: Wed, Dec 30, 2026</span>
+    </div>
+    <h1>Lesson 7-3 Daily Lab (Wed Dec 23): Combined DeMoivre Powers &amp; nth Roots Symmetry</h1>
+    <p class="sub">Brand-New Worked Examples, Polar Power-Quotient Explorer &amp; Regular n-Gon Roots</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Combined DeMoivre Power &amp; nth Roots Lab</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <mfrac><msup><msub><mi>z</mi><mn>1</mn></msub><mi>p</mi></msup><msup><msub><mi>z</mi><mn>2</mn></msub><mi>q</mi></msup></mfrac>
+          <mo>=</mo><mfrac><msup><msub><mi>r</mi><mn>1</mn></msub><mi>p</mi></msup><msup><msub><mi>r</mi><mn>2</mn></msub><mi>q</mi></msup></mfrac>
+          <mtext>&nbsp;cis(</mtext><mi>p</mi><msub><mi>&theta;</mi><mn>1</mn></msub><mo>&minus;</mo><mi>q</mi><msub><mi>&theta;</mi><mn>2</mn></msub><mtext>)</mtext>
+          <mo>,</mo><mspace width="1em"/>
+          <munderover><mo>&sum;</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></munderover><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn>
+        </mrow>
+      </math>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button id="bRoot" onclick="setMode('root')">nth Roots Polygon (z<sup>1/n</sup>)</button>
+      <button id="bComb" class="secondary" onclick="setMode('comb')">Power Quotient z₁<sup>p</sup> / z₂<sup>q</sup></button>
+    </div>
+    <div class="grid">
+      <svg id="pSvg" viewBox="0 0 440 380"></svg>
+      <div class="panel">
+        <label id="la"><strong id="ta">Modulus r:</strong> <span id="aOut">16</span></label>
+        <input type="range" id="aS" min="1" max="32" step="1" value="16" oninput="drawC()">
+        <label id="lb"><strong id="tb">Angle &theta; (deg):</strong> <span id="bOut">180</span>&deg;</label>
+        <input type="range" id="bS" min="0" max="345" step="15" value="180" oninput="drawC()">
+        <label id="lc"><strong id="tc">Root Index n:</strong> <span id="cOut">4</span></label>
+        <input type="range" id="cS" min="2" max="6" step="1" value="4" oninput="drawC()">
+        <div>
+          <button class="secondary" onclick="presetR(16,180,4)">4th Roots of -16</button>
+          <button class="secondary" onclick="presetR(32,90,5)">5th Roots of 32i</button>
+          <button class="secondary" onclick="presetC(2,40,4)">(2 cis 40°)⁴ / (4 cis 25°)²</button>
+        </div>
+        <div class="kv"><span>Polar Summary</span><strong id="polOut" style="color:#6d28d9;">r₀ = 2.00, 45° step 90°</strong></div>
+        <div class="kv"><span>Vector Sum / Rectangular</span><strong id="rectOut">Sum = 0 + 0i (Square)</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Wed Dec 23 Interactive Check Your Understanding (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1.</strong> Express <math><mi>z</mi><mo>=</mo><mo>&minus;</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>&minus;</mo><mn>2</mn><mi>i</mi></math> in polar form with <math><mn>0</mn><mo>&le;</mo><mi>&theta;</mi><mo>&lt;</mo><mn>2</mn><mi>&pi;</mi></math>:
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Both real and imaginary parts are negative => Quadrant III (pi + pi/6 = 7pi/6), not 5pi/6.')"> 4(cos(5&pi;/6) + i sin(5&pi;/6))</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! r = sqrt(12 + 4) = 4, and Quadrant III with reference pi/6 gives 7pi/6.')"> 4(cos(7&pi;/6) + i sin(7&pi;/6))</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check r = sqrt(12 + 4) = 4 and arctan(2 / 2sqrt(3)) = pi/6 in QIII.')"> 4(cos(4&pi;/3) + i sin(4&pi;/3))</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2.</strong> Simplify the combined polar expression <math><mfrac><msup><mrow><mo>(</mo><mn>2</mn><mtext>&nbsp;cis&nbsp;</mtext><mn>40</mn><mo>&deg;</mo><mo>)</mo></mrow><mn>4</mn></msup><msup><mrow><mo>(</mo><mn>4</mn><mtext>&nbsp;cis&nbsp;</mtext><mn>25</mn><mo>&deg;</mo><mo>)</mo></mrow><mn>2</mn></msup></mfrac></math>:
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Numerator = 16 cis 160°, Denominator = 16 cis 50°, Quotient = (16/16) cis(160° - 50°) = 1 cis 110°.')"> 1(cos 110&deg; + i sin 110&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Check numerator modulus 2^4 = 16 divided by denominator 4^2 = 16.')"> 2(cos 110&deg; + i sin 110&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Subtract angles 4*40° - 2*25° = 160° - 50° = 110°, do not add them.')"> 1(cos 210&deg; + i sin 210&deg;)</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3.</strong> Evaluate <math><msup><mrow><mo>(</mo><mo>&minus;</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mn>8</mn></msup></math> in standard rectangular form:
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'(-1 + i) has r = sqrt(2) and theta = 135°. Compute (sqrt(2))^8 = 16 and 8*135° = 1080° = 3*360°.')"> &minus;16</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! r = sqrt(2) => r^8 = 16, and 8 * 135° = 1080° = 3 * 360° (angle 0°), giving 16.')"> 16</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Since 8 * 135° is an exact multiple of 360°, the imaginary part is 0.')"> 16i</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4.</strong> Which of the following is one of the four complex 4th roots of <math><mo>&minus;</mo><mn>16</mn></math>?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'(+/-2) and (+/-2i) raised to the 4th power give +16, not -16.')"> 2i</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! -16 = 16 cis 180° has 4th roots 2 cis(45° + 90°k); at k = 0 this is 2 cis 45° = sqrt(2) + sqrt(2)i.')"> &radic;2 + &radic;2 i</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'(2)^4 = +16, not -16.')"> &minus;2</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5.</strong> If <math><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn><mtext>&nbsp;cis</mtext><mo>(</mo><mn>18</mn><mo>&deg;</mo><mo>)</mo></math> is one 5th root of a complex number <math><mi>z</mi></math>, what are the angles of all five 5th roots?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Spacing between consecutive 5th roots is 360° / 5 = 72°, not 60°.')"> 18&deg;, 78&deg;, 138&deg;, 198&deg;, 258&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Five equally spaced roots are separated by 360°/5 = 72°: 18°, 90°, 162°, 234°, 306°.')"> 18&deg;, 90&deg;, 162&deg;, 234&deg;, 306&deg;</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Five roots must be evenly separated by 360°/5 = 72°.')"> 18&deg;, 108&deg;, 198&deg;, 288&deg;, 342&deg;</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let mode = 'root';
+const solved = {};
+function setMode(m) {
+  mode = m;
+  document.getElementById('bRoot').className = m === 'root' ? '' : 'secondary';
+  document.getElementById('bComb').className = m === 'comb' ? '' : 'secondary';
+  if (m === 'root') {
+    document.getElementById('ta').textContent = 'Modulus r:';
+    document.getElementById('tb').textContent = 'Angle θ (deg):';
+    document.getElementById('tc').textContent = 'Root Index n:';
+    document.getElementById('cS').min = 2; document.getElementById('cS').max = 6;
+    if (parseFloat(document.getElementById('cS').value) < 2) document.getElementById('cS').value = 4;
+  } else {
+    document.getElementById('ta').textContent = 'Power Exponent p on z₁ (r₁=2):';
+    document.getElementById('tb').textContent = 'Angle θ₁ (deg):';
+    document.getElementById('tc').textContent = 'Exponent q on z₂ (4 cis 25°):';
+    document.getElementById('aS').min = 1; document.getElementById('aS').max = 6;
+    document.getElementById('aS').value = 4;
+    document.getElementById('bS').value = 40;
+    document.getElementById('cS').min = 1; document.getElementById('cS').max = 4;
+    document.getElementById('cS').value = 2;
+  }
+  drawC();
+}
+function presetR(r, t, n) {
+  document.getElementById('aS').min = 1; document.getElementById('aS').max = 32;
+  mode = 'root';
+  document.getElementById('bRoot').className = '';
+  document.getElementById('bComb').className = 'secondary';
+  document.getElementById('ta').textContent = 'Modulus r:';
+  document.getElementById('tb').textContent = 'Angle θ (deg):';
+  document.getElementById('tc').textContent = 'Root Index n:';
+  document.getElementById('aS').value = r;
+  document.getElementById('bS').value = t;
+  document.getElementById('cS').min = 2; document.getElementById('cS').max = 6;
+  document.getElementById('cS').value = n;
+  drawC();
+}
+function presetC(r1, t1, p) {
+  setMode('comb');
+  document.getElementById('aS').value = p;
+  document.getElementById('bS').value = t1;
+  document.getElementById('cS').value = 2;
+  drawC();
+}
+function drawC() {
+  const a = parseFloat(document.getElementById('aS').value);
+  const b = parseFloat(document.getElementById('bS').value);
+  const c = parseFloat(document.getElementById('cS').value);
+  document.getElementById('aOut').textContent = a.toFixed(0);
+  document.getElementById('bOut').textContent = b.toFixed(0);
+  document.getElementById('cOut').textContent = c.toFixed(0);
+
+  const svg = document.getElementById('pSvg');
+  const cx = 220, cy = 190, sc = 135;
+  let h = `<defs><clipPath id="gClip"><rect x="10" y="10" width="420" height="360" rx="8"/></clipPath></defs>`;
+  h += `<rect x="10" y="10" width="420" height="360" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = `<line x1="20" y1="${cy}" x2="420" y2="${cy}" stroke="#94a3b8" stroke-width="1.3"/>`;
+  inner += `<line x1="${cx}" y1="20" x2="${cx}" y2="360" stroke="#94a3b8" stroke-width="1.3"/>`;
+
+  if (mode === 'root') {
+    const r0 = Math.pow(a, 1 / c);
+    const step = 360 / c;
+    const rad = Math.min(130, 50 + r0 * 22);
+    inner += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
+    const pts = [];
+    for (let k = 0; k < c; k++) {
+      const th = (b + 360 * k) / c;
+      const ar = th * Math.PI / 180;
+      pts.push({ x: cx + rad * Math.cos(ar), y: cy - rad * Math.sin(ar), th });
+    }
+    let poly = pts.map((p, i) => (i === 0 ? 'M' : 'L') + `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') + ' Z';
+    inner += `<path d="${poly}" fill="rgba(109,40,217,0.08)" stroke="#6d28d9" stroke-width="2.3"/>`;
+    pts.forEach((p, k) => {
+      inner += `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#c4b5fd" stroke-width="1.8"/>`;
+      inner += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#6d28d9"/>`;
+      inner += `<text x="${(p.x + 8).toFixed(1)}" y="${(p.y - 6).toFixed(1)}" font-size="11" fill="#4c1d95">w${k}</text>`;
+    });
+    document.getElementById('polOut').textContent = `r₀ = ${r0.toFixed(2)}, ${(b / c).toFixed(1)}° step ${step.toFixed(1)}°`;
+    document.getElementById('rectOut').textContent = `Sum = 0 + 0i (${c}-gon)`;
+  } else {
+    const rq = Math.pow(2, a) / Math.pow(4, c);
+    let thq = (a * b - c * 25) % 360;
+    if (thq < 0) thq += 360;
+    const rad = Math.min(130, 35 + Math.min(rq, 4) * 24);
+    const ar = thq * Math.PI / 180;
+    const px = cx + rad * Math.cos(ar), py = cy - rad * Math.sin(ar);
+    inner += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
+    inner += `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#6d28d9" stroke-width="3"/>`;
+    inner += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#6d28d9"/>`;
+    const re = rq * Math.cos(ar), im = rq * Math.sin(ar);
+    document.getElementById('polOut').textContent = `${rq.toFixed(3)} cis ${thq.toFixed(0)}°`;
+    document.getElementById('rectOut').textContent = `${re.toFixed(2)} ${im >= 0 ? '+' : '-'} ${Math.abs(im).toFixed(2)}i`;
+  }
+  h += `<g clip-path="url(#gClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawC();
+</script>
+</body>
+</html>
