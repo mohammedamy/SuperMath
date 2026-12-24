@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11C Precalculus 7-3 — Thu Dec 24 Polar Synthesis Lab</title>
+<style>
+  :root { --bg:#faf8ff; --card:#fff; --ink:#1e293b; --primary:#6d28d9; --primary-soft:#ede9fe; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#4c1d95,#6d28d9); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f5f3ff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px; font-weight:700; color:#4c1d95; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G11C — Precalculus (Lesson 7-3)</span>
+      <span class="badge">Week 16 | Thu, Dec 24, 2026</span>
+      <span class="badge">Standards: HSN-CN.B.4, HSN-CN.B.5</span>
+      <span class="badge">Deadline: Thu, Dec 31, 2026</span>
+    </div>
+    <h1>Lesson 7-3 Synthesis Lab (Thu Dec 24): Polar Arithmetic, Negative Angles &amp; Root Equations</h1>
+    <p class="sub">Fresh Consolidation Edition before Week 17 Revision Week — Interactive Argand Plane Explorer</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Polar Product &amp; Complex Equation Solver</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <msub><mi>z</mi><mn>1</mn></msub><msub><mi>z</mi><mn>2</mn></msub>
+          <mo>=</mo><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub><mtext>&nbsp;cis(</mtext><msub><mi>&theta;</mi><mn>1</mn></msub><mo>+</mo><msub><mi>&theta;</mi><mn>2</mn></msub><mtext>)</mtext>
+          <mo>,</mo><mspace width="1em"/>
+          <msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><mi>r</mi><mtext>&nbsp;cis&nbsp;</mtext><mi>&theta;</mi>
+          <mo>&rArr;</mo>
+          <msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><msup><mi>r</mi><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mtext>&nbsp;cis</mtext><mrow><mo>(</mo><mfrac><mrow><mi>&theta;</mi><mo>+</mo><mn>360</mn><mo>&deg;</mo><mi>k</mi></mrow><mi>n</mi></mfrac><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+    <div class="grid">
+      <svg id="pSvg" viewBox="0 0 440 360"></svg>
+      <div class="panel">
+        <label><strong>r₁ Modulus:</strong> <span id="r1O">5</span></label>
+        <input type="range" id="r1S" min="1" max="10" step="1" value="5" oninput="draw()">
+        <label><strong>&theta;₁ Angle (deg):</strong> <span id="t1O">-40</span>&deg;</label>
+        <input type="range" id="t1S" min="-180" max="360" step="10" value="-40" oninput="draw()">
+        <label><strong>r₂ Modulus:</strong> <span id="r2O">4</span></label>
+        <input type="range" id="r2S" min="1" max="10" step="1" value="4" oninput="draw()">
+        <label><strong>&theta;₂ Angle (deg):</strong> <span id="t2O">160</span>&deg;</label>
+        <input type="range" id="t2S" min="-180" max="360" step="10" value="160" oninput="draw()">
+        <div>
+          <button class="secondary" onclick="setP(5,-40,4,160)">5 cis(-40°)·4 cis(160°)</button>
+          <button class="secondary" onclick="setP(6,315,2,90)">6 cis(315°)·2 cis(90°)</button>
+        </div>
+        <div class="kv"><span>Product z₁z₂ (Normalized)</span><strong id="prO" style="color:#6d28d9;">20.0 cis 120°</strong></div>
+        <div class="kv"><span>Quotient z₁/z₂ (Normalized)</span><strong id="quO">1.25 cis 160°</strong></div>
+        <div class="kv"><span>Product Rectangular</span><strong id="reO">-10.00 + 17.32i</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Thu Dec 24 Check Your Understanding (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1.</strong> Convert <math><mi>z</mi><mo>=</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mo>&minus;</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mi>i</mi></math> into polar form with <math><mn>0</mn><mo>&deg;</mo><mo>&le;</mo><mi>&theta;</mi><mo>&lt;</mo><mn>360</mn><mo>&deg;</mo></math>:
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Real part is positive and imaginary part is negative => Quadrant IV (315°), not 135°.')"> 6(cos 135&deg; + i sin 135&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! r = sqrt(18 + 18) = 6, and Quadrant IV with 45° reference angle gives theta = 315°.')"> 6(cos 315&deg; + i sin 315&deg;)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Check r = sqrt((3sqrt(2))^2 + (-3sqrt(2))^2) = sqrt(36) = 6.')"> 3(cos 315&deg; + i sin 315&deg;)</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2.</strong> Compute the polar quotient <math><mfrac><mrow><mn>18</mn><mtext>&nbsp;cis&nbsp;</mtext><mn>15</mn><mo>&deg;</mo></mrow><mrow><mn>3</mn><mtext>&nbsp;cis</mtext><mo>(</mo><mo>&minus;</mo><mn>45</mn><mo>&deg;</mo><mo>)</mo></mrow></mfrac></math> in rectangular form:
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! (18/3) cis(15° - (-45°)) = 6 cis 60° = 3 + 3sqrt(3)i.')"> 3 + 3&radic;3 i</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Subtract negative angle carefully: 15° - (-45°) = 60°, not -30°.')"> 3&radic;3 &minus; 3i</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Cos 60° = 1/2 gives real part 3, sin 60° = sqrt(3)/2 gives imaginary part 3sqrt(3).')"> 3&radic;3 + 3i</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3.</strong> Evaluate <math><msup><mrow><mo>(</mo><msqrt><mn>3</mn></msqrt><mo>&minus;</mo><mi>i</mi><mo>)</mo></mrow><mn>6</mn></msup></math> using DeMoivre's Theorem:
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'theta = 330°, so 6*330° = 1980° = 5*360° + 180°, giving cos 180° = -1.')"> 64</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! r = 2, r^6 = 64, and 6*330° = 1980° is coterminal with 180°, so 64(-1 + 0i) = -64.')"> &minus;64</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'sin(180°) = 0, so the answer is purely real.')"> &minus;64i</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4.</strong> What is the distance from the origin to each complex 4th root of <math><mn>81</mn><mo>(</mo><mi>cos</mi><mn>80</mn><mo>&deg;</mo><mo>+</mo><mi>i</mi><mi>sin</mi><mn>80</mn><mo>&deg;</mo><mo>)</mo></math>?
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Distance is r^(1/4), not r/4.')"> 20.25</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! Every 4th root lies on the circle of radius r = 81^(1/4) = 3.')"> 3</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'3^4 = 81, whereas 9^2 = 81.')"> 9</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5.</strong> Which of the following is NOT one of the cube roots of <math><mo>&minus;</mo><mn>8</mn><mi>i</mi></math> (solutions to <math><msup><mi>z</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><mi>i</mi><mo>=</mo><mn>0</mn></math>)?
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'(2i)^3 = 8i^3 = -8i, so 2i IS a valid cube root.')"> 2i</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! (-2i)^3 = +8i != -8i; the roots are 2 cis 90°, 2 cis 210°, and 2 cis 330°.')"> &minus;2i</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'2 cis 210° = -sqrt(3) - i has (2 cis 210°)^3 = 8 cis 630° = 8 cis 270° = -8i.')"> &minus;&radic;3 &minus; i</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+const solved = {};
+function normA(d) { d = d % 360; return d < 0 ? d + 360 : d; }
+function setP(r1, t1, r2, t2) {
+  document.getElementById('r1S').value = r1;
+  document.getElementById('t1S').value = t1;
+  document.getElementById('r2S').value = r2;
+  document.getElementById('t2S').value = t2;
+  draw();
+}
+function draw() {
+  const r1 = parseFloat(document.getElementById('r1S').value);
+  const t1 = parseFloat(document.getElementById('t1S').value);
+  const r2 = parseFloat(document.getElementById('r2S').value);
+  const t2 = parseFloat(document.getElementById('t2S').value);
+  document.getElementById('r1O').textContent = r1;
+  document.getElementById('t1O').textContent = t1;
+  document.getElementById('r2O').textContent = r2;
+  document.getElementById('t2O').textContent = t2;
+
+  const rp = r1 * r2, tp = normA(t1 + t2);
+  const rq = r1 / r2, tq = normA(t1 - t2);
+  const radP = tp * Math.PI / 180;
+  const re = rp * Math.cos(radP), im = rp * Math.sin(radP);
+
+  document.getElementById('prO').textContent = `${rp.toFixed(1)} cis ${tp.toFixed(0)}°`;
+  document.getElementById('quO').textContent = `${rq.toFixed(2)} cis ${tq.toFixed(0)}°`;
+  document.getElementById('reO').textContent = `${re.toFixed(2)} ${im >= 0 ? '+' : '-'} ${Math.abs(im).toFixed(2)}i`;
+
+  const svg = document.getElementById('pSvg');
+  const cx = 220, cy = 180;
+  let h = `<defs><clipPath id="pClip"><rect x="10" y="10" width="420" height="340" rx="8"/></clipPath></defs>`;
+  h += `<rect x="10" y="10" width="420" height="340" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = `<line x1="20" y1="${cy}" x2="420" y2="${cy}" stroke="#94a3b8" stroke-width="1.3"/>`;
+  inner += `<line x1="${cx}" y1="20" x2="${cx}" y2="340" stroke="#94a3b8" stroke-width="1.3"/>`;
+  const sc = 130 / Math.max(rp, 10);
+  [[r1, t1, '#2563eb', 'z₁'], [r2, t2, '#0f766e', 'z₂'], [rp, tp, '#d97706', 'z₁z₂']].forEach(([r, t, col, lbl]) => {
+    const ar = t * Math.PI / 180;
+    const px = cx + r * sc * Math.cos(ar), py = cy - r * sc * Math.sin(ar);
+    inner += `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="2.7"/>`;
+    inner += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="${col}"/>`;
+    inner += `<text x="${(px + 8).toFixed(1)}" y="${(py - 6).toFixed(1)}" font-size="11" font-weight="600" fill="${col}">${lbl}</text>`;
+  });
+  h += `<g clip-path="url(#pClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+draw();
+</script>
+</body>
+</html>

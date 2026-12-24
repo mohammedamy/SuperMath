@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Calculus AB 3.9 — Thu Dec 24 Synthesis Lab</title>
+<style>
+  :root { --bg:#f5faf9; --card:#fff; --ink:#0f172a; --primary:#0f766e; --primary-soft:#ccfbf1; --border:#cbd5e1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#134e4a,#0f766e); color:#fff; padding:26px 24px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  h1 { margin:6px 0 4px; font-size:26px; }
+  .sub { opacity:0.93; font-size:15px; margin:0; }
+  main { padding:24px 0 56px; }
+  section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin-top:0; font-size:20px; border-bottom:2px solid var(--primary-soft); padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--border); border-radius:10px; }
+  .panel { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); gap:10px; }
+  .kv:last-child { border-bottom:none; }
+  input[type=range] { width:100%; margin:4px 0 10px; }
+  button { background:var(--primary); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; margin:3px; }
+  button.secondary { background:#e2e8f0; color:#0f172a; }
+  .formula { background:#f0fdfa; border-left:4px solid var(--primary); padding:10px 14px; border-radius:8px; margin:10px 0; overflow-x:auto; }
+  .cyu-q { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .cyu-opt { display:block; margin:6px 0; cursor:pointer; }
+  .feedback { margin-top:8px; font-weight:600; font-size:14px; }
+  .scorebar { background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px 14px; font-weight:700; color:#115e59; margin-bottom:14px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Edugates International School</span>
+      <span class="badge">G12C — AP Calculus AB (Section 3.9)</span>
+      <span class="badge">Week 16 | Thu, Dec 24, 2026</span>
+      <span class="badge">Standard: HSF-TF.A.1</span>
+      <span class="badge">Deadline: Thu, Dec 31, 2026</span>
+    </div>
+    <h1>Section 3.9 Synthesis Lab (Thu Dec 24): Cofunction Identities &amp; u-Sub Inverse Integrals</h1>
+    <p class="sub">Fresh Final Edition of Section 3.9 before Week 17 Revision Week — Scaled Area &amp; Antiderivative Explorer</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. Interactive Scaled Inverse-Trig Integral Area Explorer</h2>
+    <div class="formula">
+      <math display="block">
+        <mrow>
+          <msubsup><mo>&int;</mo><mn>0</mn><mi>c</mi></msubsup>
+          <mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>&minus;</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac>
+          <mo>=</mo><mfrac><mn>1</mn><mi>b</mi></mfrac><mi>arcsin</mi><mrow><mo>(</mo><mfrac><mrow><mi>b</mi><mi>c</mi></mrow><mi>a</mi></mfrac><mo>)</mo></mrow>
+          <mo>,</mo><mspace width="1em"/>
+          <msubsup><mo>&int;</mo><mn>0</mn><mi>c</mi></msubsup>
+          <mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac>
+          <mo>=</mo><mfrac><mn>1</mn><mrow><mi>a</mi><mi>b</mi></mrow></mfrac><mi>arctan</mi><mrow><mo>(</mo><mfrac><mrow><mi>b</mi><mi>c</mi></mrow><mi>a</mi></mfrac><mo>)</mo></mrow>
+        </mrow>
+      </math>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button id="bAsin" onclick="setKind('asin')">arcsin Kernel 1/&radic;(a&sup2; &minus; b&sup2;x&sup2;)</button>
+      <button id="bAtan" class="secondary" onclick="setKind('atan')">arctan Kernel 1/(a&sup2; + b&sup2;x&sup2;)</button>
+    </div>
+    <div class="grid">
+      <svg id="cSvg" viewBox="0 0 440 340"></svg>
+      <div class="panel">
+        <label><strong>Constant a:</strong> <span id="aO">4</span></label>
+        <input type="range" id="aS" min="1" max="6" step="1" value="4" oninput="drawI()">
+        <label><strong>Scale Factor b:</strong> <span id="bO">3</span></label>
+        <input type="range" id="bS" min="1" max="5" step="1" value="3" oninput="drawI()">
+        <label><strong>Upper Limit c:</strong> <span id="cO">0.67</span></label>
+        <input type="range" id="cS" min="0.2" max="4.0" step="0.05" value="0.67" oninput="drawI()">
+        <div class="kv"><span>Domain / Singularity</span><strong id="domO">|x| &lt; 1.333</strong></div>
+        <div class="kv"><span>Definite Integral Area</span><strong id="arO" style="color:#0f766e;">0.1753 (≈ pi/18)</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Thu Dec 24 Check Your Understanding (5 Brand-New Questions)</h2>
+    <div class="scorebar"><span>Score Tracker</span><span id="scoreText">0 / 5 answered correctly</span></div>
+    <div class="cyu-q"><strong>1.</strong> Find <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>arcsin</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>+</mo><mi>arccos</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>]</mo></math> for <math><mo>&minus;</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></math>:
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,true,'Correct! Since arcsin(u) + arccos(u) = pi/2 identically, its derivative is 0.')"> 0</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Notice arccos derivative is NEGATIVE, canceling arcsin derivative.')"> 4x / &radic;(1 &minus; x&sup4;)</label>
+      <label class="cyu-opt"><input type="radio" name="q1" onclick="ans(1,false,'Remember the constant pi/2 differentiates to 0.')"> &pi; / 2</label>
+      <div class="feedback" id="fb1"></div>
+    </div>
+    <div class="cyu-q"><strong>2.</strong> Evaluate the indefinite integral <math><mo>&int;</mo><mfrac><mrow><mi>cos</mi><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi></mrow></mfrac><mi>d</mi><mi>x</mi></math>:
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'With u = sin x, du = cos x dx gives du / (1 + u^2) -> arctan, not ln.')"> ln(1 + sin&sup2; x) + C</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,true,'Correct! Substituting u = sin x, du = cos x dx transforms the integral to int du/(1+u^2) = arctan(sin x) + C.')"> arctan(sin x) + C</label>
+      <label class="cyu-opt"><input type="radio" name="q2" onclick="ans(2,false,'Denominator has 1 + u^2 without a square root => arctan.')"> arcsin(sin x) + C</label>
+      <div class="feedback" id="fb2"></div>
+    </div>
+    <div class="cyu-q"><strong>3.</strong> Evaluate <math><mo>&int;</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><mn>25</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math>:
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'With u = 5x, du = 5 dx => multiply by 1/5, not 5.')"> 5 arctan(5x) + C</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,true,'Correct! Let u = 5x so dx = du/5 => (1/5) arctan(5x) + C.')"> (1/5) arctan(5x) + C</label>
+      <label class="cyu-opt"><input type="radio" name="q3" onclick="ans(3,false,'Remember to substitute 5x inside arctan as well.')"> (1/25) arctan(x) + C</label>
+      <div class="feedback" id="fb3"></div>
+    </div>
+    <div class="cyu-q"><strong>4.</strong> Find the value of <math><mi>c</mi><mo>&gt;</mo><mn>0</mn></math> such that <math><msubsup><mo>&int;</mo><mn>0</mn><mi>c</mi></msubsup><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mi>&pi;</mi><mn>12</mn></mfrac></math>:
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,true,'Correct! (1/3) arctan(c/3) = pi/12 => arctan(c/3) = pi/4 => c/3 = 1 => c = 3.')"> c = 3</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Solve (1/3) arctan(c/3) = pi/12, which gives arctan(c/3) = pi/4.')"> c = 1</label>
+      <label class="cyu-opt"><input type="radio" name="q4" onclick="ans(4,false,'Check a = sqrt(9) = 3, not 9.')"> c = 9</label>
+      <div class="feedback" id="fb4"></div>
+    </div>
+    <div class="cyu-q"><strong>5.</strong> Find <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>ln</mi><mo>(</mo><mi>arctan</mi><mi>x</mi><mo>)</mo><mo>]</mo></math> for <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>:
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,true,'Correct! Chain rule on ln(u) with u = arctan(x) gives u' / u = 1 / ((1 + x^2) arctan x).')"> 1 / [arctan(x)(1 + x&sup2;)]</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Derivative of ln(arctan x) puts arctan(x) in the denominator.')"> (1 + x&sup2;) / arctan(x)</label>
+      <label class="cyu-opt"><input type="radio" name="q5" onclick="ans(5,false,'Do not forget the inner derivative 1/(1+x^2).')"> 1 / arctan(x)</label>
+      <div class="feedback" id="fb5"></div>
+    </div>
+  </section>
+</main>
+<script>
+let kind = 'asin';
+const solved = {};
+function setKind(k) {
+  kind = k;
+  document.getElementById('bAsin').className = k === 'asin' ? '' : 'secondary';
+  document.getElementById('bAtan').className = k === 'atan' ? '' : 'secondary';
+  drawI();
+}
+function drawI() {
+  const a = parseFloat(document.getElementById('aS').value);
+  const b = parseFloat(document.getElementById('bS').value);
+  let c = parseFloat(document.getElementById('cS').value);
+  const maxC = kind === 'asin' ? Math.max(0.2, (a / b) - 0.05) : 4.0;
+  if (c > maxC) { c = maxC; document.getElementById('cS').value = c.toFixed(2); }
+  document.getElementById('aO').textContent = a.toFixed(0);
+  document.getElementById('bO').textContent = b.toFixed(0);
+  document.getElementById('cO').textContent = c.toFixed(2);
+
+  const area = kind === 'asin' ? (1 / b) * Math.asin((b * c) / a) : (1 / (a * b)) * Math.atan((b * c) / a);
+  document.getElementById('domO').textContent = kind === 'asin' ? `|x| < ${(a / b).toFixed(2)}` : 'All Real Numbers';
+  document.getElementById('arO').textContent = area.toFixed(4);
+
+  const svg = document.getElementById('cSvg');
+  const padL = 36, padT = 18, pw = 388, ph = 290;
+  const xmax = Math.max(c + 0.4, kind === 'asin' ? (a / b) + 0.25 : 4.2);
+  const ymax = Math.max(0.6, (kind === 'asin' ? 1 / Math.sqrt(Math.max(0.25, a * a - b * b * c * c)) : 1 / (a * a)) * 1.4);
+  const tx = x => padL + (x / xmax) * pw;
+  const ty = y => padT + ph - (y / ymax) * ph;
+  const base = ty(0);
+
+  let h = `<defs><clipPath id="iClip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="8"/></clipPath></defs>`;
+  h += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fafcff" stroke="#cbd5e1" rx="8"/>`;
+  let inner = '';
+  let shade = `M${tx(0).toFixed(1)},${base} `;
+  for (let i = 0; i <= 60; i++) {
+    const xv = (c * i) / 60;
+    const yv = kind === 'asin' ? 1 / Math.sqrt(Math.max(0.05, a * a - b * b * xv * xv)) : 1 / (a * a + b * b * xv * xv);
+    shade += `L${tx(xv).toFixed(1)},${ty(yv).toFixed(1)} `;
+  }
+  shade += `L${tx(c).toFixed(1)},${base} Z`;
+  inner += `<path d="${shade}" fill="#99f6e4" opacity="0.8"/>`;
+
+  let curve = '';
+  const xEnd = kind === 'asin' ? Math.min(xmax, (a / b) - 0.02) : xmax;
+  for (let i = 0; i <= 120; i++) {
+    const xv = (xEnd * i) / 120;
+    const yv = kind === 'asin' ? 1 / Math.sqrt(Math.max(0.05, a * a - b * b * xv * xv)) : 1 / (a * a + b * b * xv * xv);
+    curve += (i === 0 ? 'M' : 'L') + `${tx(xv).toFixed(1)},${ty(yv).toFixed(1)} `;
+  }
+  inner += `<path d="${curve}" fill="none" stroke="#0f766e" stroke-width="2.7"/>`;
+  inner += `<line x1="${tx(c)}" y1="${base}" x2="${tx(c)}" y2="${padT + 10}" stroke="#d97706" stroke-width="2" stroke-dasharray="4 4"/>`;
+  h += `<g clip-path="url(#iClip)">${inner}</g>`;
+  svg.innerHTML = h;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawI();
+</script>
+</body>
+</html>
