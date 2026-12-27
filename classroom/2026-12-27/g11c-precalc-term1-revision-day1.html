@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>G11C Precalculus — Week 17 Term 1 Revision Day 1 (Sun Dec 27)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f3ff; color: #0f172a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+  .hero { background: linear-gradient(135deg, #4c1d95, #6d28d9); color: #fff; padding: 22px 26px; border-radius: 16px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px 20px; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .pill { background: #f5f3ff; border: 1px solid #c4b5fd; border-radius: 10px; padding: 12px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin: 8px 0 4px; }
+  select, input[type=range] { width: 100%; padding: 6px; }
+  button.opt { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 6px 0; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-size: 14px; }
+  button.opt:hover { background: #ede9fe; border-color: #7c3aed; }
+  .fb { font-weight: 600; margin-top: 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1 style="margin:0 0 6px;">G11C Precalculus — Term 1 Revision Lab (Day 1)</h1>
+    <div>Sunday, December 27, 2026 (Week 17) | Syllabus: 5-4, 5-5, 6-1, 7-1 &amp; 7-3</div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#5b21b6;">1. Term 1 Exam Formula Reference</h2>
+    <div class="grid">
+      <div class="pill"><b>5-4 Sum-to-Product</b><br/>
+        <math><mrow><mi>sin</mi><mi>A</mi><mo>+</mo><mi>sin</mi><mi>B</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><mn>2</mn></mfrac><mi>cos</mi><mfrac><mrow><mi>A</mi><mo>-</mo><mi>B</mi></mrow><mn>2</mn></mfrac></mrow></math>
+      </div>
+      <div class="pill"><b>5-5 Trig Equations</b><br/>
+        <math><mrow><mi>cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&#x21D2;</mo><mi>x</mi><mo>&#x2208;</mo><mo>{</mo><mfrac><mi>&#x03C0;</mi><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>5</mn><mi>&#x03C0;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>7</mn><mi>&#x03C0;</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mfrac><mrow><mn>11</mn><mi>&#x03C0;</mi></mrow><mn>6</mn></mfrac><mo>}</mo></mrow></math>
+      </div>
+      <div class="pill"><b>6-1 &amp; 7-1 Polar / Right Triangle</b><br/>
+        <math><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mi>&#x03B8;</mi><mo>,</mo><mspace width="0.4em"/><mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mi>&#x03B8;</mi><mo>,</mo><mspace width="0.4em"/><mi>h</mi><mo>=</mo><mi>d</mi><mi>tan</mi><mi>&#x03B1;</mi></mrow></math>
+      </div>
+      <div class="pill"><b>7-3 DeMoivre &amp; Roots</b><br/>
+        <math><mrow><msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><mi>cis</mi><mo>(</mo><mi>n</mi><mi>&#x03B8;</mi><mo>)</mo></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#5b21b6;">2. Interactive Polar &amp; DeMoivre Root Explorer (7-1 / 7-3)</h2>
+    <div class="grid">
+      <div>
+        <label>Modulus r: <span id="rVal">3</span></label>
+        <input id="rSlide" type="range" min="1" max="5" step="1" value="3" oninput="drawR()"/>
+        <label>Base Angle &theta; (deg): <span id="aVal">60</span>&deg;</label>
+        <input id="aSlide" type="range" min="0" max="330" step="15" value="60" oninput="drawR()"/>
+        <label>Root Index n:</label>
+        <select id="nSel" onchange="drawR()">
+          <option value="2">n = 2 (Square roots)</option>
+          <option value="3" selected>n = 3 (Cube roots)</option>
+          <option value="4">n = 4 (4th roots)</option>
+          <option value="5">n = 5 (5th roots)</option>
+        </select>
+        <div id="info" style="margin-top:10px;padding:10px;background:#f5f3ff;border-radius:10px;font-size:14px;"></div>
+      </div>
+      <div>
+        <svg id="revSvg" viewBox="0 0 360 300" style="width:100%;max-width:360px;background:#fafafa;border:1px solid #ddd6fe;border-radius:12px;"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#5b21b6;">3. Term 1 Revision Self-Check (5 Brand-New Exam Questions)</h2>
+    <div id="scoreText" style="font-weight:700;color:#5b21b6;margin-bottom:10px;">0 / 5 answered correctly</div>
+
+    <p><b>Q1 (5-4):</b> Evaluate <math><mrow><mi>sin</mi><mo>(</mo><mn>75</mn><mo>&#x00B0;</mo><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mn>15</mn><mo>&#x00B0;</mo><mo>)</mo></mrow></math> using a sum-to-product formula.</p>
+    <button class="opt" onclick="ans(1,true,'Correct! 2 sin(45°) cos(30°) = 2(√2/2)(√3/2) = √6/2.')">A) &radic;6 / 2</button>
+    <button class="opt" onclick="ans(1,false,'Try again: 2 sin((75+15)/2) cos((75-15)/2).')">B) &radic;2 / 2</button>
+    <button class="opt" onclick="ans(1,false,'Try again: check cos(30°) = √3/2.')">C) 1 / 2</button>
+    <div class="fb" id="fb1"></div>
+
+    <p><b>Q2 (5-5):</b> How many solutions does <math><mrow><mi>cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math> have on <math><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>&#x03C0;</mi><mo>)</mo></mrow></math>?</p>
+    <button class="opt" onclick="ans(2,false,'Try again: 2x ranges over [0, 4π), giving two full periods.')">A) 2 solutions</button>
+    <button class="opt" onclick="ans(2,true,'Correct! x = π/6, 5π/6, 7π/6, 11π/6 (4 solutions).')">B) 4 solutions</button>
+    <button class="opt" onclick="ans(2,false,'Try again: cos(2x) = 1/2 has 2 solutions per period.')">C) 6 solutions</button>
+    <div class="fb" id="fb2"></div>
+
+    <p><b>Q3 (6-1):</b> From 60 m away on level ground, the angle of elevation to a tower top is 60&deg;. What is the tower height?</p>
+    <button class="opt" onclick="ans(3,false,'Try again: tan(60°) = h/60, not sin(60°).')">A) 30&radic;3 m</button>
+    <button class="opt" onclick="ans(3,true,'Correct! h = 60 tan(60°) = 60√3 m.')">B) 60&radic;3 m</button>
+    <button class="opt" onclick="ans(3,false,'Try again: tan(60°) = √3.')">C) 20&radic;3 m</button>
+    <div class="fb" id="fb3"></div>
+
+    <p><b>Q4 (7-1):</b> Which rectangular equation matches <math><mrow><mi>r</mi><mo>=</mo><mn>6</mn><mi>sin</mi><mi>&#x03B8;</mi></mrow></math>?</p>
+    <button class="opt" onclick="ans(4,true,'Correct! r² = 6r sin θ ⇒ x² + y² = 6y ⇒ x² + (y - 3)² = 9.')">A) x&sup2; + (y &minus; 3)&sup2; = 9</button>
+    <button class="opt" onclick="ans(4,false,'Try again: multiply both sides by r first.')">B) (x &minus; 3)&sup2; + y&sup2; = 9</button>
+    <button class="opt" onclick="ans(4,false,'Try again: radius is 3, so r² = 9.')">C) x&sup2; + (y &minus; 6)&sup2; = 36</button>
+    <div class="fb" id="fb4"></div>
+
+    <p><b>Q5 (7-3):</b> What is <math><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mn>6</mn></msup></mrow></math> in rectangular form?</p>
+    <button class="opt" onclick="ans(5,false,'Try again: r = √2, so r⁶ = 8, and 6·45° = 270°.')">A) 8i</button>
+    <button class="opt" onclick="ans(5,true,'Correct! (√2)⁶ cis(270°) = 8(0 - i) = -8i.')">B) &minus;8i</button>
+    <button class="opt" onclick="ans(5,false,'Try again: cis(270°) = -i, not -1.')">C) &minus;8</button>
+    <div class="fb" id="fb5"></div>
+  </div>
+</div>
+<script>
+const solved = {};
+function drawR() {
+  const r = Number(document.getElementById('rSlide').value);
+  const deg = Number(document.getElementById('aSlide').value);
+  const n = Number(document.getElementById('nSel').value);
+  document.getElementById('rVal').textContent = r;
+  document.getElementById('aVal').textContent = deg;
+  const rootR = Math.pow(r, 1 / n);
+  const step = 360 / n;
+  const svg = document.getElementById('revSvg');
+  const cx = 180, cy = 150, scale = 24;
+  let h = `<defs><clipPath id="pClip"><rect x="10" y="10" width="340" height="280" rx="8"/></clipPath></defs>`;
+  let g = `<line x1="15" y1="${cy}" x2="345" y2="${cy}" stroke="#cbd5e1"/><line x1="${cx}" y1="15" x2="${cx}" y2="285" stroke="#cbd5e1"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${(r * scale).toFixed(1)}" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${(rootR * scale).toFixed(1)}" fill="none" stroke="#a78bfa" stroke-width="1.6"/>`;
+  const zx = cx + r * scale * Math.cos(deg * Math.PI / 180);
+  const zy = cy - r * scale * Math.sin(deg * Math.PI / 180);
+  g += `<line x1="${cx}" y1="${cy}" x2="${zx.toFixed(1)}" y2="${zy.toFixed(1)}" stroke="#d97706" stroke-width="2.4"/><circle cx="${zx.toFixed(1)}" cy="${zy.toFixed(1)}" r="5" fill="#d97706"/>`;
+  let pts = [];
+  for (let k = 0; k < n; k++) {
+    const a = (deg + 360 * k) / n;
+    const px = cx + rootR * scale * Math.cos(a * Math.PI / 180);
+    const py = cy - rootR * scale * Math.sin(a * Math.PI / 180);
+    pts.push([px, py]);
+    g += `<line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#6d28d9" stroke-width="2"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#6d28d9"/>`;
+  }
+  if (n >= 3) {
+    const poly = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    g += `<polygon points="${poly}" fill="#ddd6fe" fill-opacity="0.35" stroke="#7c3aed" stroke-width="1.5"/>`;
+  }
+  h += `<g clip-path="url(#pClip)">${g}</g>`;
+  svg.innerHTML = h;
+  document.getElementById('info').innerHTML = `<b>z = ${r} cis ${deg}&deg;</b><br/>Each ${n}th root has modulus <b>r<sup>1/${n}</sup> = ${rootR.toFixed(2)}</b>, starting at <b>${(deg/n).toFixed(1)}&deg;</b> and spaced by <b>${step.toFixed(1)}&deg;</b>.`;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawR();
+</script>
+</body>
+</html>

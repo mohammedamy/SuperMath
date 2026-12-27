@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>G12C AP Calculus AB — Week 17 Term 1 Revision Day 1 (Sun Dec 27)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f0fdfa; color: #0f172a; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+  .hero { background: linear-gradient(135deg, #115e59, #0f766e); color: #fff; padding: 22px 26px; border-radius: 16px; }
+  .card { background: #fff; border: 1px solid #99f6e4; border-radius: 14px; padding: 18px 20px; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .pill { background: #f0fdfa; border: 1px solid #5eead4; border-radius: 10px; padding: 12px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin: 8px 0 4px; }
+  select, input[type=range] { width: 100%; padding: 6px; }
+  button.opt { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 6px 0; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-size: 14px; }
+  button.opt:hover { background: #ccfbf1; border-color: #0f766e; }
+  .fb { font-weight: 600; margin-top: 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1 style="margin:0 0 6px;">G12C AP Calculus AB — Term 1 Revision Lab (Day 1)</h1>
+    <div>Sunday, December 27, 2026 (Week 17) | Syllabus: Sections 3.5–3.9 (pp. 170–205)</div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#115e59;">1. Term 1 Derivative Reference (3.5–3.9)</h2>
+    <div class="grid">
+      <div class="pill"><b>3.5 &amp; 3.6 Trig + Chain</b><br/>
+        <math><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>sin</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><mi>cos</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo></mrow></math>
+      </div>
+      <div class="pill"><b>3.7 Implicit</b><br/>
+        <math><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>y</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math>
+      </div>
+      <div class="pill"><b>3.8 Inverse &amp; Logs</b><br/>
+        <math><mrow><msup><mrow><mo>(</mo><msup><mi>f</mi><mn>-1</mn></msup><mo>)</mo></mrow><mo>&#x2032;</mo></msup><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mi>f</mi><mo>&#x2032;</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac></mrow></math>
+      </div>
+      <div class="pill"><b>3.9 Inverse Trig</b><br/>
+        <math><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>arctan</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><msup><mi>u</mi><mo>&#x2032;</mo></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#115e59;">2. Interactive Chain-Rule Tangent Explorer: f(x) = sin(kx)</h2>
+    <div class="grid">
+      <div>
+        <label>Frequency k: <span id="kVal">2</span></label>
+        <input id="kSlide" type="range" min="1" max="4" step="1" value="2" oninput="drawC()"/>
+        <label>Point x<sub>0</sub> (rad): <span id="xVal">0.52</span></label>
+        <input id="xSlide" type="range" min="0" max="3.14" step="0.05" value="0.52" oninput="drawC()"/>
+        <div id="cInfo" style="margin-top:10px;padding:10px;background:#f0fdfa;border-radius:10px;font-size:14px;"></div>
+      </div>
+      <div>
+        <svg id="cSvg" viewBox="0 0 420 260" style="width:100%;max-width:420px;background:#fafafa;border:1px solid #99f6e4;border-radius:12px;"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#115e59;">3. AP-Style Revision Self-Check (5 Brand-New Questions)</h2>
+    <div id="scoreText" style="font-weight:700;color:#115e59;margin-bottom:10px;">0 / 5 answered correctly</div>
+
+    <p><b>Q1 (3.5):</b> Find <math><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>[</mo><mi>x</mi><mi>cos</mi><mi>x</mi><mo>-</mo><mi>sin</mi><mi>x</mi><mo>]</mo></mrow></math>.</p>
+    <button class="opt" onclick="ans(1,true,'Correct! cos x - x sin x - cos x = -x sin x.')">A) &minus;x sin x</button>
+    <button class="opt" onclick="ans(1,false,'Try again: apply the product rule to x cos x.')">B) x sin x</button>
+    <button class="opt" onclick="ans(1,false,'Try again: cos x - cos x cancels.')">C) 2 cos x &minus; x sin x</button>
+    <div class="fb" id="fb1"></div>
+
+    <p><b>Q2 (3.6):</b> What is the slope of the tangent line to <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math> at <math><mrow><mi>x</mi><mo>=</mo><mfrac><mi>&#x03C0;</mi><mn>6</mn></mfrac></mrow></math>?</p>
+    <button class="opt" onclick="ans(2,false,'Try again: don’t forget the inner derivative factor 2.')">A) 1 / 2</button>
+    <button class="opt" onclick="ans(2,true,'Correct! f'(x) = 2 cos(2x), so f'(π/6) = 2 cos(π/3) = 1.')">B) 1</button>
+    <button class="opt" onclick="ans(2,false,'Try again: cos(π/3) = 1/2.')">C) &radic;3</button>
+    <div class="fb" id="fb2"></div>
+
+    <p><b>Q3 (3.7):</b> For <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>7</mn></mrow></math>, find <math><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math> at <math><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math>.</p>
+    <button class="opt" onclick="ans(3,true,'Correct! -(2(1)+2)/(1+2(2)) = -4/5.')">A) &minus;4 / 5</button>
+    <button class="opt" onclick="ans(3,false,'Try again: check the sign when solving for dy/dx.')">B) 4 / 5</button>
+    <button class="opt" onclick="ans(3,false,'Try again: differentiate xy with the product rule.')">C) &minus;1 / 2</button>
+    <div class="fb" id="fb3"></div>
+
+    <p><b>Q4 (3.8):</b> If <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>, find <math><mrow><msup><mrow><mo>(</mo><msup><mi>f</mi><mn>-1</mn></msup><mo>)</mo></mrow><mo>&#x2032;</mo></msup><mo>(</mo><mn>4</mn><mo>)</mo></mrow></math>.</p>
+    <button class="opt" onclick="ans(4,false,'Try again: f(1) = 4, so use 1 / f'(1).')">A) 5</button>
+    <button class="opt" onclick="ans(4,true,'Correct! f(1) = 4 and f'(1) = 3(1)² + 2 = 5, so (f⁻¹)'(4) = 1/5.')">B) 1 / 5</button>
+    <button class="opt" onclick="ans(4,false,'Try again: solve f(a) = 4 first.')">C) 1 / 50</button>
+    <div class="fb" id="fb4"></div>
+
+    <p><b>Q5 (3.9):</b> Evaluate <math><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><msqrt><mrow><mn>1</mn><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math>.</p>
+    <button class="opt" onclick="ans(5,true,'Correct! arcsin(1/2) - arcsin(0) = π/6.')">A) &pi; / 6</button>
+    <button class="opt" onclick="ans(5,false,'Try again: arcsin(1/2) = π/6, not π/3.')">B) &pi; / 3</button>
+    <button class="opt" onclick="ans(5,false,'Try again: this integral gives arcsin(x), not arctan(x).')">C) &pi; / 4</button>
+    <div class="fb" id="fb5"></div>
+  </div>
+</div>
+<script>
+const solved = {};
+function drawC() {
+  const k = Number(document.getElementById('kSlide').value);
+  const x0 = Number(document.getElementById('xSlide').value);
+  document.getElementById('kVal').textContent = k;
+  document.getElementById('xVal').textContent = x0.toFixed(2);
+  const svg = document.getElementById('cSvg');
+  const padL = 36, padR = 16, padT = 16, padB = 26;
+  const w = 420 - padL - padR, h = 260 - padT - padB;
+  const xmin = 0, xmax = 3.2, ymin = -1.4, ymax = 1.4;
+  const tx = x => padL + ((x - xmin) / (xmax - xmin)) * w;
+  const ty = y => padT + h - ((y - ymin) / (ymax - ymin)) * h;
+  let out = `<defs><clipPath id="cClip"><rect x="${padL}" y="${padT}" width="${w}" height="${h}"/></clipPath></defs>`;
+  let g = `<line x1="${padL}" y1="${ty(0)}" x2="${padL+w}" y2="${ty(0)}" stroke="#94a3b8"/><line x1="${tx(0)}" y1="${padT}" x2="${tx(0)}" y2="${padT+h}" stroke="#94a3b8"/>`;
+  let d = '';
+  for (let i = 0; i <= 120; i++) {
+    const x = xmin + (xmax - xmin) * i / 120;
+    const y = Math.sin(k * x);
+    d += (i === 0 ? 'M' : 'L') + `${tx(x).toFixed(1)},${ty(y).toFixed(1)} `;
+  }
+  g += `<path d="${d}" fill="none" stroke="#0f766e" stroke-width="2.6"/>`;
+  const y0 = Math.sin(k * x0), m = k * Math.cos(k * x0);
+  const x1 = x0 - 0.6, x2 = x0 + 0.6;
+  g += `<line x1="${tx(x1).toFixed(1)}" y1="${ty(y0 + m * (x1 - x0)).toFixed(1)}" x2="${tx(x2).toFixed(1)}" y2="${ty(y0 + m * (x2 - x0)).toFixed(1)}" stroke="#d97706" stroke-width="2.2"/>`;
+  g += `<circle cx="${tx(x0).toFixed(1)}" cy="${ty(y0).toFixed(1)}" r="5" fill="#6d28d9"/>`;
+  out += `<g clip-path="url(#cClip)">${g}</g>`;
+  svg.innerHTML = out;
+  document.getElementById('cInfo').innerHTML = `<b>f(x) = sin(${k}x)</b><br/>f(${x0.toFixed(2)}) = ${y0.toFixed(3)}<br/>Slope <b>f'(${x0.toFixed(2)}) = ${k}cos(${(k*x0).toFixed(2)}) = ${m.toFixed(3)}</b>`;
+}
+function ans(q, ok, msg) {
+  const el = document.getElementById('fb' + q); el.textContent = msg; el.style.color = ok ? '#15803d' : '#b91c1c';
+  if (ok) solved[q] = true; else delete solved[q];
+  document.getElementById('scoreText').textContent = `${Object.keys(solved).length} / 5 answered correctly`;
+}
+drawC();
+</script>
+</body>
+</html>
