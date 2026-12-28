@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10C AP Statistics I — Week 17 Term 1 Revision (Mon Dec 28)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  .hero { background:linear-gradient(135deg,#1e3a8a,#0f766e); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 6px; font-size:1.55rem; }
+  .hero p { margin:0; color:#dbeafe; font-size:.95rem; }
+  .card { background:var(--card); border-radius:14px; padding:20px; margin-bottom:18px; border:1px solid #334155; }
+  h2 { margin:0 0 12px; font-size:1.15rem; color:var(--accent); }
+  .ctrl { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:12px; }
+  label { font-size:.9rem; color:var(--muted); }
+  input[type=range] { width:160px; accent-color:var(--accent); }
+  .q { padding:14px; border-radius:10px; background:#0f172a; border:1px solid #334155; margin-bottom:12px; }
+  .opts { display:grid; gap:8px; margin-top:8px; }
+  button.opt { text-align:left; background:#1e293b; color:var(--ink); border:1px solid #475569; border-radius:8px; padding:9px 12px; cursor:pointer; }
+  button.opt:hover { border-color:var(--accent); }
+  button.opt.ok { background:#14532d; border-color:var(--ok); }
+  button.opt.bad { background:#7f1d1d; border-color:var(--bad); }
+  .fb { margin-top:8px; font-size:.88rem; color:#cbd5e1; display:none; }
+  .score { font-weight:700; color:var(--accent); font-size:1.05rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>G10C AP Statistics I — Term 1 Final Revision (Mon, Dec 28, 2026)</h1>
+    <p>Ch 2 (2.1–2.2 Normal Models &amp; z-Scores) &amp; Ch 3 (3.1 Scatterplots &amp; Correlation) • Brand-New Exam Practice</p>
+  </div>
+
+  <div class="card">
+    <h2>Interactive Normal Distribution &amp; z-Score Area Explorer</h2>
+    <div class="ctrl">
+      <label>Lower <math><msub><mi>z</mi><mn>1</mn></msub></math>: <strong id="z1v">-1.0</strong>
+        <input id="z1" type="range" min="-3.0" max="2.5" step="0.1" value="-1.0">
+      </label>
+      <label>Upper <math><msub><mi>z</mi><mn>2</mn></msub></math>: <strong id="z2v">1.4</strong>
+        <input id="z2" type="range" min="-2.5" max="3.0" step="0.1" value="1.4">
+      </label>
+      <span id="areaOut" style="font-weight:700;color:#38bdf8;"></span>
+    </div>
+    <svg id="normSvg" viewBox="0 0 640 220" width="100%" style="background:#0b1220;border-radius:10px;">
+      <defs>
+        <clipPath id="plotClip"><rect x="40" y="15" width="560" height="170"/></clipPath>
+      </defs>
+      <g clip-path="url(#plotClip)">
+        <path id="shadePath" fill="rgba(56,189,248,0.45)"></path>
+        <path id="curvePath" fill="none" stroke="#38bdf8" stroke-width="2.5"></path>
+      </g>
+      <line x1="40" y1="185" x2="600" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+      <text x="320" y="208" fill="#94a3b8" font-size="12" text-anchor="middle">Standard Normal z-axis (-3.5 to +3.5)</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>5 Brand-New Exam-Style Self-Check MCQs <span class="score" id="scoreBox">(0 / 5)</span></h2>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+function erf(x) {
+  const s = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x);
+  return s * y;
+}
+function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+function normPdf(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+
+function drawNorm() {
+  let z1 = parseFloat(document.getElementById('z1').value);
+  let z2 = parseFloat(document.getElementById('z2').value);
+  if (z1 > z2) { const t = z1; z1 = z2; z2 = t; }
+  document.getElementById('z1v').textContent = z1.toFixed(1);
+  document.getElementById('z2v').textContent = z2.toFixed(1);
+  const prob = normCdf(z2) - normCdf(z1);
+  document.getElementById('areaOut').textContent = 'P(' + z1.toFixed(1) + ' <= z <= ' + z2.toFixed(1) + ') = ' + prob.toFixed(4);
+  const sx = z => 40 + ((z + 3.5) / 7.0) * 560;
+  const sy = d => 185 - d * 390;
+  let cD = '';
+  for (let i = 0; i <= 140; i++) {
+    const z = -3.5 + (7.0 * i) / 140;
+    cD += (i === 0 ? 'M' : 'L') + sx(z).toFixed(1) + ',' + sy(normPdf(z)).toFixed(1) + ' ';
+  }
+  document.getElementById('curvePath').setAttribute('d', cD);
+  let sD = 'M' + sx(z1).toFixed(1) + ',185 ';
+  const steps = 60;
+  for (let i = 0; i <= steps; i++) {
+    const z = z1 + ((z2 - z1) * i) / steps;
+    sD += 'L' + sx(z).toFixed(1) + ',' + sy(normPdf(z)).toFixed(1) + ' ';
+  }
+  sD += 'L' + sx(z2).toFixed(1) + ',185 Z';
+  document.getElementById('shadePath').setAttribute('d', sD);
+}
+document.getElementById('z1').addEventListener('input', drawNorm);
+document.getElementById('z2').addEventListener('input', drawNorm);
+drawNorm();
+
+const questions = [
+  {
+    q: '1. Biology test has mean 72, SD 6 (score 81). History test has mean 80, SD 5 (score 86). Which has the higher z-score?',
+    opts: ['Biology (z = 1.50)', 'History (z = 1.20)', 'Equal z-scores', 'Cannot be determined'],
+    ans: 0,
+    exp: 'Biology z = (81-72)/6 = 1.50; History z = (86-80)/5 = 1.20. Biology is higher.'
+  },
+  {
+    q: '2. Every value in a dataset is transformed by Y = 3X - 12. What happens to the z-score of an observation?',
+    opts: ['Multiplied by 3', 'Decreased by 12', 'Remains unchanged', 'Multiplied by 3 and decreased by 12'],
+    ans: 2,
+    exp: 'Positive linear transformations shift the mean by 3mu-12 and scale SD by 3, leaving z = (y - mu_y)/sd_y unchanged.'
+  },
+  {
+    q: '3. Suppose X ~ N(100, 12). What is P(X > 118)?',
+    opts: ['0.0668', '0.9332', '0.1587', '0.8413'],
+    ans: 0,
+    exp: 'z = (118 - 100)/12 = 1.50. P(Z > 1.50) = 1 - 0.9332 = 0.0668.'
+  },
+  {
+    q: '4. For N(50, 10), what is the 85th percentile (using z* = 1.04)?',
+    opts: ['39.6', '58.5', '60.4', '65.0'],
+    ans: 2,
+    exp: 'x = 50 + 1.04(10) = 60.4.'
+  },
+  {
+    q: '5. A scatterplot of height (meters) vs weight (kg) has r = 0.79. If height is converted to feet and axes are swapped, the new r is:',
+    opts: ['0.79', '-0.79', '0.79 * 3.28', '1 / 0.79'],
+    ans: 0,
+    exp: 'Correlation r is unit-free, invariant to positive linear rescaling, and symmetric in x and y.'
+  }
+];
+let solved = new Set(), correct = 0;
+const qEl = document.getElementById('quiz');
+questions.forEach((item, idx) => {
+  const box = document.createElement('div');
+  box.className = 'q';
+  box.innerHTML = '<div><strong>' + item.q + '</strong></div><div class="opts"></div><div class="fb">' + item.exp + '</div>';
+  const optsEl = box.querySelector('.opts');
+  const fb = box.querySelector('.fb');
+  item.opts.forEach((opt, oi) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (solved.has(idx)) return;
+      solved.add(idx);
+      if (oi === item.ans) { b.classList.add('ok'); correct++; }
+      else { b.classList.add('bad'); optsEl.children[item.ans].classList.add('ok'); }
+      fb.style.display = 'block';
+      document.getElementById('scoreBox').textContent = '(' + correct + ' / ' + questions.length + ')';
+    };
+    optsEl.appendChild(b);
+  });
+  qEl.appendChild(box);
+});
+</script>
+</body>
+</html>

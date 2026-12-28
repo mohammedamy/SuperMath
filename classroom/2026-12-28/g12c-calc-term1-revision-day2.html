@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G12C AP Calculus AB — Week 17 Term 1 Revision Day 2 (Mon Dec 28)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --accent:#fbbf24; --ok:#22c55e; --bad:#ef4444; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  .hero { background:linear-gradient(135deg,#92400e,#0f766e); border-radius:16px; padding:24px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 6px; font-size:1.5rem; }
+  .hero p { margin:0; color:#fef3c7; font-size:.95rem; }
+  .card { background:var(--card); border-radius:14px; padding:20px; margin-bottom:18px; border:1px solid #334155; }
+  h2 { margin:0 0 12px; font-size:1.15rem; color:var(--accent); }
+  .ctrl { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:12px; }
+  .q { padding:14px; border-radius:10px; background:#0f172a; border:1px solid #334155; margin-bottom:12px; }
+  .opts { display:grid; gap:8px; margin-top:8px; }
+  button.opt { text-align:left; background:#1e293b; color:var(--ink); border:1px solid #475569; border-radius:8px; padding:9px 12px; cursor:pointer; }
+  button.opt:hover { border-color:var(--accent); }
+  button.opt.ok { background:#14532d; border-color:var(--ok); }
+  button.opt.bad { background:#7f1d1d; border-color:var(--bad); }
+  .fb { margin-top:8px; font-size:.88rem; color:#cbd5e1; display:none; }
+  .score { font-weight:700; color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>G12C AP Calculus AB — Week 17 Term 1 Revision Day 2 (Mon, Dec 28, 2026)</h1>
+    <p>Sections 3.5–3.9: Trig, Chain Rule, Implicit, Inverse/Log &amp; Inverse Trig Derivatives</p>
+  </div>
+
+  <div class="card">
+    <h2>Interactive Tangent &amp; Derivative Explorer: <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>arctan</mi><mo>(</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>)</mo></math></h2>
+    <div class="ctrl">
+      <label><math><msub><mi>x</mi><mn>0</mn></msub></math>: <strong id="xv">0.0</strong>
+        <input id="xSlider" type="range" min="-2.0" max="2.0" step="0.1" value="0.0">
+      </label>
+      <span id="slopeOut" style="color:#fde68a;font-weight:700;"></span>
+    </div>
+    <svg id="calcSvg" viewBox="0 0 640 220" width="100%" style="background:#0b1220;border-radius:10px;">
+      <defs><clipPath id="calcClip"><rect x="40" y="15" width="560" height="180"/></clipPath></defs>
+      <g clip-path="url(#calcClip)">
+        <line x1="40" y1="185" x2="600" y2="185" stroke="#334155"></line>
+        <line x1="320" y1="15" x2="320" y2="195" stroke="#334155"></line>
+        <path id="fPath" fill="none" stroke="#38bdf8" stroke-width="2.5"></path>
+        <line id="tanLine" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"></line>
+        <circle id="pt" r="5" fill="#fbbf24"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>5 Brand-New AP-Style Self-Check MCQs <span class="score" id="scoreBox">(0 / 5)</span></h2>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+const f = x => Math.atan(Math.exp(2 * x));
+const df = x => (2 * Math.exp(2 * x)) / (1 + Math.exp(4 * x));
+const sx = x => 320 + x * 110;
+const sy = y => 185 - y * 100;
+
+let fD = '';
+for (let i = 0; i <= 120; i++) {
+  const x = -2.5 + (5.0 * i) / 120;
+  fD += (i === 0 ? 'M' : 'L') + sx(x).toFixed(1) + ',' + sy(f(x)).toFixed(1) + ' ';
+}
+document.getElementById('fPath').setAttribute('d', fD);
+
+function updateTan() {
+  const x0 = parseFloat(document.getElementById('xSlider').value);
+  const y0 = f(x0), m = df(x0);
+  document.getElementById('xv').textContent = x0.toFixed(1);
+  document.getElementById('slopeOut').textContent = 'f(' + x0.toFixed(1) + ') = ' + y0.toFixed(3) + ' | f\\x27(' + x0.toFixed(1) + ') = ' + m.toFixed(3);
+  const xA = x0 - 0.9, xB = x0 + 0.9;
+  const tl = document.getElementById('tanLine');
+  tl.setAttribute('x1', sx(xA).toFixed(1)); tl.setAttribute('y1', sy(y0 + m * (xA - x0)).toFixed(1));
+  tl.setAttribute('x2', sx(xB).toFixed(1)); tl.setAttribute('y2', sy(y0 + m * (xB - x0)).toFixed(1));
+  const pt = document.getElementById('pt');
+  pt.setAttribute('cx', sx(x0).toFixed(1)); pt.setAttribute('cy', sy(y0).toFixed(1));
+}
+document.getElementById('xSlider').addEventListener('input', updateTan);
+updateTan();
+
+const questions = [
+  {
+    q: '1. (3.5) Find d/dx[csc(2x)].',
+    opts: ['-2 csc(2x) cot(2x)', '2 csc(2x) cot(2x)', '-csc(2x) cot(2x)', '-2 sec(2x) tan(2x)'],
+    ans: 0,
+    exp: 'd/dx[csc u] = -csc(u)cot(u)*u\' = -2 csc(2x) cot(2x).'
+  },
+  {
+    q: '2. (3.6) Given f(2) = 5, f\'(2) = -3, g(5) = 4, g\'(5) = 6, find (g o f)\'(2).',
+    opts: ['12', '-12', '-18', '18'],
+    ans: 2,
+    exp: '(g o f)\'(2) = g\'(f(2)) * f\'(2) = g\'(5) * f\'(2) = 6 * (-3) = -18.'
+  },
+  {
+    q: '3. (3.7) Find the slope of the tangent line to e^y + xy = e at (0, 1).',
+    opts: ['-1/e', '-e', '1/e', '-1'],
+    ans: 0,
+    exp: 'Differentiating: e^y * y\' + y + x*y\' = 0. At (0,1): e*y\' + 1 = 0 -> y\' = -1/e.'
+  },
+  {
+    q: '4. (3.8) Let f(x) = x^3 + 3x + 2. Find (f^-1)\'(6).',
+    opts: ['1/6', '6', '1/111', '1/3'],
+    ans: 0,
+    exp: 'f(1) = 1 + 3 + 2 = 6, and f\'(x) = 3x^2 + 3 so f\'(1) = 6. Thus (f^-1)\'(6) = 1/6.'
+  },
+  {
+    q: '5. (3.9) Evaluate d/dx[arcsin(3x)] at x = 1/6.',
+    opts: ['2*sqrt(3)', '3/2', 'sqrt(3)/2', '6'],
+    ans: 0,
+    exp: '3 / sqrt(1 - 9*(1/36)) = 3 / sqrt(3/4) = 3 / (sqrt(3)/2) = 2*sqrt(3).'
+  }
+];
+let solved = new Set(), correct = 0;
+const qEl = document.getElementById('quiz');
+questions.forEach((item, idx) => {
+  const box = document.createElement('div');
+  box.className = 'q';
+  box.innerHTML = '<div><strong>' + item.q + '</strong></div><div class="opts"></div><div class="fb">' + item.exp + '</div>';
+  const optsEl = box.querySelector('.opts');
+  const fb = box.querySelector('.fb');
+  item.opts.forEach((opt, oi) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (solved.has(idx)) return;
+      solved.add(idx);
+      if (oi === item.ans) { b.classList.add('ok'); correct++; }
+      else { b.classList.add('bad'); optsEl.children[item.ans].classList.add('ok'); }
+      fb.style.display = 'block';
+      document.getElementById('scoreBox').textContent = '(' + correct + ' / ' + questions.length + ')';
+    };
+    optsEl.appendChild(b);
+  });
+  qEl.appendChild(box);
+});
+</script>
+</body>
+</html>
