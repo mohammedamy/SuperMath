@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G11C Precalculus — Week 17 Revision Day 3 (Tue Dec 29)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--teal:#0f766e;--ok:#15803d;--bad:#b91c1c;--border:#e2e8f0;}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.55;}
+  .wrap{max-width:960px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:20px;}
+  header h1{margin:0 0 6px;font-size:1.45rem;}
+  header p{margin:0;opacity:.92;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  h2{margin:0 0 12px;font-size:1.15rem;color:var(--teal);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .formula{background:#f1f5f9;border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:.96rem;}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;}
+  .controls label{font-weight:600;font-size:.92rem;}
+  .q{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px;}
+  button.opt{text-align:left;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.92rem;}
+  button.opt:hover{border-color:var(--accent);background:#eff6ff;}
+  button.opt.correct{border-color:var(--ok);background:#dcfce7;color:#14532d;font-weight:600;}
+  button.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d;}
+  .fb{margin-top:8px;font-size:.9rem;font-weight:500;}
+  .scorebar{font-weight:700;color:var(--accent);margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G11C Precalculus — Week 17 Term 1 Revision (Day 3: Tue Dec 29, 2026)</h1>
+    <p>Lessons 5-4 (Product/Sum Identities), 5-5 (Trig Equations), 6-1 (Right Triangles), 7-1 (Polar) &amp; 7-3 (De Moivre's Theorem)</p>
+  </header>
+
+  <div class="card">
+    <h2>Interactive Complex n-th Roots &amp; Polar Explorer (Lesson 7-3)</h2>
+    <div class="controls">
+      <label>Radius r: <input id="rad" type="range" min="1" max="4" step="1" value="2"> <span id="radV">2</span></label>
+      <label>Root order n: <input id="ord" type="range" min="2" max="6" step="1" value="4"> <span id="ordV">4</span></label>
+      <label>Base angle &theta;<sub>0</sub> (deg): <input id="ang" type="range" min="0" max="330" step="30" value="180"> <span id="angV">180&deg;</span></label>
+    </div>
+    <svg id="rootSvg" viewBox="0 0 640 280" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <defs>
+        <clipPath id="plotClip"><rect x="20" y="15" width="320" height="250"/></clipPath>
+      </defs>
+      <g clip-path="url(#plotClip)">
+        <line x1="20" y1="140" x2="340" y2="140" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="180" y1="15" x2="180" y2="265" stroke="#94a3b8" stroke-width="1"/>
+        <circle id="unitC" cx="180" cy="140" r="85" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <g id="rootLayer"></g>
+      </g>
+      <text x="360" y="45" font-size="14" font-weight="700" fill="#0f172a">Roots on Complex Plane</text>
+      <text id="rootInfo" x="360" y="75" font-size="13" fill="#334155"></text>
+      <text id="rootList" x="360" y="105" font-size="12" fill="#0f766e"></text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Quick Formula Reference (MathML)</h2>
+    <div class="grid">
+      <div class="formula">
+        <math display="inline"><mrow><mi>sin</mi><mi>A</mi><mi>cos</mi><mi>B</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mi>sin</mi><mo>(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mi>A</mi><mo>-</mo><mi>B</mi><mo>)</mo><mo>]</mo></mrow></math>
+      </div>
+      <div class="formula">
+        <math display="inline"><mrow><msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><msup><mi>r</mi><mi>n</mi></msup><mo>(</mo><mi>cos</mi><mi>n</mi><mi>&theta;</mi><mo>+</mo><mi>i</mi><mi>sin</mi><mi>n</mi><mi>&theta;</mi><mo>)</mo></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Brand-New Day 3 Self-Check (5 Questions)</h2>
+    <div class="scorebar" id="scoreBar">Score: 0 / 5</div>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+const radEl = document.getElementById("rad"), ordEl = document.getElementById("ord"), angEl = document.getElementById("ang");
+const radV = document.getElementById("radV"), ordV = document.getElementById("ordV"), angV = document.getElementById("angV");
+const layer = document.getElementById("rootLayer"), info = document.getElementById("rootInfo"), list = document.getElementById("rootList");
+
+function drawRoots() {
+  const r = Number(radEl.value), n = Number(ordEl.value), th0 = Number(angEl.value);
+  radV.textContent = r; ordV.textContent = n; angV.innerHTML = th0 + "&deg;";
+  const rootR = Math.pow(r, 1 / n);
+  const pxR = 26 + r * 18;
+  document.getElementById("unitC").setAttribute("r", pxR);
+  let html = "";
+  let pts = [];
+  for (let k = 0; k < n; k++) {
+    const deg = (th0 + 360 * k) / n;
+    const rad = (deg * Math.PI) / 180;
+    const x = 180 + pxR * Math.cos(rad);
+    const y = 140 - pxR * Math.sin(rad);
+    pts.push([x, y, deg]);
+  }
+  for (let k = 0; k < n; k++) {
+    const [x1, y1] = pts[k];
+    const [x2, y2] = pts[(k + 1) % n];
+    html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#0f766e" stroke-width="2"/>`;
+    html += `<line x1="180" y1="140" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#3b82f6" stroke-width="1"/>`;
+    html += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="#dc2626"/>`;
+  }
+  layer.innerHTML = html;
+  info.textContent = `${n} roots of ${r} cis(${th0}\u00B0), |w| = ${rootR.toFixed(2)}`;
+  list.textContent = "Angles: " + pts.map(p => p[2].toFixed(0) + "\u00B0").join(", ");
+}
+[radEl, ordEl, angEl].forEach(el => el.addEventListener("input", drawRoots));
+drawRoots();
+
+const qs = [
+  {q:"1. (Lesson 5-4) What is the exact value of sin(75\u00B0) cos(15\u00B0)?", opts:["(2 + \u221A3)/4","(2 - \u221A3)/4","\u221A3/2","1/4"], a:0, exp:"(1/2)[sin 90\u00B0 + sin 60\u00B0] = (1/2)(1 + \u221A3/2) = (2 + \u221A3)/4."},
+  {q:"2. (Lesson 5-5) How many solutions does 2 sin\u00B2(x) - sin(x) - 1 = 0 have on [0, 2\u03C0)?", opts:["2","3","4","1"], a:1, exp:"sin x = 1 (\u03C0/2) and sin x = -1/2 (7\u03C0/6, 11\u03C0/6) give 3 solutions."},
+  {q:"3. (Lesson 6-1) A 120 m cliff has an angle of depression of 28\u00B0 to a boat. Horizontal distance is:", opts:["120 sin 28\u00B0","120 tan 28\u00B0","120 / tan 28\u00B0","120 / cos 28\u00B0"], a:2, exp:"tan 28\u00B0 = 120 / d, so d = 120 / tan 28\u00B0 \u2248 225.7 m."},
+  {q:"4. (Lesson 7-1) Which rectangular point corresponds to polar (-4, 5\u03C0/6)?", opts:["(-2\u221A3, 2)","(2\u221A3, -2)","(-2, 2\u221A3)","(2, -2\u221A3)"], a:1, exp:"x = -4 cos(5\u03C0/6) = 2\u221A3, y = -4 sin(5\u03C0/6) = -2."},
+  {q:"5. (Lesson 7-3) Simplify (1 - i\u221A3)\u2076:", opts:["-64","64","64i","-64i"], a:1, exp:"r = 2, \u03B8 = 5\u03C0/3, so 2\u2076 cis(10\u03C0) = 64."}
+];
+let score = 0; const done = new Set();
+const quiz = document.getElementById("quiz");
+qs.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div><strong>${item.q}</strong></div><div class="opts"></div><div class="fb"></div>`;
+  const opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+  item.opts.forEach((txt, oi) => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = txt;
+    b.onclick = () => {
+      if (done.has(idx)) return;
+      done.add(idx);
+      if (oi === item.a) { b.classList.add("correct"); score++; fb.textContent = "Correct! " + item.exp; fb.style.color = "#15803d"; }
+      else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); fb.textContent = "Not quite. " + item.exp; fb.style.color = "#b91c1c"; }
+      document.getElementById("scoreBar").textContent = `Score: ${score} / ${qs.length}`;
+    };
+    opts.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+</script>
+</body>
+</html>
