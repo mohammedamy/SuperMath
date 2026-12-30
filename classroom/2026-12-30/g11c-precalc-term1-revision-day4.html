@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G11C Precalculus — Week 17 Revision Day 4 (Wed Dec 30)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--teal:#0f766e;--ok:#15803d;--bad:#b91c1c;--border:#e2e8f0;}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.55;}
+  .wrap{max-width:960px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:20px;}
+  header h1{margin:0 0 6px;font-size:1.45rem;}
+  header p{margin:0;opacity:.92;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  h2{margin:0 0 12px;font-size:1.15rem;color:var(--teal);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .formula{background:#f1f5f9;border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:.96rem;}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;}
+  .controls label{font-weight:600;font-size:.92rem;}
+  .q{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px;}
+  button.opt{text-align:left;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.92rem;}
+  button.opt:hover{border-color:var(--accent);background:#eff6ff;}
+  button.opt.correct{border-color:var(--ok);background:#dcfce7;color:#14532d;font-weight:600;}
+  button.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d;}
+  .fb{margin-top:8px;font-size:.9rem;font-weight:500;}
+  .scorebar{font-weight:700;color:var(--accent);margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G11C Precalculus — Week 17 Term 1 Revision (Day 4: Wed Dec 30, 2026)</h1>
+    <p>Lessons 5-4 (Product/Sum), 5-5 (Trig Equations), 6-1 (Right Triangles), 7-1 (Polar) &amp; 7-3 (De Moivre's Theorem)</p>
+  </header>
+
+  <div class="card">
+    <h2>Interactive Polar &amp; De Moivre Power Explorer (Lessons 7-1 &amp; 7-3)</h2>
+    <div class="controls">
+      <label>Modulus r: <input id="rIn" type="range" min="1" max="3" step="0.5" value="2"> <span id="rV">2.0</span></label>
+      <label>Angle &theta; (deg): <input id="tIn" type="range" min="0" max="330" step="15" value="30"> <span id="tV">30&deg;</span></label>
+      <label>Power n: <input id="nIn" type="range" min="1" max="5" step="1" value="4"> <span id="nV">4</span></label>
+    </div>
+    <svg viewBox="0 0 640 270" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <defs>
+        <clipPath id="pClip"><rect x="20" y="15" width="320" height="240"/></clipPath>
+      </defs>
+      <g clip-path="url(#pClip)">
+        <line x1="20" y1="135" x2="340" y2="135" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="180" y1="15" x2="180" y2="255" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="180" cy="135" r="45" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <circle cx="180" cy="135" r="90" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <line id="zVec" x1="180" y1="135" x2="220" y2="110" stroke="#1d4ed8" stroke-width="2.5"/>
+        <circle id="zPt" cx="220" cy="110" r="5" fill="#1d4ed8"/>
+        <line id="znVec" x1="180" y1="135" x2="140" y2="70" stroke="#dc2626" stroke-width="2.5"/>
+        <circle id="znPt" cx="140" cy="70" r="5" fill="#dc2626"/>
+      </g>
+      <text x="360" y="45" font-size="14" font-weight="700" fill="#0f172a">Polar &amp; De Moivre Readout</text>
+      <text id="pInfo1" x="360" y="78" font-size="13" fill="#1d4ed8"></text>
+      <text id="pInfo2" x="360" y="106" font-size="13" fill="#dc2626"></text>
+      <text id="pInfo3" x="360" y="134" font-size="13" fill="#0f766e"></text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Key Identities (MathML)</h2>
+    <div class="grid">
+      <div class="formula">
+        <math display="inline"><mrow><mi>cos</mi><mi>A</mi><mi>cos</mi><mi>B</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mi>cos</mi><mo>(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>)</mo><mo>+</mo><mi>cos</mi><mo>(</mo><mi>A</mi><mo>-</mo><mi>B</mi><mo>)</mo><mo>]</mo></mrow></math>
+      </div>
+      <div class="formula">
+        <math display="inline"><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mi>&theta;</mi><mo>,</mo><mspace width="0.5em"/><mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mi>&theta;</mi></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Brand-New Day 4 Self-Check (5 Questions)</h2>
+    <div class="scorebar" id="scoreBar">Score: 0 / 5</div>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+const rIn = document.getElementById("rIn"), tIn = document.getElementById("tIn"), nIn = document.getElementById("nIn");
+const rV = document.getElementById("rV"), tV = document.getElementById("tV"), nV = document.getElementById("nV");
+const zVec = document.getElementById("zVec"), zPt = document.getElementById("zPt");
+const znVec = document.getElementById("znVec"), znPt = document.getElementById("znPt");
+const pInfo1 = document.getElementById("pInfo1"), pInfo2 = document.getElementById("pInfo2"), pInfo3 = document.getElementById("pInfo3");
+
+function drawPolar() {
+  const r = Number(rIn.value), th = Number(tIn.value), n = Number(nIn.value);
+  rV.textContent = r.toFixed(1); tV.innerHTML = th + "&deg;"; nV.textContent = n;
+  const rad = th * Math.PI / 180;
+  const px1 = 180 + r * 30 * Math.cos(rad), py1 = 135 - r * 30 * Math.sin(rad);
+  zVec.setAttribute("x2", px1.toFixed(1)); zVec.setAttribute("y2", py1.toFixed(1));
+  zPt.setAttribute("cx", px1.toFixed(1)); zPt.setAttribute("cy", py1.toFixed(1));
+
+  const rn = Math.pow(r, n), thn = (n * th) % 360, radn = thn * Math.PI / 180;
+  const scaleRn = Math.min(105, 18 + Math.log2(rn + 1) * 18);
+  const px2 = 180 + scaleRn * Math.cos(radn), py2 = 135 - scaleRn * Math.sin(radn);
+  znVec.setAttribute("x2", px2.toFixed(1)); znVec.setAttribute("y2", py2.toFixed(1));
+  znPt.setAttribute("cx", px2.toFixed(1)); znPt.setAttribute("cy", py2.toFixed(1));
+
+  pInfo1.textContent = `z = ${r.toFixed(1)} cis(${th}\u00B0) = (${(r*Math.cos(rad)).toFixed(2)}, ${(r*Math.sin(rad)).toFixed(2)})`;
+  pInfo2.textContent = `z^${n}: |z^${n}| = ${rn.toFixed(2)}, arg = ${thn}\u00B0`;
+  pInfo3.textContent = `Rect: ${(rn*Math.cos(radn)).toFixed(2)} + ${(rn*Math.sin(radn)).toFixed(2)}i`;
+}
+[rIn, tIn, nIn].forEach(el => el.addEventListener("input", drawPolar));
+drawPolar();
+
+const qs = [
+  {q:"1. (Lesson 5-4) Evaluate cos(105\u00B0) cos(15\u00B0) exactly:", opts:["1/4","-1/4","\u221A3/4","-\u221A3/4"], a:1, exp:"(1/2)[cos 120\u00B0 + cos 90\u00B0] = (1/2)(-1/2 + 0) = -1/4."},
+  {q:"2. (Lesson 5-5) Solve 2 cos\u00B2(x) + 3 cos(x) + 1 = 0 on [0, 2\u03C0):", opts:["\u03C0/3, \u03C0, 5\u03C0/3","2\u03C0/3, \u03C0, 4\u03C0/3","0, 2\u03C0/3, 4\u03C0/3","\u03C0/2, 3\u03C0/2"], a:1, exp:"(2 cos x + 1)(cos x + 1) = 0 gives cos x = -1/2 (2\u03C0/3, 4\u03C0/3) and cos x = -1 (\u03C0)."},
+  {q:"3. (Lesson 6-1) A 15 m ladder makes a 68\u00B0 angle with the ground. Wall height is:", opts:["15 cos 68\u00B0","15 tan 68\u00B0","15 sin 68\u00B0","15 / sin 68\u00B0"], a:2, exp:"Opposite side / hypotenuse = sin 68\u00B0, so h = 15 sin 68\u00B0 \u2248 13.91 m."},
+  {q:"4. (Lesson 7-1) Convert rectangular (-4, -4) to polar (r > 0, 0 \u2264 \u03B8 < 2\u03C0):", opts:["(4\u221A2, 3\u03C0/4)","(4\u221A2, 5\u03C0/4)","(8, 5\u03C0/4)","(4\u221A2, 7\u03C0/4)"], a:1, exp:"r = \u221A(16+16) = 4\u221A2, and (-4, -4) is in QIII so \u03B8 = 5\u03C0/4."},
+  {q:"5. (Lesson 7-3) Write (\u221A3 + i)\u2074 in rectangular form:", opts:["8 - 8i\u221A3","-8 + 8i\u221A3","8 + 8i\u221A3","-16"], a:1, exp:"2\u2074 cis(4 \u00B7 \u03C0/6) = 16 cis(2\u03C0/3) = -8 + 8i\u221A3."}
+];
+let score = 0; const done = new Set();
+const quiz = document.getElementById("quiz");
+qs.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div><strong>${item.q}</strong></div><div class="opts"></div><div class="fb"></div>`;
+  const opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+  item.opts.forEach((txt, oi) => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = txt;
+    b.onclick = () => {
+      if (done.has(idx)) return;
+      done.add(idx);
+      if (oi === item.a) { b.classList.add("correct"); score++; fb.textContent = "Correct! " + item.exp; fb.style.color = "#15803d"; }
+      else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); fb.textContent = "Not quite. " + item.exp; fb.style.color = "#b91c1c"; }
+      document.getElementById("scoreBar").textContent = `Score: ${score} / ${qs.length}`;
+    };
+    opts.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+</script>
+</body>
+</html>
