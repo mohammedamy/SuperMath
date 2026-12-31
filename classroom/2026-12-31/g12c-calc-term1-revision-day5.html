@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G12C AP Calculus AB — Week 17 Revision Day 5 (Thu Dec 31)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--teal:#0f766e;--ok:#15803d;--bad:#b91c1c;--border:#e2e8f0;}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.55;}
+  .wrap{max-width:960px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:20px;}
+  header h1{margin:0 0 6px;font-size:1.45rem;}
+  header p{margin:0;opacity:.92;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  h2{margin:0 0 12px;font-size:1.15rem;color:var(--teal);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .formula{background:#f1f5f9;border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:.96rem;}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;}
+  .q{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;}
+  button.opt{text-align:left;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.92rem;}
+  button.opt:hover{border-color:var(--accent);background:#eff6ff;}
+  button.opt.correct{border-color:var(--ok);background:#dcfce7;color:#14532d;font-weight:600;}
+  button.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d;}
+  .fb{margin-top:8px;font-size:.9rem;font-weight:500;}
+  .scorebar{font-weight:700;color:var(--accent);margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G12C AP Calculus AB — Week 17 Term 1 Revision (Day 5: Thu Dec 31, 2026)</h1>
+    <p>Sections 3.5–3.9 | Final Pre-Break Synthesis + Thursday Quiz Day</p>
+  </header>
+
+  <div class="card">
+    <h2>Interactive Implicit Ellipse Tangent Explorer (Section 3.7: x&sup2; + xy + y&sup2; = 7)</h2>
+    <div class="controls">
+      <label>x-coordinate: <input id="xIn" type="range" min="-2.8" max="2.8" step="0.2" value="2.0"> <span id="xV">2.0</span></label>
+      <label>Branch: <select id="brSel"><option value="1">Upper (+)</option><option value="-1">Lower (-)</option></select></label>
+    </div>
+    <svg viewBox="0 0 640 260" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <defs>
+        <clipPath id="eClip"><rect x="20" y="15" width="340" height="230"/></clipPath>
+      </defs>
+      <g clip-path="url(#eClip)">
+        <line x1="20" y1="130" x2="360" y2="130" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="190" y1="15" x2="190" y2="245" stroke="#94a3b8" stroke-width="1"/>
+        <path id="ellUp" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <path id="ellDn" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <line id="eTan" stroke="#ea580c" stroke-width="2"/>
+        <circle id="eDot" r="5" fill="#dc2626"/>
+      </g>
+      <text x="380" y="45" font-size="14" font-weight="700" fill="#0f172a">Implicit Slope dy/dx</text>
+      <text id="ei1" x="380" y="78" font-size="13" fill="#334155"></text>
+      <text id="ei2" x="380" y="106" font-size="13" fill="#0f766e"></text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Core Formulas (MathML)</h2>
+    <div class="grid">
+      <div class="formula">
+        <math display="inline"><mrow><mfrac><mi>d</mi><mrow><mi>dx</mi></mrow></mfrac><mi>arccos</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>-</mo><msup><mi>u</mi><mo>'</mo></msup></mrow><msqrt><mrow><mn>1</mn><mo>-</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math>
+      </div>
+      <div class="formula">
+        <math display="inline"><mrow><mfrac><mrow><mi>dy</mi></mrow><mrow><mi>dx</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow></mfrac></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Brand-New Day 5 AP-Style Self-Check (5 Questions)</h2>
+    <div class="scorebar" id="scoreBar">Score: 0 / 5</div>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+const xIn = document.getElementById("xIn"), xV = document.getElementById("xV"), brSel = document.getElementById("brSel");
+const ellUp = document.getElementById("ellUp"), ellDn = document.getElementById("ellDn"), eTan = document.getElementById("eTan"), eDot = document.getElementById("eDot");
+const ei1 = document.getElementById("ei1"), ei2 = document.getElementById("ei2");
+
+function drawEll() {
+  const ox = 190, oy = 130, sc = 32, lim = Math.sqrt(28/3);
+  let d1 = "", d2 = "";
+  for (let i = 0; i <= 100; i++) {
+    const x = -lim + (2*lim*i)/100, disc = Math.max(0, 28 - 3*x*x);
+    const y1 = (-x + Math.sqrt(disc))/2, y2 = (-x - Math.sqrt(disc))/2;
+    d1 += (i===0?"M":"L") + (ox+x*sc).toFixed(1) + "," + (oy-y1*sc).toFixed(1) + " ";
+    d2 += (i===0?"M":"L") + (ox+x*sc).toFixed(1) + "," + (oy-y2*sc).toFixed(1) + " ";
+  }
+  ellUp.setAttribute("d", d1); ellDn.setAttribute("d", d2);
+  const x0 = Number(xIn.value), sgn = Number(brSel.value);
+  xV.textContent = x0.toFixed(1);
+  const disc = Math.max(0.01, 28 - 3*x0*x0);
+  const y0 = (-x0 + sgn*Math.sqrt(disc))/2;
+  const m = -(2*x0 + y0)/(x0 + 2*y0);
+  eDot.setAttribute("cx", (ox+x0*sc).toFixed(1)); eDot.setAttribute("cy", (oy-y0*sc).toFixed(1));
+  const dx = 1.1;
+  eTan.setAttribute("x1", (ox+(x0-dx)*sc).toFixed(1)); eTan.setAttribute("y1", (oy-(y0-m*dx)*sc).toFixed(1));
+  eTan.setAttribute("x2", (ox+(x0+dx)*sc).toFixed(1)); eTan.setAttribute("y2", (oy-(y0+m*dx)*sc).toFixed(1));
+  ei1.textContent = `Point: (${x0.toFixed(2)}, ${y0.toFixed(2)})`;
+  ei2.textContent = `dy/dx = ${m.toFixed(3)}`;
+}
+xIn.addEventListener("input", drawEll);
+brSel.addEventListener("change", drawEll);
+drawEll();
+
+const qs = [
+  {q:"1. (Sec 3.5) Differentiate y = csc(3x):", opts:["-3 csc(3x) cot(3x)","3 csc(3x) cot(3x)","-3 sec(3x) tan(3x)","-csc(3x) cot(3x)"], a:0, exp:"d/dx[csc(u)] = -csc(u)cot(u)u' gives -3 csc(3x) cot(3x)."},
+  {q:"2. (Sec 3.6) Differentiate f(x) = ln(sec x + tan x):", opts:["tan x","sec x","1/(sec x + tan x)","csc x"], a:1, exp:"(sec x tan x + sec\u00B2 x)/(sec x + tan x) = sec x."},
+  {q:"3. (Sec 3.7) On x\u00B2 + xy + y\u00B2 = 7, find dy/dx at (2, 1):", opts:["-5/4","5/4","-3/4","-2"], a:0, exp:"2x + y + xy' + 2yy' = 0 \u21D2 4 + 1 + 4y' = 0 \u21D2 y' = -5/4."},
+  {q:"4. (Sec 3.8) For f(x) = x\u00B3 + e\u02E3\u207B\u00B9, find (f\u207B\u00B9)'(2):", opts:["4","1/4","1/3","1/2"], a:1, exp:"f(1) = 2 and f'(1) = 3(1)\u00B2 + 1 = 4, so (f\u207B\u00B9)'(2) = 1/4."},
+  {q:"5. (Sec 3.9) Evaluate \u222B\u2080^(\u221A3/2) dx / \u221A(1 - x\u00B2):", opts:["\u03C0/6","\u03C0/4","\u03C0/3","\u03C0/2"], a:2, exp:"arcsin(\u221A3/2) - arcsin(0) = \u03C0/3."}
+];
+let score = 0; const done = new Set();
+const quiz = document.getElementById("quiz");
+qs.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div><strong>${item.q}</strong></div><div class="opts"></div><div class="fb"></div>`;
+  const opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+  item.opts.forEach((txt, oi) => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = txt;
+    b.onclick = () => {
+      if (done.has(idx)) return;
+      done.add(idx);
+      if (oi === item.a) { b.classList.add("correct"); score++; fb.textContent = "Correct! " + item.exp; fb.style.color = "#15803d"; }
+      else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); fb.textContent = "Not quite. " + item.exp; fb.style.color = "#b91c1c"; }
+      document.getElementById("scoreBar").textContent = `Score: ${score} / ${qs.length}`;
+    };
+    opts.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+</script>
+</body>
+</html>

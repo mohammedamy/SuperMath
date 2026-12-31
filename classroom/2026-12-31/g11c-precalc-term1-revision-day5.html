@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G11C Precalculus — Week 17 Revision Day 5 (Thu Dec 31)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--teal:#0f766e;--ok:#15803d;--bad:#b91c1c;--border:#e2e8f0;}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px;line-height:1.55;}
+  .wrap{max-width:960px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:20px;}
+  header h1{margin:0 0 6px;font-size:1.45rem;}
+  header p{margin:0;opacity:.92;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  h2{margin:0 0 12px;font-size:1.15rem;color:var(--teal);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .formula{background:#f1f5f9;border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:.96rem;}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;}
+  .controls label{font-weight:600;font-size:.92rem;}
+  .q{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px;}
+  button.opt{text-align:left;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.92rem;}
+  button.opt:hover{border-color:var(--accent);background:#eff6ff;}
+  button.opt.correct{border-color:var(--ok);background:#dcfce7;color:#14532d;font-weight:600;}
+  button.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d;}
+  .fb{margin-top:8px;font-size:.9rem;font-weight:500;}
+  .scorebar{font-weight:700;color:var(--accent);margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G11C Precalculus — Week 17 Term 1 Revision (Day 5: Thu Dec 31, 2026)</h1>
+    <p>Lessons 5-4, 5-5, 6-1, 7-1 &amp; 7-3 | Final Pre-Break Synthesis + Thursday Quiz Day</p>
+  </header>
+
+  <div class="card">
+    <h2>Interactive Double-Angle &amp; Equation Root Explorer (Lesson 5-5)</h2>
+    <div class="controls">
+      <label>Equation target c in cos(2x) = c: <input id="cIn" type="range" min="-0.9" max="0.9" step="0.1" value="-0.5"> <span id="cV">-0.5</span></label>
+    </div>
+    <svg viewBox="0 0 640 260" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <defs>
+        <clipPath id="wClip"><rect x="25" y="15" width="370" height="230"/></clipPath>
+      </defs>
+      <g clip-path="url(#wClip)">
+        <line x1="25" y1="130" x2="395" y2="130" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="40" y1="15" x2="40" y2="245" stroke="#94a3b8" stroke-width="1"/>
+        <path id="wPath" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line id="cLine" x1="25" x2="395" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <g id="wDots"></g>
+      </g>
+      <text x="415" y="45" font-size="14" font-weight="700" fill="#0f172a">Roots on [0, 2&pi;)</text>
+      <text id="wInfo1" x="415" y="78" font-size="13" fill="#334155"></text>
+      <text id="wInfo2" x="415" y="106" font-size="12" fill="#dc2626"></text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Key Formulas (MathML)</h2>
+    <div class="grid">
+      <div class="formula">
+        <math display="inline"><mrow><mi>sin</mi><mi>A</mi><mi>sin</mi><mi>B</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mi>cos</mi><mo>(</mo><mi>A</mi><mo>-</mo><mi>B</mi><mo>)</mo><mo>-</mo><mi>cos</mi><mo>(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>)</mo><mo>]</mo></mrow></math>
+      </div>
+      <div class="formula">
+        <math display="inline"><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>-</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><mo>-</mo><mi>cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Brand-New Day 5 Self-Check (5 Questions)</h2>
+    <div class="scorebar" id="scoreBar">Score: 0 / 5</div>
+    <div id="quiz"></div>
+  </div>
+</div>
+<script>
+const cIn = document.getElementById("cIn"), cV = document.getElementById("cV");
+const wPath = document.getElementById("wPath"), cLine = document.getElementById("cLine"), wDots = document.getElementById("wDots");
+const wInfo1 = document.getElementById("wInfo1"), wInfo2 = document.getElementById("wInfo2");
+
+function drawWave() {
+  const c = Number(cIn.value); cV.textContent = c.toFixed(1);
+  const ox = 40, oy = 130, sx = 340 / (2 * Math.PI), sy = 75;
+  let d = "";
+  for (let i = 0; i <= 140; i++) {
+    const x = (2 * Math.PI * i) / 140;
+    const px = ox + x * sx, py = oy - Math.cos(2 * x) * sy;
+    d += (i === 0 ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+  }
+  wPath.setAttribute("d", d);
+  const cy = oy - c * sy;
+  cLine.setAttribute("y1", cy.toFixed(1)); cLine.setAttribute("y2", cy.toFixed(1));
+  const a = Math.acos(c);
+  const roots = [a/2, (2*Math.PI - a)/2, (2*Math.PI + a)/2, (4*Math.PI - a)/2];
+  wDots.innerHTML = roots.map(r => `<circle cx="${(ox + r*sx).toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#dc2626"/>`).join("");
+  wInfo1.textContent = `4 solutions on [0, 2\u03C0)`;
+  wInfo2.textContent = roots.map(r => r.toFixed(2)).join(", ");
+}
+cIn.addEventListener("input", drawWave);
+drawWave();
+
+const qs = [
+  {q:"1. (Lesson 5-4) Evaluate sin(105\u00B0) sin(15\u00B0) exactly:", opts:["1/4","-1/4","\u221A3/4","1/2"], a:0, exp:"(1/2)[cos 90\u00B0 - cos 120\u00B0] = (1/2)(0 + 1/2) = 1/4."},
+  {q:"2. (Lesson 5-5) Solve sin\u00B2(x) - cos\u00B2(x) = 1/2 on [0, 2\u03C0):", opts:["\u03C0/6, 5\u03C0/6","\u03C0/3, 2\u03C0/3, 4\u03C0/3, 5\u03C0/3","\u03C0/4, 3\u03C0/4, 5\u03C0/4, 7\u03C0/4","0, \u03C0"], a:1, exp:"cos(2x) = -1/2 gives 4 solutions: \u03C0/3, 2\u03C0/3, 4\u03C0/3, 5\u03C0/3."},
+  {q:"3. (Lesson 6-1) A 200 m tower casts a 115 m shadow. Angle of elevation is:", opts:["arctan(115/200)","arctan(200/115)","arcsin(115/200)","arccos(200/115)"], a:1, exp:"tan(\u03B8) = opposite/adjacent = 200/115, so \u03B8 = arctan(200/115) \u2248 60.1\u00B0."},
+  {q:"4. (Lesson 7-1) Convert polar (-5, 4\u03C0/3) to rectangular:", opts:["(-5/2, -5\u221A3/2)","(5/2, 5\u221A3/2)","(5\u221A3/2, 5/2)","(-5\u221A3/2, 5/2)"], a:1, exp:"x = -5(-1/2) = 5/2, y = -5(-\u221A3/2) = 5\u221A3/2."},
+  {q:"5. (Lesson 7-3) Find |(3 - 4i)\u00B3|:", opts:["15","25","125","64"], a:2, exp:"|3 - 4i| = 5, so |(3 - 4i)\u00B3| = 5\u00B3 = 125."}
+];
+let score = 0; const done = new Set();
+const quiz = document.getElementById("quiz");
+qs.forEach((item, idx) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div><strong>${item.q}</strong></div><div class="opts"></div><div class="fb"></div>`;
+  const opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+  item.opts.forEach((txt, oi) => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = txt;
+    b.onclick = () => {
+      if (done.has(idx)) return;
+      done.add(idx);
+      if (oi === item.a) { b.classList.add("correct"); score++; fb.textContent = "Correct! " + item.exp; fb.style.color = "#15803d"; }
+      else { b.classList.add("wrong"); opts.children[item.a].classList.add("correct"); fb.textContent = "Not quite. " + item.exp; fb.style.color = "#b91c1c"; }
+      document.getElementById("scoreBar").textContent = `Score: ${score} / ${qs.length}`;
+    };
+    opts.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+</script>
+</body>
+</html>
